@@ -1,0 +1,529 @@
+prompt_id,repeat,model_name,n_params,n_layers,gpu,idle_power_w,task_type,max_new_tokens,prompt,input_tokens,output_tokens,duration_s,energy_j,active_energy_j,response,energy_kwh,active_energy_kwh,avg_power_w
+0,0,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,question,32,What is the capital of France?,7,32,0.28727259999141097,15.642,8.853748462202958,"
+
+The capital of France is Paris.
+
+The capital of France is Paris.
+
+The capital of France is Paris.
+
+The capital of",4.345e-06,2.459374572834155e-06,54.45002412505638
+0,1,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,question,32,What is the capital of France?,7,32,0.3125249999575317,18.371,10.986034251003524,"
+
+The capital of France is Paris.
+
+The capital of France is Paris.
+
+The capital of France is Paris.
+
+The capital of",5.1030555555555555e-06,3.051676180834312e-06,58.7824974081958
+0,2,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,question,32,What is the capital of France?,7,32,0.28205140004865825,18.537,11.872125416850205,"
+
+The capital of France is Paris.
+
+The capital of France is Paris.
+
+The capital of France is Paris.
+
+The capital of",5.149166666666666e-06,3.2978126157917235e-06,65.72206341398085
+1,0,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,question,32,How many legs does a spider have?,8,32,0.2928635000716895,18.264,11.343635493305978,"
+
+Spider legs are the most common type of spider. They are the most common type of spider that are found in the United States. They are found in",5.073333333333333e-06,3.1510098592516605e-06,62.36352428871877
+1,1,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,question,32,How many legs does a spider have?,8,32,0.30336220003664494,18.457,11.288551213134081,"
+
+Spider legs are the most common type of spider. They are the most common type of spider that are found in the United States. They are found in",5.126944444444445e-06,3.1357086703150224e-06,60.84146277212675
+1,2,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,question,32,How many legs does a spider have?,8,32,0.29002550011500716,18.368,11.514697432282379,"
+
+Spider legs are the most common type of spider. They are the most common type of spider that are found in the United States. They are found in",5.102222222222222e-06,3.198527064522883e-06,63.332362129248374
+2,0,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,question,128,Why is the sky blue?,6,128,1.127202200004831,70.908,44.27221201388585,"
+
+The sky blue is a color that is often associated with the sky. It is a color that is often associated with the sky. It is a color that is often associated with the sky. It is a color that is often associated with the sky. It is a color that is often associated with the sky. It is a color that is often associated with the sky. It is a color that is often associated with the sky. It is a color that is often associated with the sky. It is a color that is often associated with the sky. It is a color that is often associated with the sky. It is a color",1.9696666666666667e-05,1.2297836670523847e-05,62.906193759820646
+2,1,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,question,128,Why is the sky blue?,6,128,1.1135889999568462,71.195,44.88089193101972,"
+
+The sky blue is a color that is often associated with the sky. It is a color that is often associated with the sky. It is a color that is often associated with the sky. It is a color that is often associated with the sky. It is a color that is often associated with the sky. It is a color that is often associated with the sky. It is a color that is often associated with the sky. It is a color that is often associated with the sky. It is a color that is often associated with the sky. It is a color that is often associated with the sky. It is a color",1.9776388888888887e-05,1.2466914425283255e-05,63.93292319047597
+2,2,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,question,128,Why is the sky blue?,6,128,1.1634749001823366,66.098,38.60508810869139,"
+
+The sky blue is a color that is often associated with the sky. It is a color that is often associated with the sky. It is a color that is often associated with the sky. It is a color that is often associated with the sky. It is a color that is often associated with the sky. It is a color that is often associated with the sky. It is a color that is often associated with the sky. It is a color that is often associated with the sky. It is a color that is often associated with the sky. It is a color that is often associated with the sky. It is a color",1.8360555555555556e-05,1.0723635585747609e-05,56.81085169060484
+3,0,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,question,256,"Explain in detail how a car engine works, including the role of each major component.",18,256,2.3632249999791384,128.75,72.90699325049296,"
+
+The car engine is a small, lightweight, and powerful engine that is used to power the car. It is a very powerful engine that can be used to power a car.
+
+The car engine is a small, lightweight, and powerful engine that is used to power the car. It is a very powerful engine that can be used to power a car. The car engine is a small, lightweight, and powerful engine that is used to power a car. The car engine is a small, lightweight, and powerful engine that is used to power a car. The car engine is a small, lightweight, and powerful engine that is used to power a car. The car engine is a small, lightweight, and powerful engine that is used to power a car. The car engine is a small, lightweight, and powerful engine that is used to power a car. The car engine is a small, lightweight, and powerful engine that is used to power a car. The car engine is a small, lightweight, and powerful engine that is used to power a car. The car engine is a small, lightweight, and powerful engine that is used to power a car. The car engine is a small, lightweight, and powerful engine that is used to power a car. The car",3.576388888888889e-05,2.0251942569581376e-05,54.480635572633396
+3,1,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,question,256,"Explain in detail how a car engine works, including the role of each major component.",18,256,2.2654844999779016,119.572,66.03860126552219,"
+
+The car engine is a small, lightweight, and powerful engine that is used to power the car. It is a very powerful engine that can be used to power a car.
+
+The car engine is a small, lightweight, and powerful engine that is used to power the car. It is a very powerful engine that can be used to power a car. The car engine is a small, lightweight, and powerful engine that is used to power a car. The car engine is a small, lightweight, and powerful engine that is used to power a car. The car engine is a small, lightweight, and powerful engine that is used to power a car. The car engine is a small, lightweight, and powerful engine that is used to power a car. The car engine is a small, lightweight, and powerful engine that is used to power a car. The car engine is a small, lightweight, and powerful engine that is used to power a car. The car engine is a small, lightweight, and powerful engine that is used to power a car. The car engine is a small, lightweight, and powerful engine that is used to power a car. The car engine is a small, lightweight, and powerful engine that is used to power a car. The car",3.321444444444445e-05,1.8344055907089497e-05,52.77987997762349
+3,2,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,question,256,"Explain in detail how a car engine works, including the role of each major component.",18,256,2.2693680999800563,114.693,61.06783179747127,"
+
+The car engine is a small, lightweight, and powerful engine that is used to power the car. It is a very powerful engine that can be used to power a car.
+
+The car engine is a small, lightweight, and powerful engine that is used to power the car. It is a very powerful engine that can be used to power a car. The car engine is a small, lightweight, and powerful engine that is used to power a car. The car engine is a small, lightweight, and powerful engine that is used to power a car. The car engine is a small, lightweight, and powerful engine that is used to power a car. The car engine is a small, lightweight, and powerful engine that is used to power a car. The car engine is a small, lightweight, and powerful engine that is used to power a car. The car engine is a small, lightweight, and powerful engine that is used to power a car. The car engine is a small, lightweight, and powerful engine that is used to power a car. The car engine is a small, lightweight, and powerful engine that is used to power a car. The car engine is a small, lightweight, and powerful engine that is used to power a car. The car",3.185916666666667e-05,1.6963286610408685e-05,50.53961937730946
+4,0,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,summarization,32,Summarize in one sentence: Machine learning is a field of AI that lets computers learn patterns from data instead of being explicitly programmed.,27,32,0.27058680006302893,15.227,8.833033914510626,"
+
+The problem is that machine learning is not a field of AI. It is a field of AI that is not a field of AI.
+
+Machine",4.229722222222222e-06,2.453620531808507e-06,56.2739941359043
+4,1,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,summarization,32,Summarize in one sentence: Machine learning is a field of AI that lets computers learn patterns from data instead of being explicitly programmed.,27,32,0.272728499956429,14.486,8.041425546029583,"
+
+The problem is that machine learning is not a field of AI. It is a field of AI that is not a field of AI.
+
+Machine",4.023888888888889e-06,2.233729318341551e-06,53.11509432389456
+4,2,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,summarization,32,Summarize in one sentence: Machine learning is a field of AI that lets computers learn patterns from data instead of being explicitly programmed.,27,32,0.2853600000962615,14.576,7.832943197725341,"
+
+The problem is that machine learning is not a field of AI. It is a field of AI that is not a field of AI.
+
+Machine",4.048888888888889e-06,2.175817554923706e-06,51.07933836235992
+5,0,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,summarization,128,"Summarize the following text: Data centers consume large amounts of electricity and water. As AI models grow, the demand for computing power increases, which puts pressure on power grids and local water supplies, especially in dry regions.",45,128,1.0937574999406934,54.359,28.51351027640142,"
+
+The problem is that the demand for computing power is growing at a rapid rate. The number of computers in the world is growing at a rate of about 1.5 billion per year. The number of computers in the world is growing at a rate of about 1.5 billion per year.
+
+The problem is that the demand for computing power is growing at a rapid rate. The number of computers in the world is growing at a rate of about 1.5 billion per year.
+
+The problem is that the demand for computing power is growing at a rapid rate. The number of computers in the world is growing at a",1.5099722222222223e-05,7.920419521222617e-06,49.69931635023988
+5,1,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,summarization,128,"Summarize the following text: Data centers consume large amounts of electricity and water. As AI models grow, the demand for computing power increases, which puts pressure on power grids and local water supplies, especially in dry regions.",45,128,1.1358240998815745,55.136,28.296476519798397,"
+
+The problem is that the demand for computing power is growing at a rapid rate. The number of computers in the world is growing at a rate of about 1.5 billion per year. The number of computers in the world is growing at a rate of about 1.5 billion per year.
+
+The problem is that the demand for computing power is growing at a rapid rate. The number of computers in the world is growing at a rate of about 1.5 billion per year.
+
+The problem is that the demand for computing power is growing at a rapid rate. The number of computers in the world is growing at a",1.5315555555555557e-05,7.860132366610666e-06,48.54272770383081
+5,2,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,summarization,128,"Summarize the following text: Data centers consume large amounts of electricity and water. As AI models grow, the demand for computing power increases, which puts pressure on power grids and local water supplies, especially in dry regions.",45,128,1.1523480000905693,59.496,32.26601675785985,"
+
+The problem is that the demand for computing power is growing at a rapid rate. The number of computers in the world is growing at a rate of about 1.5 billion per year. The number of computers in the world is growing at a rate of about 1.5 billion per year.
+
+The problem is that the demand for computing power is growing at a rapid rate. The number of computers in the world is growing at a rate of about 1.5 billion per year.
+
+The problem is that the demand for computing power is growing at a rapid rate. The number of computers in the world is growing at a",1.652666666666667e-05,8.962782432738847e-06,51.630236695272515
+6,0,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,summarization,256,"Summarize the history of the internet from its early research origins in the 1960s to the modern web, covering the key technologies and organizations involved along the way.",33,44,0.3983020999003202,18.853,9.441121379355437,"
+
+The book is a must-read for anyone interested in the history of the internet, and for anyone who wants to understand the history of the internet.
+
+The book is available in paperback and Kindle.",5.236944444444445e-06,2.6225337164876214e-06,47.33341854014375
+6,1,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,summarization,256,"Summarize the history of the internet from its early research origins in the 1960s to the modern web, covering the key technologies and organizations involved along the way.",33,44,0.3930138999130577,19.853,10.566081545054448,"
+
+The book is a must-read for anyone interested in the history of the internet, and for anyone who wants to understand the history of the internet.
+
+The book is available in paperback and Kindle.",5.514722222222223e-06,2.9350226514040135e-06,50.51475279727224
+6,2,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,summarization,256,"Summarize the history of the internet from its early research origins in the 1960s to the modern web, covering the key technologies and organizations involved along the way.",33,44,0.3915711999870837,18.87,9.617172544305214,"
+
+The book is a must-read for anyone interested in the history of the internet, and for anyone who wants to understand the history of the internet.
+
+The book is available in paperback and Kindle.",5.241666666666667e-06,2.6714368178625595e-06,48.19046957647152
+7,0,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,creative,32,Write a title for a story about a robot.,10,32,0.28188690007664263,14.156,7.495012551188935,"
+
+A title for a story about a robot. Write a story about a robot.
+
+Write a story about a robot.
+
+Write a story",3.932222222222222e-06,2.0819479308858156e-06,50.21872245979187
+7,1,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,creative,32,Write a title for a story about a robot.,10,32,0.28526789997704327,9.635,2.894119523542468,"
+
+A title for a story about a robot. Write a story about a robot.
+
+Write a story about a robot.
+
+Write a story",2.676388888888889e-06,8.039220898729077e-07,33.775268793913966
+7,2,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,creative,32,Write a title for a story about a robot.,10,32,0.2865208999719471,12.279,5.508511133662891,"
+
+A title for a story about a robot. Write a story about a robot.
+
+Write a story about a robot.
+
+Write a story",3.4108333333333334e-06,1.5301419815730253e-06,42.85551246419449
+8,0,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,creative,128,Write a short poem about the ocean.,8,128,1.1029253001324832,53.566,27.503875157869423,"
+
+The poem is a short poem about the ocean.
+
+The poem is a short poem about the ocean.
+
+The poem is a short poem about the ocean.
+
+The poem is a short poem about the ocean.
+
+The poem is a short poem about the ocean.
+
+The poem is a short poem about the ocean.
+
+The poem is a short poem about the ocean.
+
+The poem is a short poem about the ocean.
+
+The poem is a short poem about the ocean.
+
+The poem is a short poem about the ocean.
+
+The poem is a short poem",1.4879444444444446e-05,7.639965321630395e-06,48.56720576957085
+8,1,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,creative,128,Write a short poem about the ocean.,8,128,1.1350171000231057,59.926,33.10554592645401,"
+
+The poem is a short poem about the ocean.
+
+The poem is a short poem about the ocean.
+
+The poem is a short poem about the ocean.
+
+The poem is a short poem about the ocean.
+
+The poem is a short poem about the ocean.
+
+The poem is a short poem about the ocean.
+
+The poem is a short poem about the ocean.
+
+The poem is a short poem about the ocean.
+
+The poem is a short poem about the ocean.
+
+The poem is a short poem about the ocean.
+
+The poem is a short poem",1.6646111111111112e-05,9.19598497957056e-06,52.79744243393344
+8,2,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,creative,128,Write a short poem about the ocean.,8,128,1.131802200106904,55.157,28.41251401147386,"
+
+The poem is a short poem about the ocean.
+
+The poem is a short poem about the ocean.
+
+The poem is a short poem about the ocean.
+
+The poem is a short poem about the ocean.
+
+The poem is a short poem about the ocean.
+
+The poem is a short poem about the ocean.
+
+The poem is a short poem about the ocean.
+
+The poem is a short poem about the ocean.
+
+The poem is a short poem about the ocean.
+
+The poem is a short poem about the ocean.
+
+The poem is a short poem",1.5321388888888886e-05,7.892365003187184e-06,48.7337805093418
+9,0,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,creative,256,Write a long story about a group of friends who discover a hidden city under the sea and the adventures they have there.,24,256,2.1975274002179503,110.12,58.19242753284984,"
+
+The story begins with a group of friends who discover a hidden city under the sea and the adventures they have there. The story ends with a group of friends who discover a hidden city under the sea and the adventures they have there. The story ends with a group of friends who discover a hidden city under the sea and the adventures they have there. The story ends with a group of friends who discover a hidden city under the sea and the adventures they have there. The story ends with a group of friends who discover a hidden city under the sea and the adventures they have there. The story ends with a group of friends who discover a hidden city under the sea and the adventures they have there. The story ends with a group of friends who discover a hidden city under the sea and the adventures they have there. The story ends with a group of friends who discover a hidden city under the sea and the adventures they have there. The story ends with a group of friends who discover a hidden city under the sea and the adventures they have there. The story ends with a group of friends who discover a hidden city under the sea and the adventures they have there. The story ends with a group of friends who discover a hidden city under the sea and the adventures they have there. The",3.058888888888889e-05,1.61645632035694e-05,50.11086550687756
+9,1,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,creative,256,Write a long story about a group of friends who discover a hidden city under the sea and the adventures they have there.,24,256,2.1753205000422895,113.244,61.8411765840007,"
+
+The story begins with a group of friends who discover a hidden city under the sea and the adventures they have there. The story ends with a group of friends who discover a hidden city under the sea and the adventures they have there. The story ends with a group of friends who discover a hidden city under the sea and the adventures they have there. The story ends with a group of friends who discover a hidden city under the sea and the adventures they have there. The story ends with a group of friends who discover a hidden city under the sea and the adventures they have there. The story ends with a group of friends who discover a hidden city under the sea and the adventures they have there. The story ends with a group of friends who discover a hidden city under the sea and the adventures they have there. The story ends with a group of friends who discover a hidden city under the sea and the adventures they have there. The story ends with a group of friends who discover a hidden city under the sea and the adventures they have there. The story ends with a group of friends who discover a hidden city under the sea and the adventures they have there. The story ends with a group of friends who discover a hidden city under the sea and the adventures they have there. The",3.1456666666666666e-05,1.7178104606666862e-05,52.05853574119238
+9,2,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,creative,256,Write a long story about a group of friends who discover a hidden city under the sea and the adventures they have there.,24,256,2.1407292999792844,110.677,60.09156664148952,"
+
+The story begins with a group of friends who discover a hidden city under the sea and the adventures they have there. The story ends with a group of friends who discover a hidden city under the sea and the adventures they have there. The story ends with a group of friends who discover a hidden city under the sea and the adventures they have there. The story ends with a group of friends who discover a hidden city under the sea and the adventures they have there. The story ends with a group of friends who discover a hidden city under the sea and the adventures they have there. The story ends with a group of friends who discover a hidden city under the sea and the adventures they have there. The story ends with a group of friends who discover a hidden city under the sea and the adventures they have there. The story ends with a group of friends who discover a hidden city under the sea and the adventures they have there. The story ends with a group of friends who discover a hidden city under the sea and the adventures they have there. The story ends with a group of friends who discover a hidden city under the sea and the adventures they have there. The story ends with a group of friends who discover a hidden city under the sea and the adventures they have there. The",3.074361111111111e-05,1.66921018448582e-05,51.70060502328389
+10,0,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,brainstorming,32,List three names for a coffee shop.,8,32,0.2756972999777645,15.318,8.803272801525425,"
+
+The first is the one in the middle of the street. It's a small, nondescript building with a small window overlooking the street. It",4.255e-06,2.445353555979285e-06,55.560935856954075
+10,1,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,brainstorming,32,List three names for a coffee shop.,8,32,0.27862680004909635,15.247,8.663048714839853,"
+
+The first is the one in the middle of the street. It's a small, nondescript building with a small window overlooking the street. It",4.235277777777778e-06,2.406402420788848e-06,54.72194346456749
+10,2,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,brainstorming,32,List three names for a coffee shop.,8,32,0.2727298999670893,15.143,8.698392463777681,"
+
+The first is the one in the middle of the street. It's a small, nondescript building with a small window overlooking the street. It",4.206388888888889e-06,2.4162201288271336e-06,55.52379846077503
+11,0,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,brainstorming,128,Give me ideas for reducing energy use at home.,10,128,1.1374866000842303,55.931,29.052191640009635,"
+
+I'm not sure how to do this, but I'm sure you can.
+
+I'm not sure how to do this, but I'm sure you can.
+
+I'm not sure how to do this, but I'm sure you can.
+
+I'm not sure how to do this, but I'm sure you can.
+
+I'm not sure how to do this, but I'm sure you can.
+
+I'm not sure how to do this, but I'm sure you can.
+
+I'm not sure how to do this, but I'm sure you can.
+
+",1.5536388888888887e-05,8.07005323333601e-06,49.17068912799354
+11,1,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,brainstorming,128,Give me ideas for reducing energy use at home.,10,128,1.0702245000284165,55.879,30.589595064328517,"
+
+I'm not sure how to do this, but I'm sure you can.
+
+I'm not sure how to do this, but I'm sure you can.
+
+I'm not sure how to do this, but I'm sure you can.
+
+I'm not sure how to do this, but I'm sure you can.
+
+I'm not sure how to do this, but I'm sure you can.
+
+I'm not sure how to do this, but I'm sure you can.
+
+I'm not sure how to do this, but I'm sure you can.
+
+",1.5521944444444444e-05,8.497109740091255e-06,52.21240963789962
+11,2,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,brainstorming,128,Give me ideas for reducing energy use at home.,10,128,1.0765617999713868,52.377,26.937844666676135,"
+
+I'm not sure how to do this, but I'm sure you can.
+
+I'm not sure how to do this, but I'm sure you can.
+
+I'm not sure how to do this, but I'm sure you can.
+
+I'm not sure how to do this, but I'm sure you can.
+
+I'm not sure how to do this, but I'm sure you can.
+
+I'm not sure how to do this, but I'm sure you can.
+
+I'm not sure how to do this, but I'm sure you can.
+
+",1.4549166666666668e-05,7.48273462963226e-06,48.65210710745272
+12,0,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,brainstorming,256,"Brainstorm a detailed list of ways a university could reduce its carbon footprint, with an explanation for each idea.",22,256,2.165967999957502,107.533,56.35117616100423,"
+
+The University of California, Berkeley, is one of the largest in the world, with more than 1,000 campuses. The university is also one of the world's largest carbon-neutral energy producers.
+
+The university's carbon footprint is estimated to be about $1.5 billion a year.
+
+The university's carbon footprint is estimated to be about $1.5 billion a year.
+
+The university's carbon footprint is estimated to be about $1.5 billion a year.
+
+The university's carbon footprint is estimated to be about $1.5 billion a year.
+
+The university's carbon footprint is estimated to be about $1.5 billion a year.
+
+The university's carbon footprint is estimated to be about $1.5 billion a year.
+
+The university's carbon footprint is estimated to be about $1.5 billion a year.
+
+The university's carbon footprint is estimated to be about $1.5 billion a year.
+
+The university's carbon footprint is estimated to be about $1.5 billion a year.
+
+The university's carbon footprint is estimated to be about $1.5 billion a year.
+
+The university's carbon footprint is estimated to be about $1",2.9870277777777776e-05,1.565310448916784e-05,49.64662451250891
+12,1,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,brainstorming,256,"Brainstorm a detailed list of ways a university could reduce its carbon footprint, with an explanation for each idea.",22,256,2.1698636999353766,113.483,62.20912077052706,"
+
+The University of California, Berkeley, is one of the largest in the world, with more than 1,000 campuses. The university is also one of the world's largest carbon-neutral energy producers.
+
+The university's carbon footprint is estimated to be about $1.5 billion a year.
+
+The university's carbon footprint is estimated to be about $1.5 billion a year.
+
+The university's carbon footprint is estimated to be about $1.5 billion a year.
+
+The university's carbon footprint is estimated to be about $1.5 billion a year.
+
+The university's carbon footprint is estimated to be about $1.5 billion a year.
+
+The university's carbon footprint is estimated to be about $1.5 billion a year.
+
+The university's carbon footprint is estimated to be about $1.5 billion a year.
+
+The university's carbon footprint is estimated to be about $1.5 billion a year.
+
+The university's carbon footprint is estimated to be about $1.5 billion a year.
+
+The university's carbon footprint is estimated to be about $1.5 billion a year.
+
+The university's carbon footprint is estimated to be about $1",3.1523055555555554e-05,1.7280311325146405e-05,52.29959835881847
+12,2,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,brainstorming,256,"Brainstorm a detailed list of ways a university could reduce its carbon footprint, with an explanation for each idea.",22,256,2.2090390000957996,113.27,61.070408427736254,"
+
+The University of California, Berkeley, is one of the largest in the world, with more than 1,000 campuses. The university is also one of the world's largest carbon-neutral energy producers.
+
+The university's carbon footprint is estimated to be about $1.5 billion a year.
+
+The university's carbon footprint is estimated to be about $1.5 billion a year.
+
+The university's carbon footprint is estimated to be about $1.5 billion a year.
+
+The university's carbon footprint is estimated to be about $1.5 billion a year.
+
+The university's carbon footprint is estimated to be about $1.5 billion a year.
+
+The university's carbon footprint is estimated to be about $1.5 billion a year.
+
+The university's carbon footprint is estimated to be about $1.5 billion a year.
+
+The university's carbon footprint is estimated to be about $1.5 billion a year.
+
+The university's carbon footprint is estimated to be about $1.5 billion a year.
+
+The university's carbon footprint is estimated to be about $1.5 billion a year.
+
+The university's carbon footprint is estimated to be about $1",3.1463888888888886e-05,1.6964002341037848e-05,51.27569046770465
+13,0,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,classification,32,Is this review positive or negative? 'The food was cold and the service was slow.',18,32,0.2707735998556018,14.508,8.10961983541213, 'The food was cold and the service was slow.' 'The food was cold and the service was slow.' 'The food was cold and the service was slow,4.0299999999999995e-06,2.252672176503369e-06,53.5798172633404
+13,1,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,classification,32,Is this review positive or negative? 'The food was cold and the service was slow.',18,32,0.30165020003914833,14.539,7.411005773074925, 'The food was cold and the service was slow.' 'The food was cold and the service was slow.' 'The food was cold and the service was slow,4.038611111111111e-06,2.058612714743035e-06,48.198211034214864
+13,2,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,classification,32,Is this review positive or negative? 'The food was cold and the service was slow.',18,32,0.31290889997035265,14.183,6.788962693700567, 'The food was cold and the service was slow.' 'The food was cold and the service was slow.' 'The food was cold and the service was slow,3.9397222222222226e-06,1.8858229704723798e-06,45.326291458452616
+14,0,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,classification,32,"Classify the animal as a mammal, bird or fish: salmon.",14,32,0.3257631999440491,14.381,6.68321558532212,"
+
+The following is a list of the most common species of fish in the United States.
+
+The following is a list of the most common species of",3.994722222222222e-06,1.856448773700589e-06,44.145563410692134
+14,1,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,classification,32,"Classify the animal as a mammal, bird or fish: salmon.",14,32,0.2673747001681477,13.951,7.632935835026671,"
+
+The following is a list of the most common species of fish in the United States.
+
+The following is a list of the most common species of",3.875277777777778e-06,2.120259954174075e-06,52.17771162053268
+14,2,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,classification,32,"Classify the animal as a mammal, bird or fish: salmon.",14,32,0.28067889995872974,14.529,7.896557593975216,"
+
+The following is a list of the most common species of fish in the United States.
+
+The following is a list of the most common species of",4.035833333333333e-06,2.193488220548671e-06,51.76377704963324
+15,0,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,code,32,Write a Python function that adds two numbers.,9,32,0.29376800009049475,11.776,4.834262157861609,"
+
+import math import time import time.time import time.time.time.time.time.time.time.time.time.time.time",3.271111111111111e-06,1.3428505994060025e-06,40.086054289005006
+15,1,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,code,32,Write a Python function that adds two numbers.,9,32,0.26953819999471307,14.675,8.30581233412493,"
+
+import math import time import time.time import time.time.time.time.time.time.time.time.time.time.time",4.076388888888889e-06,2.3071700928124804e-06,54.44497292141836
+15,2,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,code,32,Write a Python function that adds two numbers.,9,32,0.2742965000215918,9.146,2.664373704489787,"
+
+import math import time import time.time import time.time.time.time.time.time.time.time.time.time.time",2.540555555555556e-06,7.401038068027186e-07,33.343480501136746
+16,0,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,code,128,Write a Python function that checks whether a word is a palindrome.,15,128,1.0740150001365691,54.448,29.069025546772874,"
+
+>>> from word import palindrome >>> palindrome = palindrome.read() >>> palindrome.read()
+
+The palindrome function checks whether a word is a palindrome.
+
+>>> palindrome.read()
+
+The palindrome function checks whether a word is a palindrome.
+
+>>> palindrome.read()
+
+The palindrome function checks whether a word is a palindrome.
+
+>>> palindrome.read()
+
+The palindrome function checks whether a word is a palindrome.
+
+>>> palindrome",1.5124444444444444e-05,8.07472931854802e-06,50.69575377725313
+16,1,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,code,128,Write a Python function that checks whether a word is a palindrome.,15,128,1.0536570998374373,54.011,29.11308273084136,"
+
+>>> from word import palindrome >>> palindrome = palindrome.read() >>> palindrome.read()
+
+The palindrome function checks whether a word is a palindrome.
+
+>>> palindrome.read()
+
+The palindrome function checks whether a word is a palindrome.
+
+>>> palindrome.read()
+
+The palindrome function checks whether a word is a palindrome.
+
+>>> palindrome.read()
+
+The palindrome function checks whether a word is a palindrome.
+
+>>> palindrome",1.5003055555555556e-05,8.086967425233711e-06,51.26050971263142
+16,2,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,code,128,Write a Python function that checks whether a word is a palindrome.,15,128,1.0443967999890447,49.323,24.643903616258875,"
+
+>>> from word import palindrome >>> palindrome = palindrome.read() >>> palindrome.read()
+
+The palindrome function checks whether a word is a palindrome.
+
+>>> palindrome.read()
+
+The palindrome function checks whether a word is a palindrome.
+
+>>> palindrome.read()
+
+The palindrome function checks whether a word is a palindrome.
+
+>>> palindrome.read()
+
+The palindrome function checks whether a word is a palindrome.
+
+>>> palindrome",1.3700833333333333e-05,6.845528782294132e-06,47.2263032599462
+17,0,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,code,256,"Write a Python class for a bank account with deposit, withdraw and balance methods, plus error handling and docstrings.",23,256,2.1403111000545323,110.775,60.19944870571141,"
+
+The following code snippet shows how to use the deposit method to deposit a deposit.
+
+import os import os.path import os.path.join( ' / ' ) def deposit ( self ): return os.path.join( ' / ' ) def withdraw ( self ): return os.path.join( ' / ' ) def docstring ( self ): return os.path.join( ' / ' ) def deposit ( self ): return os.path.join( ' / ' ) def withdraw ( self ): return os.path.join( ' / ' ) def docstring ( self ): return os.path.join( ' / ' ) def withdraw ( self ): return os.path.join( ' / ' ) def docstring ( self ): return os.path.join( ' / ' ) def withdraw ( self ): return os.path.join( ' / ' ) def docstring ( self ): return os.path.join( ' / ' ) def withdraw ( self ): return os.path.join( ' / ' ) def docstring ( self ): return os.path.join( ' / ' ) def withdraw ( self ): return os.path.join( ' / ' ) def docstring ( self ):",3.0770833333333334e-05,1.6722069084919836e-05,51.75649465032331
+17,1,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,code,256,"Write a Python class for a bank account with deposit, withdraw and balance methods, plus error handling and docstrings.",23,256,2.1488770998548716,113.944,63.16603413042939,"
+
+The following code snippet shows how to use the deposit method to deposit a deposit.
+
+import os import os.path import os.path.join( ' / ' ) def deposit ( self ): return os.path.join( ' / ' ) def withdraw ( self ): return os.path.join( ' / ' ) def docstring ( self ): return os.path.join( ' / ' ) def deposit ( self ): return os.path.join( ' / ' ) def withdraw ( self ): return os.path.join( ' / ' ) def docstring ( self ): return os.path.join( ' / ' ) def withdraw ( self ): return os.path.join( ' / ' ) def docstring ( self ): return os.path.join( ' / ' ) def withdraw ( self ): return os.path.join( ' / ' ) def docstring ( self ): return os.path.join( ' / ' ) def withdraw ( self ): return os.path.join( ' / ' ) def docstring ( self ): return os.path.join( ' / ' ) def withdraw ( self ): return os.path.join( ' / ' ) def docstring ( self ):",3.1651111111111115e-05,1.754612059178594e-05,53.024903102971976
+17,2,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,code,256,"Write a Python class for a bank account with deposit, withdraw and balance methods, plus error handling and docstrings.",23,256,2.2900595001410693,114.847,60.73289401166653,"
+
+The following code snippet shows how to use the deposit method to deposit a deposit.
+
+import os import os.path import os.path.join( ' / ' ) def deposit ( self ): return os.path.join( ' / ' ) def withdraw ( self ): return os.path.join( ' / ' ) def docstring ( self ): return os.path.join( ' / ' ) def deposit ( self ): return os.path.join( ' / ' ) def withdraw ( self ): return os.path.join( ' / ' ) def docstring ( self ): return os.path.join( ' / ' ) def withdraw ( self ): return os.path.join( ' / ' ) def docstring ( self ): return os.path.join( ' / ' ) def withdraw ( self ): return os.path.join( ' / ' ) def docstring ( self ): return os.path.join( ' / ' ) def withdraw ( self ): return os.path.join( ' / ' ) def docstring ( self ): return os.path.join( ' / ' ) def withdraw ( self ): return os.path.join( ' / ' ) def docstring ( self ):",3.190194444444444e-05,1.6870248336574035e-05,50.15022535131744
+18,0,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,open_qa,128,What are the main causes of climate change?,9,128,1.0709100000094622,55.002,29.69639669977641,"
+
+The main cause of climate change is the increase in the amount of carbon dioxide in the atmosphere. The amount of carbon dioxide in the atmosphere is the amount of carbon dioxide that is released into the atmosphere. The amount of carbon dioxide released into the atmosphere is the amount of carbon dioxide that is released into the atmosphere.
+
+The amount of carbon dioxide released into the atmosphere is the amount of carbon dioxide that is released into the atmosphere. The amount of carbon dioxide released into the atmosphere is the amount of carbon dioxide that is released into the atmosphere.
+
+The amount of carbon dioxide released into the atmosphere is the amount of carbon dioxide that",1.5278333333333332e-05,8.248999083271225e-06,51.36005826774801
+18,1,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,open_qa,128,What are the main causes of climate change?,9,128,1.0556131000630558,49.851,24.906862445509994,"
+
+The main cause of climate change is the increase in the amount of carbon dioxide in the atmosphere. The amount of carbon dioxide in the atmosphere is the amount of carbon dioxide that is released into the atmosphere. The amount of carbon dioxide released into the atmosphere is the amount of carbon dioxide that is released into the atmosphere.
+
+The amount of carbon dioxide released into the atmosphere is the amount of carbon dioxide that is released into the atmosphere. The amount of carbon dioxide released into the atmosphere is the amount of carbon dioxide that is released into the atmosphere.
+
+The amount of carbon dioxide released into the atmosphere is the amount of carbon dioxide that",1.3847499999999999e-05,6.9185729015305535e-06,47.224688663888514
+18,2,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,open_qa,128,What are the main causes of climate change?,9,128,1.1015027000103146,58.588,32.55949119875627,"
+
+The main cause of climate change is the increase in the amount of carbon dioxide in the atmosphere. The amount of carbon dioxide in the atmosphere is the amount of carbon dioxide that is released into the atmosphere. The amount of carbon dioxide released into the atmosphere is the amount of carbon dioxide that is released into the atmosphere.
+
+The amount of carbon dioxide released into the atmosphere is the amount of carbon dioxide that is released into the atmosphere. The amount of carbon dioxide released into the atmosphere is the amount of carbon dioxide that is released into the atmosphere.
+
+The amount of carbon dioxide released into the atmosphere is the amount of carbon dioxide that",1.6274444444444444e-05,9.04430311076563e-06,53.189156957537534
+19,0,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,open_qa,256,"Describe the advantages and disadvantages of nuclear power compared to solar and wind power, and explain which you think is best for the future.",27,256,2.2028141000773758,113.573,61.520502815171604,"
+
+The following is a list of the most important things to know about nuclear power.
+
+1. Nuclear power is not a renewable energy source.
+
+The most important thing to know about nuclear power is that it is not a renewable energy source. It is a renewable energy source that is not a renewable energy source.
+
+The most important thing to know about nuclear power is that it is not a renewable energy source. It is a renewable energy source that is not a renewable energy source.
+
+2. Nuclear power is not a renewable energy source.
+
+The most important thing to know about nuclear power is that it is not a renewable energy source. It is a renewable energy source that is not a renewable energy source.
+
+The most important thing to know about nuclear power is that it is not a renewable energy source. It is a renewable energy source that is not a renewable energy source.
+
+3. Nuclear power is not a renewable energy source.
+
+The most important thing to know about nuclear power is that it is not a renewable energy source. It is a renewable energy source that is not a renewable energy source.
+
+The most important thing to know about nuclear power is that it is not a renewable energy source. It is a",3.1548055555555555e-05,1.708902855976989e-05,51.55814101426473
+19,1,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,open_qa,256,"Describe the advantages and disadvantages of nuclear power compared to solar and wind power, and explain which you think is best for the future.",27,256,2.316266499925405,116.239,61.50562260676269,"
+
+The following is a list of the most important things to know about nuclear power.
+
+1. Nuclear power is not a renewable energy source.
+
+The most important thing to know about nuclear power is that it is not a renewable energy source. It is a renewable energy source that is not a renewable energy source.
+
+The most important thing to know about nuclear power is that it is not a renewable energy source. It is a renewable energy source that is not a renewable energy source.
+
+2. Nuclear power is not a renewable energy source.
+
+The most important thing to know about nuclear power is that it is not a renewable energy source. It is a renewable energy source that is not a renewable energy source.
+
+The most important thing to know about nuclear power is that it is not a renewable energy source. It is a renewable energy source that is not a renewable energy source.
+
+3. Nuclear power is not a renewable energy source.
+
+The most important thing to know about nuclear power is that it is not a renewable energy source. It is a renewable energy source that is not a renewable energy source.
+
+The most important thing to know about nuclear power is that it is not a renewable energy source. It is a",3.228861111111111e-05,1.7084895168545194e-05,50.183776350322155
+19,2,gpt2,124439808,12,NVIDIA GeForce RTX 3070,23.63,open_qa,256,"Describe the advantages and disadvantages of nuclear power compared to solar and wind power, and explain which you think is best for the future.",27,256,2.141503300052136,109.45,58.846277019768024,"
+
+The following is a list of the most important things to know about nuclear power.
+
+1. Nuclear power is not a renewable energy source.
+
+The most important thing to know about nuclear power is that it is not a renewable energy source. It is a renewable energy source that is not a renewable energy source.
+
+The most important thing to know about nuclear power is that it is not a renewable energy source. It is a renewable energy source that is not a renewable energy source.
+
+2. Nuclear power is not a renewable energy source.
+
+The most important thing to know about nuclear power is that it is not a renewable energy source. It is a renewable energy source that is not a renewable energy source.
+
+The most important thing to know about nuclear power is that it is not a renewable energy source. It is a renewable energy source that is not a renewable energy source.
+
+3. Nuclear power is not a renewable energy source.
+
+The most important thing to know about nuclear power is that it is not a renewable energy source. It is a renewable energy source that is not a renewable energy source.
+
+The most important thing to know about nuclear power is that it is not a renewable energy source. It is a",3.040277777777778e-05,1.6346188061046674e-05,51.10895696370647
