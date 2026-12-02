@@ -270,7 +270,24 @@ Our project fills both gaps:
 - **Measurement method matters** (C3). We validated our method against independent power sampling (agreement within ~10%). Short runs are noisy because the GPU energy counter updates only every 100 ms, so runs should last at least ~2 s. NVML and CodeCarbon disagree by ~20% on GPU energy, and the GPU is only about half of total computer energy, so the report should say clearly *what* is being measured.
 - **Unusual runs happen.** Two of 60 runs took ~50–90% longer than their repeats, probably because of other activity on the computer. These are real examples for the anomaly detection module.
 
-**Implications for feature engineering**
+### 4.5 Main dataset results (notebook 02)
+
+**Setup:** 320 Dolly 15k prompts (40 per category) + 117 "concise" versions, run on Qwen2.5 0.5B / 1.5B / 3B (bf16) on the RTX 3070: **1,311 measurements**, each lasting at least 2 s, with the energy counter read before and after.
+
+| Model | Params | Layers | Energy per output token | Energy per input token | Avg power |
+|---|---|---|---|---|---|
+| Qwen2.5-0.5B | 494 M | 24 | 1.13 J | 0.017 J | 51 W |
+| Qwen2.5-1.5B | 1,544 M | 28 | 2.68 J | 0.028 J | 104 W |
+| Qwen2.5-3B | 3,086 M | 36 | 4.13 J | 0.051 J | 126 W |
+
+**How this connects to the literature**
+- **Output length dominates even more than in B5:** within each model, corr(energy, output tokens) = 0.998–1.000, and an output token costs 66–97× an input token (B5 saw 9× more output → 11× energy vs. 2.2× for input).
+- **Energy per token rises with model size, but sub-linearly:** 6.2× parameters → 3.7× energy per token. B6 found the opposite (super-linear) on fully loaded H100s. In our one-prompt-at-a-time setup, small models leave the GPU partly idle (51 W vs 126 W), so their baseline power is a bigger share. This is B4's "static power wastage". It is an example of why results depend on the setup (Section 4.3, scope).
+- **Task type acts through answer length** (B2, B4): creative writing, general Q&A and brainstorming have the longest answers and highest energy.
+- **Module 2 evidence:** adding *"Please answer as briefly as possible, in one or two sentences."* cut energy by a median of 77–86% per model (81% of total over 351 pairs). It **backfired in 40 pairs**, where the original answer was already short (median 24 tokens), often a refusal from the small models. The recommender should therefore only suggest a rewrite when the predicted answer is long.
+- **Transparency:** collecting the dataset used ≈ 0.2 kWh of GPU energy (≈ 15 g CO₂).
+
+**Implications for feature engineering (updated)**
 - Most important feature: **output tokens**. It isn't known before the prompt runs, so the predictor needs to **estimate the expected output length** from the prompt (task type, wording such as "in one sentence" vs. "in detail", requested length).
 - Keep **input tokens**, **task type**, and **model size (parameters / layers)** as features.
 - Record **idle power** and **hardware** so we can report both total and active energy.

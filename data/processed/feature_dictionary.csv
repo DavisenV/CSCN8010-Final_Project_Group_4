@@ -1,0 +1,51 @@
+column,role,description
+prompt_id,id,Prompt number (same across models/versions)
+dolly_index,id,Row in Dolly 15k
+model_name,id,Hugging Face model id
+model,id,Short model name
+variant,id,original or concise
+category,id,Dolly category (NOT a feature: a real user's prompt has no category; noisy labels)
+split,id,train / val / test (grouped by prompt)
+n_chars,feature (prompt),Characters in the whole prompt
+n_words,feature (prompt),Words in the whole prompt
+n_sentences,feature (prompt),Sentences in the whole prompt
+n_paragraphs,feature (prompt),Paragraphs (blocks separated by a blank line)
+instruction_words,feature (prompt),"Words in the instruction part (first paragraph + a short closing request, if any)"
+context_words,feature (prompt),Words in the pasted context/passage
+has_context,feature (prompt),1 if the prompt includes a context passage
+n_list_items_in_prompt,feature (prompt),Bullet/numbered lines in the prompt + commas in the instruction (items to handle)
+avg_word_len,feature (prompt),Average word length in the instruction (characters)
+avg_sentence_len,feature (prompt),Average sentence length in the instruction (words)
+type_token_ratio,feature (prompt),Unique words / total words (vocabulary variety)
+flesch_reading_ease,feature (prompt),Flesch Reading Ease of the instruction (higher = easier)
+fk_grade,feature (prompt),Flesch-Kincaid grade level of the instruction
+complexity_score,feature (prompt),"Protocol's complexity score: 0-1 mix of sentence length, word length and grade level"
+is_question,feature (prompt),1 if the instruction is phrased as a question
+starts_with_wh,feature (prompt),1 if it starts with what/who/when/where/which/why/how
+starts_with_yes_no,feature (prompt),1 if it starts with is/are/do/can/... (yes-no question)
+cue_list,feature (prompt),"Keyword cue: list, bullet, enumerate, ideas? ..."
+cue_explain,feature (prompt),"Keyword cue: explain, describe, why, how (do|does|did|can|could|would|should|to) ..."
+cue_creative,feature (prompt),"Keyword cue: write, story, poem, essay ..."
+cue_compare,feature (prompt),"Keyword cue: compare, difference(s)? between, pros and cons, advantages ..."
+cue_summarize,feature (prompt),"Keyword cue: summar, tl;?dr, in your own words, paraphrase ..."
+cue_classify,feature (prompt),"Keyword cue: classify, categori[sz]e, identify which, which (of these|one|ones) ..."
+cue_extract,feature (prompt),"Keyword cue: extract, from the (passage|text|paragraph|article), given (this|the|a), based on (this|the) ..."
+cue_short,feature (prompt),"Keyword cue: brief(ly)?, short(?! (story|stories|essay|poem|film|novel)), concise(ly)?, one (word|sentence|line) ..."
+cue_factoid,feature (prompt),"Keyword cue: ^(who|when|where|which), how (many|much|old|long|far|tall), what year, what is the name ..."
+requested_count,feature (prompt),"Number of items explicitly requested ('list 5 ...'), else 0"
+word_limit,feature (prompt),"Word limit requested ('in 50 words'), else 0"
+sentence_limit,feature (prompt),"Sentence limit requested ('in two sentences'), else 0"
+has_length_limit,feature (prompt),1 if any explicit length limit or 'briefly/short/concise' cue
+n_params,feature (model),Model parameters
+n_layers,feature (model),Transformer layers
+hidden_size,feature (model),Hidden (model) dimension
+flops_per_token,feature (model),2 x n_params: compute per token (Kaplan et al.)
+input_tokens,feature (model),"Tokens the model reads, incl. chat template (countable before running)"
+prompt_flops,feature (model),flops_per_token x input_tokens
+hit_max_tokens,flag,1 if the answer was cut off at 512 tokens
+refusal,flag,1 if the model refused
+energy_j,target,GPU energy per prompt (J)
+energy_kwh,target,GPU energy per prompt (kWh)
+log_energy_j,target,log(energy_j)
+output_tokens,target,Answer length (tokens)
+log_output_tokens,target,log(1 + output_tokens)
