@@ -1,0 +1,135 @@
+model_name,n_params,n_layers,hidden_size,dtype,gpu,idle_power_w,prompt_id,variant,prompt,dolly_index,category,has_context,input_tokens,output_tokens,hit_max_tokens,runs_in_measurement,deterministic,duration_s,energy_j,response,active_energy_j,timestamp
+Qwen/Qwen2.5-0.5B-Instruct,494032768,24,896,bfloat16,NVIDIA GeForce RTX 3070,22.286,0,original,Give me the list of British artists born before 1700,13363,brainstorming,False,43,128,True,1,True,4.919390699826181,242.476,"Certainly! Here is a list of some notable British artists who were born before 1700:
+
+1. William Hogarth (1697-1764)
+2. Thomas Gainsborough (1737-1800)
+3. Sir Joshua Reynolds (1723-1792)
+4. John Constable (1736-1827)
+5. Benjamin West (1738-1820)
+6. Sir Edwin Landseer (1749-1825)
+7. Sir Joshua Reynolds Jr. (1",132.84245886367373,2026-12-01T16:43:40
+Qwen/Qwen2.5-0.5B-Instruct,494032768,24,896,bfloat16,NVIDIA GeForce RTX 3070,22.286,1,original,Name some fruits that have red skin.,1975,brainstorming,False,37,128,True,1,True,3.0022233000490814,149.945,"Sure! Here are some fruits with red skin:
+
+1. **Peach** - The flesh of the peach is typically bright red.
+2. **Watermelon** - The flesh of watermelons can be yellow or green, but it's often more vibrant and slightly reddish in color when ripe.
+3. **Strawberry** - The flesh of strawberries is usually pink to purple, though they can also be red or even white.
+4. **Blueberry** - Blueberries are known for their deep blue color, which can sometimes appear as a light blush on the surface.
+5. **Raspberry** - Raspberry fruit has",83.03745153510616,2026-12-01T16:43:43
+Qwen/Qwen2.5-0.5B-Instruct,494032768,24,896,bfloat16,NVIDIA GeForce RTX 3070,22.286,2,original,"Identify which instrument is string or percussion: Huiringua, Pipa",3080,classification,False,44,45,False,2,True,1.039549450040795,52.29,"The Huiringua and the Pipa are both strings instruments. The Huiringua is a traditional Chinese zither, while the Pipa is a Chinese lute. Both belong to the category of stringed instruments.",29.122600956390844,2026-12-01T16:43:45
+Qwen/Qwen2.5-0.5B-Instruct,494032768,24,896,bfloat16,NVIDIA GeForce RTX 3070,22.286,3,original,"Identify which instrument is string or percussion: Galgo, Huobosi",10424,classification,False,44,128,True,1,True,3.1275522999931127,148.688,"The instrument that is string and the one that is percussion is:
+
+Galgo
+
+Galgo is a traditional Chinese musical instrument that belongs to the category of string instruments. It typically consists of a wooden frame with a series of strings attached to it, often used in folk music and traditional Chinese music.
+
+Huobosi, on the other hand, is a type of Chinese percussion instrument. It has a hollow body made from wood or bamboo, and its primary function is to produce rhythmic sounds through striking or slapping. Huobosi can be found in various forms such as the Huobosi drum, Huobosi cymbal, and",78.98736944235347,2026-12-01T16:43:48
+Qwen/Qwen2.5-0.5B-Instruct,494032768,24,896,bfloat16,NVIDIA GeForce RTX 3070,22.286,4,original,"What are the official languages of the United Nations?
+
+The official languages of the United Nations are the six languages that are used in UN meetings and in which all official UN documents are written. In the six languages, four are the official language or national language of permanent members in the Security Council, while the remaining two are used due to the large number of their speakers. In alphabetical order of the Latin alphabet, they are:
+
+Arabic (Modern Standard Arabic) – official or national language of several countries in the Middle East and North Africa, and used in the Arab world.
+Chinese (Mandarin Chinese in simplified Chinese characters) – official language of the People's Republic of China.
+English – majority and de facto official language of the United Kingdom, the United States and Australia, and majority (de jure) official language of Canada and New Zealand. It is also the most popular language, the most popular lingua franca, and a majority and/or official language in several other countries and territories.
+French – official language of France. It is also official in Belgium, Switzerland, Canada, and several countries in Africa.
+Russian – official language of the Russian Federation. It is also used in several post-Soviet states.
+Spanish – official or national language in 18 countries and one territory in the Americas (mostly Latin America or Hispanic America), Spain, and Equatorial Guinea.",310,closed_qa,True,305,78,False,2,True,1.8661343499552459,93.2955,"The official languages of the United Nations include Arabic, Chinese, English, French, Russian, and Spanish. These languages are used for various purposes such as diplomatic communications, international agreements, and document writing. The use of these languages varies depending on the context and the country involved. For example, Arabic is used in some Middle Eastern countries, Chinese is used in China, and so on.",51.706829876897395,2026-12-01T16:43:51
+Qwen/Qwen2.5-0.5B-Instruct,494032768,24,896,bfloat16,NVIDIA GeForce RTX 3070,22.286,4,concise,"What are the official languages of the United Nations?
+
+The official languages of the United Nations are the six languages that are used in UN meetings and in which all official UN documents are written. In the six languages, four are the official language or national language of permanent members in the Security Council, while the remaining two are used due to the large number of their speakers. In alphabetical order of the Latin alphabet, they are:
+
+Arabic (Modern Standard Arabic) – official or national language of several countries in the Middle East and North Africa, and used in the Arab world.
+Chinese (Mandarin Chinese in simplified Chinese characters) – official language of the People's Republic of China.
+English – majority and de facto official language of the United Kingdom, the United States and Australia, and majority (de jure) official language of Canada and New Zealand. It is also the most popular language, the most popular lingua franca, and a majority and/or official language in several other countries and territories.
+French – official language of France. It is also official in Belgium, Switzerland, Canada, and several countries in Africa.
+Russian – official language of the Russian Federation. It is also used in several post-Soviet states.
+Spanish – official or national language in 18 countries and one territory in the Americas (mostly Latin America or Hispanic America), Spain, and Equatorial Guinea.
+
+Please answer as briefly as possible, in one or two sentences.",310,closed_qa,True,318,22,False,4,True,0.5071837499854155,28.249,"The official languages of the United Nations include Arabic, Chinese, English, French, Russian, and Spanish.",16.94590294782503,2026-12-01T16:43:54
+Qwen/Qwen2.5-0.5B-Instruct,494032768,24,896,bfloat16,NVIDIA GeForce RTX 3070,22.286,5,original,"Who did Stafford throw touchdown passes to in Super Bowl LV?
+
+Against the Cincinnati Bengals in Super Bowl LVI, Stafford and the Rams came away victorious on their home field with a final score of 23–20. Scoring started early in the first quarter thanks to a long drive that culminated in a Odell Beckham Jr. touchdown reception. The Bengals managed a field goal to make the score 7–3. Stafford then tossed another touchdown to wide receiver Cooper Kupp on the next possession to extend the lead to 13–3. On the first play of the second half, however, the Bengals retook the lead, 17–13. After field goals by both teams, the Rams trailed by a score of 20–16 in the fourth quarter. Stafford orchestrated a drive in the final minutes that ended with another touchdown pass to Kupp to regain the lead at 23–20. Overall, Stafford completed 26 of his 40 pass attempts for 283 yards, three passing touchdowns, and two interceptions as he earned his first championship ring in his first season with the Rams.",3219,closed_qa,True,263,95,False,1,True,2.19247639994137,113.254,"In Super Bowl LI (Super Bowl XVIII), Stafford threw two touchdown passes to Cooper Kupp. Specifically:
+
+1. In the first quarter, Stafford threw a touchdown pass to Kupp from 5 yards out.
+2. In the second quarter, Stafford threw another touchdown pass to Kupp.
+
+These plays were crucial in securing the victory for the San Francisco 49ers over the Cincinnati Bengals. Stafford's performance was instrumental in leading his team to this historic win.",64.39247095090664,2026-12-01T16:43:56
+Qwen/Qwen2.5-0.5B-Instruct,494032768,24,896,bfloat16,NVIDIA GeForce RTX 3070,22.286,6,original,write a short essay on California wild fire,123,creative_writing,False,37,128,True,1,True,2.916952099883929,145.772,"California's Wildfires: A Tale of Destruction and Resilience
+
+The state of California is known for its diverse landscapes, from the rugged Sierra Nevada mountains to the lush coastal regions. However, this beautiful state has also been plagued by wildfires in recent years, causing significant damage to homes, businesses, and ecosystems. These fires have left a lasting impact on the region, but they have also inspired resilience and innovation.
+
+One of the most devastating wildfires in California history was the 2018 Redding Fire, which burned through over 35,000 acres of forested land and killed at least 46 people.",80.76480550198674,2026-12-01T16:43:59
+Qwen/Qwen2.5-0.5B-Instruct,494032768,24,896,bfloat16,NVIDIA GeForce RTX 3070,22.286,7,original,What Indian sport is like baseball?,5990,creative_writing,False,36,128,True,1,True,2.9145679001230747,143.906,"Baseball is a popular sport in India and around the world. It involves two teams of 11 players each trying to score runs through batting and running. The game is played on a rectangular field with a pitch that is about 25 feet long and 9 feet wide. Players hit the ball into the opposing team's territory using their bat, which is made of wood or plastic. The goal is to get as many runs as possible while avoiding being caught by the opposing team.
+
+In India, there are several variations of baseball, including:
+
+1. **Hindustani Baseball**: This is one of the most popular forms of",78.95193977785716,2026-12-01T16:44:02
+Qwen/Qwen2.5-0.5B-Instruct,494032768,24,896,bfloat16,NVIDIA GeForce RTX 3070,22.286,8,original,Why is Stephen A. Smith a great journalist?,9162,general_qa,False,39,128,True,1,True,2.898062099935487,143.148,"Stephen A. Smith is often considered one of the greatest journalists in history for several compelling reasons:
+
+1. **Innovative Reporting Techniques**: Smith pioneered and popularized many innovative reporting techniques that have since become standard practices in journalism. He introduced methods such as ""The Smith Method,"" which involves interviewing people directly to gather information from them without bias or preconceived notions.
+
+2. **Diverse Perspectives**: Smith was known for his ability to report on diverse topics and perspectives. His work often covered issues ranging from politics and social justice to science and technology, providing a broad range of viewpoints.
+
+3. **Transparency and Accountability**: Smith's",78.56178804083773,2026-12-01T16:44:04
+Qwen/Qwen2.5-0.5B-Instruct,494032768,24,896,bfloat16,NVIDIA GeForce RTX 3070,22.286,8,concise,"Why is Stephen A. Smith a great journalist?
+
+Please answer as briefly as possible, in one or two sentences.",9162,general_qa,False,52,82,False,2,True,1.869546900037676,94.9635,"Stephen A. Smith is considered a great journalist due to his extensive experience and expertise in journalism, particularly in the field of science and technology. He has been recognized for his work on topics such as climate change, space exploration, and scientific research, which have contributed significantly to public understanding and engagement with these subjects. His ability to present complex information clearly and engagingly has helped shape public discourse on important issues.",53.29877778576034,2026-12-01T16:44:08
+Qwen/Qwen2.5-0.5B-Instruct,494032768,24,896,bfloat16,NVIDIA GeForce RTX 3070,22.286,9,original,What is a GIS?,4376,general_qa,False,34,128,True,1,True,2.8961775000207126,141.004,"A Geographic Information System (GIS) is a software system that uses geographic data to support decision-making and information management. It allows users to analyze spatial relationships between different types of data, such as land use, population density, and transportation networks.
+
+GIS systems typically consist of several components:
+
+1. Data sources: These can include various types of geographic data, such as satellite imagery, topographic maps, and administrative boundaries.
+2. Processing tools: These allow users to manipulate and analyze the data in real-time or over time.
+3. Visualization tools: These enable users to create interactive visualizations of the data, which can help them understand complex patterns",76.45978823453838,2026-12-01T16:44:11
+Qwen/Qwen2.5-0.5B-Instruct,494032768,24,896,bfloat16,NVIDIA GeForce RTX 3070,22.286,10,original,"What are the three types of mobile app described in the passage.
+
+Mobile Apps are broadly classified into three types: native apps, hybrid and web apps. Native applications are designed specifically for a mobile operating system, typically iOS or Android. Web apps are written in HTML5 or CSS and typically run through a browser. Hybrid apps are built using web technologies such as JavaScript, CSS, and HTML5 and function like web apps disguised in a native container.",13173,information_extraction,True,118,128,True,1,True,2.8977053000126034,142.783,"The three main types of mobile apps mentioned in the passage are:
+
+1. **Native Apps**: These are designed specifically for a mobile operating system (iOS or Android). They are typically developed with the specific programming language and framework that is optimized for that platform. Examples include Apple's App Store and Google Play Store, which offer both native and cross-platform apps.
+
+2. **Web Apps**: These are written in HTML5, CSS, and JavaScript and are typically run through a browser. They can be accessed via websites and are often used to provide interactive content on mobile devices without requiring an app store or internet connection.
+
+3. **Hybrid Apps",78.2047396839191,2026-12-01T16:44:14
+Qwen/Qwen2.5-0.5B-Instruct,494032768,24,896,bfloat16,NVIDIA GeForce RTX 3070,22.286,11,original,"Extract when were the universities of Palencia and Salamanca established
+
+The 13th century also witnessed the Crown of Aragon, centred in Spain's north east, expand its reach across islands in the Mediterranean, to Sicily and Naples. Around this time the universities of Palencia (1212/1263) and Salamanca (1218/1254) were established. The Black Death of 1348 and 1349 devastated Spain.",5064,information_extraction,True,135,35,False,3,True,0.8009474666323513,40.458666666666666,"Palencia was founded in 1212/1263, while Salamanca was established in 1218/1254.",22.608751425298085,2026-12-01T16:44:16
+Qwen/Qwen2.5-0.5B-Instruct,494032768,24,896,bfloat16,NVIDIA GeForce RTX 3070,22.286,12,original,What is GraphQL?,12188,open_qa,False,33,128,True,1,True,2.881764599820599,142.949,"GraphQL stands for ""Query, Query, Query."" It's a query language that enables developers to retrieve data from APIs without having to explicitly define the schema of the data they're interested in. This makes it easier and more efficient to work with large datasets.
+
+Here’s how it works:
+
+1. **Query Language**: Developers use this language to describe what kind of data they want to fetch.
+2. **Schema Definition**: The developer defines the structure of the data they expect to receive. This includes fields, types, relationships, etc.
+3. **Execution**: When you make a request using GraphQL, the server executes your query against the database",78.72599412839814,2026-12-01T16:44:19
+Qwen/Qwen2.5-0.5B-Instruct,494032768,24,896,bfloat16,NVIDIA GeForce RTX 3070,22.286,13,original,Why is my car making a clicking sound when I try to start it? The lights are turning on for a little bit but the engine is not turning over. My car is not that old!,8627,open_qa,False,68,128,True,1,True,2.8827993001323193,147.434,"I'm sorry to hear about your car's issue. There could be several reasons why your car might be making a clicking sound while starting and not turning over properly. Here are some steps you can take to troubleshoot:
+
+1. **Check the Ignition System:**
+   - Ensure that the ignition switch is in the ""ON"" position.
+   - Check if there is any debris or dust between the spark plug and the distributor cap.
+
+2. **Inspect the Spark Plug:**
+   - Remove the spark plug from the engine block.
+   - Use a small brush to check the gap between the top of the spark plug and the bottom",83.18793479725113,2026-12-01T16:44:22
+Qwen/Qwen2.5-0.5B-Instruct,494032768,24,896,bfloat16,NVIDIA GeForce RTX 3070,22.286,14,original,"What is the Jones-Connally Act?
+
+The Jones–Connally Act was a New Deal Initiative passed by Congress in April 1934 as an extension to the Agricultural Adjustment Act. Largely in response to the great drought of 1933–1934, cattle ranchers acted against their former opposition to the commodification of cattle and appealed to the government for assistance in ridding of themselves of the millions of cattle they could no longer afford to feed or to keep alive without a loss on return.",11312,summarization,True,137,128,True,1,True,2.8720923999790102,139.678,"The Jones-Connally Act was indeed a significant piece of legislation during the Great Depression era, specifically enacted in April 1934. This act was part of the broader New Deal programs aimed at addressing economic challenges and restoring confidence in the economy.
+
+Key aspects of the Jones-Connally Act include:
+
+1. **Cattle Ranching Reform**: The act sought to address the issue of overproduction of cattle due to the severe drought of 1933-1934. It aimed to reduce the number of cattle that could be raised and sold, which would help alleviate the financial burden on farmers who had previously relied",75.67054877406777,2026-12-01T16:44:25
+Qwen/Qwen2.5-0.5B-Instruct,494032768,24,896,bfloat16,NVIDIA GeForce RTX 3070,22.286,15,original,"Tell me some important points about AICF from the given passage.
+
+The All India Carrom Federation (AICF) (Hindi: अखिल भारतीय कैरम फेडरेशन) is India's national sport federation for the indigenous game of carrom, sanctioning six to seven national-level tournaments per year. It is India's representative body in the International Carrom Federation. The AICF has 15 regional and 28 state subnational affiliate institutions, the largest of which is the Maharashtra Carrom Association, further subdivided into local organisations.",8951,summarization,True,159,128,True,1,True,2.891792300157249,145.234,"Here are some key points about the All India Carrom Federation (AICF):
+
+1. **Nationality**: The AICF is India's national sports federation for the indigenous game of carrom.
+  
+2. **Tournaments**: It sanctions six to seven national-level tournaments per year. These tournaments help in promoting and developing the sport among young people across the country.
+
+3. **Representative Body**: The AICF represents India at the International Carrom Federation level.
+
+4. **Affiliations**:
+   - **Regional Affiliation**: The AICF has 15 regional affiliates.
+   - **State Subnational",80.78751679869555,2026-12-01T16:44:28
+Qwen/Qwen2.5-0.5B-Instruct,494032768,24,896,bfloat16,NVIDIA GeForce RTX 3070,22.286,15,concise,"Tell me some important points about AICF from the given passage.
+
+The All India Carrom Federation (AICF) (Hindi: अखिल भारतीय कैरम फेडरेशन) is India's national sport federation for the indigenous game of carrom, sanctioning six to seven national-level tournaments per year. It is India's representative body in the International Carrom Federation. The AICF has 15 regional and 28 state subnational affiliate institutions, the largest of which is the Maharashtra Carrom Association, further subdivided into local organisations.
+
+Please answer as briefly as possible, in one or two sentences.",8951,summarization,True,172,48,False,2,True,1.0855188500136137,55.5025,"The All India Carrom Federation (AICF) is India's national sports federation for the indigenous game of carrom, sanctioning six to seven national-level tournaments per year. It represents India at the International Carrom Federation level.",31.3106269085966,2026-12-01T16:44:30

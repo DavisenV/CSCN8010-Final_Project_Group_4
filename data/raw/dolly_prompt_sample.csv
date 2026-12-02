@@ -1,0 +1,852 @@
+prompt_id,dolly_index,category,has_context,make_variant,prompt
+0,13363,brainstorming,False,False,Give me the list of British artists born before 1700
+1,7480,brainstorming,False,False,List the five most important quick keys on a PC
+2,1894,brainstorming,False,False,What is the best tea  near Bangalore
+3,9538,brainstorming,False,False,Are universities becoming obsolete ?
+4,5408,brainstorming,False,True,What are a lot of different options for traveling across New York City?
+5,550,brainstorming,False,False,What are some plastic use reduction ideas
+6,3071,brainstorming,False,False,Give me a bulleted list of the top five most followed Instagram profiles.
+7,8822,brainstorming,False,False,My trophy does not fit my suitcase because it is to big.  I need to travel.  What could I do?
+8,7766,brainstorming,False,True,What are good Virtual Reality concepts?
+9,10720,brainstorming,False,False,Give me a list of the best golf movies I've never seen.
+10,4992,brainstorming,False,False,Why capri is so famous
+11,8121,brainstorming,False,False,What are a few different ways to spend a free weekend
+12,2914,brainstorming,False,False,Think of seven different protein sources that humans like to eat
+13,932,brainstorming,False,False,Give me a bulleted list of the Seven Wonders of Portugal and their construction dates:
+14,12497,brainstorming,False,False,List several ways to take ice cubes out of a glass?
+15,226,brainstorming,False,True,List the Pokemon Go regions.
+16,6567,brainstorming,False,False,Give me a list of what to do with used brake rotors.
+17,3823,brainstorming,False,True,What are signs my partner is cheating?
+18,2045,brainstorming,False,False,"Give me a list of the last five ""best rap song"" Grammy winners (just tell me the song name and the performing artist)."
+19,8073,brainstorming,False,False,Can you explain how I can analyze Simba logs?
+20,13960,brainstorming,False,False,Pick the best starting five from all players in NBA history
+21,2288,brainstorming,False,False,Who are the last 7 men's icc world cup winners in ODI?
+22,523,brainstorming,False,False,What are some foods to cook to celebrate St. Patrick's Day?
+23,13576,brainstorming,False,False,Name five countries in the Southern Hemisphere
+24,7268,brainstorming,False,False,Which dynasties rules in Morocco ?
+25,10748,brainstorming,False,True,Tell me three ways to get coconut from a coconut tree
+26,14387,brainstorming,False,False,Think of a number of different ways you can cook eggs
+27,14516,brainstorming,False,True,What are all the possible answers from the magic 8 ball?
+28,4782,brainstorming,False,True,Name at least four different types of freshwater waterways
+29,8974,brainstorming,False,False,"Find an item from each category bellow that somehow relates to a banana.
+
+place
+animal
+vehicle
+feeling
+food
+tech
+song
+movie"
+30,4001,brainstorming,False,False,Give a list of the different kinds of fire trucks that exist.
+31,1975,brainstorming,False,False,Name some fruits that have red skin.
+32,3047,brainstorming,False,True,ways to generate electricity
+33,7081,brainstorming,False,False,What are some good body weight exercises for the upper body?
+34,9338,brainstorming,False,False,"Give me a list of the top ten tv shows, according to IMDb ratings."
+35,10742,brainstorming,False,True,Please list several after school activities my 8 year old daughter can participate in.
+36,2212,brainstorming,False,True,Give me a list of the best movies I've never seen.
+37,5102,brainstorming,False,False,7 factors led to nokia failure
+38,7436,brainstorming,False,True,What are some good date ideas for vegans?
+39,14138,brainstorming,False,False,Can you tell me three apex predators?
+40,3433,classification,False,False,"Identify which animal is domesticated or wild: Canary, Green pheasants"
+41,6051,classification,False,False,Tell me which is a language and which is a type of people: Malayali & Malayalam
+42,6492,classification,False,False,"Classify each of the following as a French or Italian company: Campari, Dior, Hermes, Ferrari, Prada"
+43,12571,classification,False,True,"Classify each of the following sports terminologies by sport: Earned Run Average, WHIP, Bicycle Kick, Touchdown, Safety, Quality Start, Runs, RBI, Stolen Base, Batting Average, Inning, Strikeout, Shortstop, Striker, Sweeper, Stopper, Relief Pitcher, Nutmeg, Slide Tackle, Extra Point, Barrel Rate, Midfielder, Yellow Card, Red Card, Corner Kick, Goal Kick, Set Piece, Direct Free Kick, FIFA, MLS, Concacaf, Half Volley, Full Volley, Base on Balls, Batter's Box, Mound, Breaking Ball, Slider, Designated Hitter, Knuckle Ball, No Hitter, Triple Play, Double Play, Wild Pitch, Linebacker, Running Back, Quarterback, Wide Receiver, Tight End, Chop Block"
+44,4905,classification,False,False,"Tell me if these are brands or companies: Kleenex, Procter & Gamble, Cadillac, Doritos, Chase?"
+45,7593,classification,False,False,"Identify which instrument is string or percussion: Tumba, Villu Paatu"
+46,3632,classification,False,False,"Classify each of the following as bright or dark: sun, lamp, cave, light, night, tunnel"
+47,2981,classification,False,True,"Classify each of the following as either characters from Star Wars or Star Trek: Jean Luc Picard, Grogu, Han Solo, Luke Skywalker, Data, Q, Darth Vader, Ahsoka, William Riker, James Kirk, Spock"
+48,7219,classification,False,False,"Identify which instrument is string or percussion: Thappu, Tati"
+49,2283,classification,False,True,"Tell me if the following music pieces are considered classical music, jazz music or pop music? The magic flute, Kind of blue, Wish you were here, Bach's Saint John Passion, Take five, We are the champions."
+50,5837,classification,False,True,"Please label which of the following appear in the game Clue as suspects, weapons, or rooms: Atrium, Billiard Room, Colonel Mustard, Conservatory, General Ketchup, Lead Pipe, Mrs. Peacock, Rope"
+51,537,classification,False,True,"Tell me if these drinks are alcoholic or not: Coca-Cola, Mountain Dew, Budweiser, Rum, Vodka, Tomato Juice, Orange Juice, Sprite, Tequila, Margarita"
+52,8313,classification,False,False,"Please tell me whether these are fish or fowl: salmon, chicken, tuna, swordfish, turkey, and halibut."
+53,3891,classification,False,False,"Identify which instrument is string or percussion: Crystallophone, Kacapi"
+54,4157,classification,False,False,"Tell me whether these are songs or video games: Madden, Fifa, Gimme Shelter, Running on Empty, New York New York, Call of Duty Modern Warfare, Fortnite, Sunday Morning, Mario Kart, Wonderwall"
+55,7849,classification,False,False,"Tell me whether these are animals or bands names: Eagles, Camels, Penguins, The Turtles, The Beatles, The Animals, Arctic Monkeys, Spain, France, Gorillas, Gorillaz, Crazy Horse, Lamb Of God, Beluga sturgeon"
+56,5321,classification,False,False,Categorize each of these as either liquids or solids.
+57,13265,classification,False,False,"Identify which instrument is string or percussion: Mridangam, Gambus"
+58,8909,classification,False,True,"Which characters belong to DC or Marvel Universe? Superman, Thor"
+59,2466,classification,False,True,"Classify each of the following as either a title by Margaret Atwood or Mary Shelley: The Handmaid's Tale, The Testaments, The Edible Woman, Oryx and Crake, The Year of the Flood, Frankenstein, The Last Man, Lodore, The Mortal Immortal, Maurice"
+60,11904,classification,False,False,"Which is an imperial or a metric measurement: yard, metre"
+61,10424,classification,False,False,"Identify which instrument is string or percussion: Galgo, Huobosi"
+62,4977,classification,False,False,"Classify the following numbers into natural, rational, irrational, integer, and complex: 
+
+1, 0, -10, pi, e, root(25), I*pi, root(2), 6/7, 5/6"
+63,612,classification,False,False,Who is Rajinikanth?
+64,5825,classification,False,False,"Which characters belong to DC or Marvel Universe? Joseph Martin, Ghost Rider"
+65,12172,classification,False,False,"Which of the following people were Prime Ministers of the United Kingdom? Margaret Thatcher, Winston Churchill, Queen Elizabeth II, Benjamin Disraeli, Thomas Cromwell"
+66,10323,classification,False,False,Is an apple a fruit or a vegetable
+67,10421,classification,False,True,"Identify which instrument is string or woodwind: Veena, Mizmar"
+68,3040,classification,False,True,"Classify the following ten cloud types by altitude :
+Cirrus, Cumulus, Stratus, Stratocumulus, Cumulonimbus, NimboStratus, Cirrocumulus, Cirrostratus, Altostratus, Altocumulus,"
+69,10939,classification,False,False,"Are these oceans or lakes: Superior, Michigan, Keuka, Ontario, Tahoe. and Yellowstone?"
+70,3080,classification,False,True,"Identify which instrument is string or percussion: Huiringua, Pipa"
+71,10687,classification,False,False,"I would like to build an investment portfolio with a balance of short term and longer term investments. For short term I would like a return on investment within two years. Please tell me which of these investments fall into the short-term bucket and which are longer-term:  10 year Treasury Bonds, Growth Stocks, Bitcoin, Index Funds, Precious Metals, High-yield Savings Accounts, 1-2 year Treasury Bonds, Real Estate."
+72,14053,classification,False,False,Which is a species of fish? Pike or Parrot
+73,778,classification,False,True,"Which films contain Tom Cruise and which do not contain Tom Cruise: ""Trading Places"", ""Risky Business"", ""The Hunt for Red October"", ""Top Gun"", ""The Hangover"", ""Born on the 4th of July"", ""Saving Private Ryan"", and ""Reds"""
+74,3083,classification,False,True,"Identify which instrument is string or percussion: Marimba, Hummel"
+75,3209,classification,False,True,"Tell me the country of these cities: Tokyo, London, New York, Taipei"
+76,6301,classification,False,True,"Identify which instrument is string or percussion: Crotale, Kannel"
+77,13978,classification,False,False,"Tell me whether these animals are a canine or a feline: French Bulldog, Siamese Cat, Sharpei"
+78,4562,classification,False,False,"Which of these are indoor and outdoor games: badminton, cricket, basketball, football, kho-kho, golf"
+79,9922,classification,False,False,"Identify which animal species is alive or extinct: Arctotherium, Eastern Lowland Gorilla"
+80,11418,closed_qa,True,False,"Given these paragraphs about a well-known Scottish University of some import, tell me specific details about when and where it was founded, what it's most well known for, and who are some of its most famous alumni.
+
+The University of Edinburgh (Scots: University o Edinburgh, Scottish Gaelic: Oilthigh Dhùn Èideann; abbreviated as Edin. in post-nominals) is a public research university based in Edinburgh, Scotland. Founded by the town council under the authority of a royal charter of King James VI in 1582 and officially opened in 1583, it is one of Scotland's four ancient universities and the sixth-oldest university in continuous operation in the English-speaking world. The university played an important role in Edinburgh becoming a chief intellectual centre during the Scottish Enlightenment and contributed to the city being nicknamed the ""Athens of the North."" Edinburgh is ranked among the top universities in the United Kingdom and the world.
+
+Edinburgh is a member of several associations of research-intensive universities, including the Coimbra Group, League of European Research Universities, Russell Group, Una Europa, and Universitas 21. In the fiscal year ending 31 July 2022, it had a total income of £1.262 billion, of which £331.6 million was from research grants and contracts. It has the third-largest endowment in the UK, behind only Cambridge and Oxford. The university has five main campuses in the city of Edinburgh, which include many buildings of historical and architectural significance such as those in the Old Town.
+
+Edinburgh is the seventh-largest university in the UK by enrolment and receives over 75,000 undergraduate applications per year, making it the second-most popular university in the UK by volume of applications. Edinburgh had the eighth-highest average UCAS points amongst British universities for new entrants in 2020. The university continues to have links to the royal family, having had Prince Philip, Duke of Edinburgh as its chancellor from 1953 to 2010 and Anne, Princess Royal since March 2011.
+
+The alumni of the university includes some of the major figures of modern history. Inventor Alexander Graham Bell, naturalist Charles Darwin, philosopher David Hume, and physicist James Clerk Maxwell studied at Edinburgh, as did writers such as Sir J. M. Barrie, Sir Arthur Conan Doyle, J. K. Rowling, Sir Walter Scott, and Robert Louis Stevenson. The university counts several heads of state and government amongst its graduates, including three British Prime Ministers. Three Supreme Court Justices of the UK were educated at Edinburgh. As of January 2023, 19 Nobel Prize laureates, four Pulitzer Prize winners, three Turing Award winners, and an Abel Prize laureate and Fields Medalist have been affiliated with Edinburgh as alumni or academic staff. Edinburgh alumni have won a total of ten Olympic gold medals."
+81,4101,closed_qa,True,False,"Given this text, what is the third wealthiest state in the USA?
+
+Hawaii became a unified, internationally recognized kingdom in 1810, remaining independent until American and European businessmen overthrew the monarchy in 1893; this led to annexation by the U.S. in 1898. As a strategically valuable U.S. territory, Hawaii was attacked by Japan on December 7, 1941, which brought it global and historical significance, and contributed to America's decisive entry into World War II. Hawaii is the most recent state to join the union, on August 21, 1959. In 1993, the U.S. government formally apologized for its role in the overthrow of Hawaii's government, which spurred the Hawaiian sovereignty movement.
+
+Historically dominated by a plantation economy, Hawaii remains a major agricultural exporter due to its fertile soil and uniquely tropical climate in the U.S. Its economy has gradually diversified since the mid-20th century, with tourism and military defense becoming the two largest sectors. The state attracts tourists, surfers, and scientists with its diverse natural scenery, warm tropical climate, abundance of public beaches, oceanic surroundings, active volcanoes, and clear skies on the Big Island. Hawaii hosts the U.S. Pacific Fleet, the world's largest naval command, as well as 75,000 employees of the Defense Department.
+
+Its relative isolation results in one of the highest costs of living in the United States, and Hawaii is the third-wealthiest state."
+82,6942,closed_qa,True,False,"Given this paragraph about Riot Games' history, which game was used an indication that games could be supported and monetized long-term?
+
+Riot Games' founders Brandon ""Ryze"" Beck and Marc ""Tryndamere"" Merrill became friends while roommates at the University of Southern California, where the two studied business. Beck and Merrill believed too many video game developers diverted their focus from game to game too often, distinguishing Defense of the Ancients as an indication that games could be supported and monetized long-term. They also drew inspiration from Asian video game designers who released their games for no up-front cost and instead charged for additional perks."
+83,7601,closed_qa,True,True,"Given this paragraph, in what part of England does the River Thames flow, and what is its length in kilometres?
+
+The River Thames (/tɛmz/ (listen) TEMZ), known alternatively in parts as the River Isis, is a river that flows through southern England including London. At 215 miles (346 km), it is the longest river entirely in England and the second-longest in the United Kingdom, after the River Severn. The river rises at Thames Head in Gloucestershire and flows into the North Sea near Tilbury, Essex and Gravesend, Kent, via the Thames Estuary. From the west it flows through Oxford (where it is sometimes called the Isis), Reading, Henley-on-Thames and Windsor. The Thames also drains the whole of Greater London."
+84,765,closed_qa,True,True,"According to this paragraph, tell me what is referred to as the most exciting collegiate sporting event.
+
+In 2019, Virginia men's basketball won the NCAA Championship in ""March Madness"", the single-elimination national college basketball tournament considered by YouGov polled American viewers (as of the same year) to be the most exciting collegiate sporting event. In 2015, when Virginia first won its first Capital One Cup its teams won the 2014 College Cup, the 2015 College World Series, and the 2015 NCAA Tennis Championships. When it repeated the feat in 2019, the program won both March Madness and the 2019 Men's Lacrosse Championship."
+85,4396,closed_qa,True,True,"How long does it take to recover from a sinus infection?
+
+Generally sinusitis starts off as a common viral infection like common cold. This infection generally subsides within 5 to 7 days. During this time the nasal structures can swell and facilitate the stagnation of fluids in sinuses that leads to acute sinusitis which lasts from 6th day of the infection to 15th day. From the 15th day to 45th day of the infection comes the subacute stage followed by chronic stage. Whenever a chronic stage patient's immunity takes a hit the infection moves to ""acute on sinusitis"" stage and moves back to chronic when the immunity is up."
+86,790,closed_qa,True,False,"Who did John Evelyn support during the English Civil War?
+
+Sir John Evelyn (1591–1664) was an English politician who sat in the House of Commons at various times between 1628 and 1660. He reluctantly supported the Parliamentary side in the English Civil War.
+
+Evelyn was the son of Sir John Evelyn of Kingston, Godstone, Surrey and Marden, MP and his wife Elizabeth Stever, daughter of William Stever of Kingston upon Thames. He was baptised at Kingston upon Thames on 20 October 1591. He was admitted at Emmanuel College, Cambridge on 13 March 1606. He was a member of the Virginia Company in 1612 and of the East India Company in 1624. He was a JP for Surrey from 1624."
+87,4087,closed_qa,True,False,"Given a reference text about George Koukou, tell me when he was arrested and why.
+
+George Koukou (born 25 May 1945) was acting Speaker of the National Transitional Legislative Assembly of Liberia from 17 March 2005 to January 2006. Originally from Nimba County, he now resides in the capital city of Monrovia. He is a member of the Mano ethnic group.
+
+Prior to becoming a member of the National Transitional Legislative Assembly, Koukou was a senator from Nimba County. Koukou replaced George Dweh as Speaker of the transitional legislature on 17 March 2005 after Dweh was suspended indefinitely on 14 March for spending money without proper authorization.
+
+On 17 July 2007, Koukou was arrested along with several others, including former army chief of staff Charles Julue, for alleged participation in a coup plot against President Ellen Johnson Sirleaf. He and Julu were charged with treason. Koukou claimed that he did not have the money to hire a lawyer. On 27 August, Monrovia Magistrate Court Judge Milton Taylor ruled that his court could not try Koukou because treason was above its jurisdiction, and he transferred the trial to Criminal Court ""A""."
+88,11708,closed_qa,True,True,"Given this paragraph on Lady Gaga, tell me where she was born, the middle and high school she attended and how she considered herself in high school.
+
+Stefani Joanne Angelina Germanotta was born on March 28, 1986, at Lenox Hill Hospital in Manhattan, New York City, to an upper middle class Catholic family. Both of her parents have Italian ancestry. Her parents are Cynthia Louise (née Bissett), a philanthropist and business executive, and Internet entrepreneur Joseph Germanotta, and she has a younger sister named Natali. Brought up on the Upper West Side of Manhattan, Gaga said in an interview that her parents came from lower-class families and worked hard for everything. From age 11, she attended the Convent of the Sacred Heart, a private all-girls Roman Catholic school. Gaga has described her high-school self as ""very dedicated, very studious, very disciplined"" but also ""a bit insecure"". She considered herself a misfit and was mocked for ""being either too provocative or too eccentric"""
+89,4631,closed_qa,True,False,"Given this paragraph about Fyre Festival, would you say that it was a successful event?
+
+Fyre Festival was a fraudulent luxury music festival founded by con artist Billy McFarland and rapper Ja Rule. It was created with the intent of promoting the company's Fyre app for booking music talent. The festival was scheduled to take place on April 28–30 and May 5–7, 2017, on the Bahamian island of Great Exuma."
+90,1587,closed_qa,True,True,"Which is better the Free Software Movement or the Open Source Initiative?
+
+Both the modern free software movement and the Open Source Initiative were born from a common history of Unix, Internet free software, and the hacker culture, but their basic goals and philosophy differ, the free software movement being more focused on the ethics of software, and their open source counterparts being more focused on practical benefits. The Open Source Initiative chose the term ""open source,"" in founding member Michael Tiemann's words, to ""dump the moralizing and confrontational attitude that had been associated with 'free software'"" and instead promote open source ideas on ""pragmatic, business-case grounds."""
+91,1483,closed_qa,True,False,"What is the population in Suwon?
+
+Suwon (Korean: 수원; Hanja: 水原; lit. Waterfield, Korean pronunciation: [sʰu.wʌn]) is the capital and largest city of Gyeonggi-do, South Korea's most populous province which surrounds Seoul, the national capital. Suwon lies about 30 km (19 mi) south of Seoul. It is traditionally known as ""The City of Filial Piety"". With a population close to 1.3 million, it is larger than Ulsan, although it is not governed as a metropolitan city."
+92,9955,closed_qa,True,False,"How many times does Fred Allison try to escape captivity?
+
+British Captain Fred Allison bids farewell to his new wife, Monica, whom he has only known for six days, and sets out to serve in World War I. He ends up a prisoner of war (POW), tortured by the fact that his wife has not written to him since the early days of his two year captivity.
+
+When a fellow inmate shoots a guard, the prisoners make an impromptu unsuccessful dash for freedom, resulting in much bloodshed on both sides. As punishment, they are locked in a crowded cell for about a month. Finally, a new commandant, Oberst Carl Ehrlich, takes charge of the camp. Allison persuades Ehrlich (a fellow Oxford alumnus) to rescind the punishment.
+
+One day, a fresh batch of POWs arrives. Allison is delighted to find his oldest and best friend among them, Royal Flying Corps Lieutenant Jack ""Dig"" Digby. For some reason though, Dig is not as pleased to see him. However, Allison attributes that to their situation. Dig is determined to escape, regardless of the consequences to his fellow prisoners. He does manage to break free, stealing an aircraft from the nearby airfield."
+93,1206,closed_qa,True,False,"What is the top floor of the King's Building based on this article? What floor is found below that?
+
+The King's Building is a Grade I listed building that forms part of the Strand Campus of King's College London in the United Kingdom. Originally named the College Building, the King's Building was designed by Sir Robert Smirke in the course of the College's foundation in 1829. As the founding building, it was built between 1829 and 1831 on land granted to King's College by the Government to complete the riverside frontage of Somerset House.
+
+There are today a total of eight floors in the King's Building: Basement level, Ground level, Levels 1 to 4, Level 4U and Level 6. The King's Building houses a number of administrative departments (Estates & Facilities Offices, Admissions Office, Accommodation and Cashiers' Office), lecture theatres (most notably the Edmond J. Safra Lecture Theatre and Anatomy Lecture Theatre), the College Chapel, the Great Hall, various function rooms (Old Council Room, Committee Room, River Room, Somerset Room, St David's Room), study rooms and a catering outlet."
+94,2555,closed_qa,True,True,"Given this paragraph about history of China, what is the name of the river that nurtured China's civilization.
+
+The history of the area now known as China has alternated between periods of prosperity, political unity, and peace and periods of war and statehood. The Yellow River nurtured China's civilization. Between eras of multiple kingdoms and warlordism, Chinese dynasties have ruled parts or all of China; in some eras control stretched as far as Xinjiang, Tibet and Inner Mongolia, as at present. The regions were occupied by other people-groups; often, non-settled peoples of the steppe identified as Mongolic, Turkic and Khitan. With thousands of years of continuous history, China is among the world's oldest civilizations and is regarded as one of the cradles of civilization."
+95,3611,closed_qa,True,False,"Heres a summary of Gioia Del Colle, a town in Italy that I will be traveling to, how should I pack?
+
+Gioia del Colle (pronounced [ˈdʒɔːja del ˈkɔlle]; Barese: Sciò) is a town and comune of the Metropolitan City of Bari, Apulia, southern Italy. The town is located on the Murge plateau at 360 metres (1,180 ft) above sea level, between the Adriatic and Ionian Seas.
+
+Physical geography
+Territory
+Gioia del Colle is on the top of a hill at 360 m a.s.l. It is located in the southern part of the Murge, in the ""Sella di Gioia del Colle"". It is between the North-West Murge and the South-West Murge and the Adriatic Sea and the Ionian Sea. The municipal area has an area of 206.48 km² and it reaches a maximum altitude of 435 m a.s.l. and a minimum of 296 m a.s.l. Its area borders to the North-West with Acquaviva delle Fonti, to the North with Sammichele di Bari, to the North-East with Turi, to the East with Putignano and Noci, to the South-East with Mottola, to the South with Castellaneta, to the South-West with Laterza and to the West with Santeramo in Colle.
+
+Gioia del Colle's orography
+The landscape is characterized by large wooded areas, in which the Macedonian oaks dominate, more than the downy oak. In particular the Bosco Romanazzi and Serra Capece constitute the most conspicuous part of the wooded area of Gioia del Colle and they extend from Mount Sannace archaeological area to the provincial road that leads to Noci.
+
+The western part of the area is part of the North-West Murge, with isoipse that exceed 400 m a.s.l. towards Santeramo and Laterza, while the Eastern one is part of the South-East Murge, with isoipse over 400 m a.s.l. towards Noci. In the middle, on the contrary, there is a depression (saddle) with an average altitude of 340 m a.s.l., interrupted only by the 360-meter hill on which the city lies.
+
+Climate
+Gioia del Colle's climate is mediterranean (Köppen Csa), but it has peaks of continentality due to the altitude and the distance from the sea. Temperature varies between −2 e +12 °C in winter, while it varies between +18 e +35 °C with a high percentage of humidity in summer. Annual rainfall is around 600 mm. It often snows, about once a year, especially if there is cold air of Balkan origin."
+96,3491,closed_qa,True,False,"Why is prioritizing diversity hiring in an organization important?
+
+Diversity is believed to bring substantial benefits such as better decision making and improved problem solving, greater creativity and innovation, which leads to enhanced product development, and more successful marketing to different types of customers"
+97,12714,closed_qa,True,True,"What are the titans?
+
+Attack on Titan (Japanese: 進撃の巨人, Hepburn: Shingeki no Kyojin, lit. 'The Advancing Giant') is a Japanese manga series written and illustrated by Hajime Isayama. It is set in a world where humanity is forced to live in cities surrounded by three enormous walls that protect them from gigantic man-eating humanoids referred to as Titans; the story follows Eren Yeager, who vows to exterminate the Titans after they bring about the destruction of his hometown and the death of his mother. It was serialized in Kodansha's monthly magazine Bessatsu Shōnen Magazine from September 2009 to April 2021, with its chapters collected in 34 tankōbon volumes."
+98,7225,closed_qa,True,True,"Given this paragraph about the town of Birkenhead, what the does the name Birkenhead probably mean?
+
+The name Birkenhead probably means ""headland overgrown with birch"", from the Old English bircen meaning birch tree, of which many once grew on the headland which jutted into the river at Woodside. The name is not derived from the Birket, a stream which enters the Mersey between Birkenhead and Seacombe. The Birket is a later name which was introduced by Ordnance Survey."
+99,863,closed_qa,True,False,"In what year did Apple debut the 'Mac Operating System'?
+
+In 1984, Apple debuted the operating system that is now known as the """"Classic"""" Mac OS with its release of the original Macintosh System Software. The system, rebranded """"Mac OS"""" in 1997, was pre-installed on every Macintosh until 2002 and offered on Macintosh clones for a short time in the 1990s. Noted for its ease of use, it was also criticized for its lack of modern technologies compared to its competitors.
+
+The current Mac operating system is macOS, originally named """"Mac OS X"""" until 2012 and then """"OS X"" until 2016. Developed between 1997 and 2001 after Apple's purchase of NeXT, Mac OS X brought an entirely new architecture based on NeXTSTEP, a Unix system, that eliminated many of the technical challenges that the classic Mac OS faced. The current macOS is pre-installed with every Mac and receives a major update annually. It is the basis of Apple's current system software for its other devices – iOS, iPadOS, watchOS, and tvOS."
+100,8736,closed_qa,True,False,"When was MIT founded?
+
+The Massachusetts Institute of Technology (MIT) is a private land-grant research university in Cambridge, Massachusetts. Established in 1861, MIT has played a significant role in the development of many areas of modern technology and science."
+101,13340,closed_qa,True,False,"What is a Druid?
+
+A druid was a member of the high-ranking class in ancient Celtic cultures. Druids were religious leaders as well as legal authorities, adjudicators, lorekeepers, medical professionals and political advisors. Druids left no written accounts. While they were reported to have been literate, they are believed to have been prevented by doctrine from recording their knowledge in written form. Their beliefs and practices are attested in some detail by their contemporaries from other cultures, such as the Romans and the Greeks."
+102,10938,closed_qa,True,True,"To which town in the UK did the Ford Motor Company relocate to in 1931?
+
+In 1931 the Ford Motor Company relocated from Trafford Park in Manchester, to a larger new plant in Dagenham, which was already the location of supplier Briggs Motorway Bodies. A 500-acre (200 ha) riverside site was developed to become Europe's largest car plant, a vast vertically integrated site with its own blast furnaces and power station, importing iron ore and exporting finished vehicles. By the 1950s Ford had taken over Briggs at Dagenham and its other sites at Doncaster, Southampton, Croydon and Romford. At its peak the Dagenham plant had 4,000,000 square feet (370,000 m2) of floor space and employed over 40,000 people, although this number gradually fell during the final three decades of the 20th century as production methods advanced and Ford invested in other European factories as well. Some of Britain's best selling cars, including the Fiesta, Escort, Cortina and Sierra, were produced at the plant over the next 71 years."
+103,310,closed_qa,True,False,"What are the official languages of the United Nations?
+
+The official languages of the United Nations are the six languages that are used in UN meetings and in which all official UN documents are written. In the six languages, four are the official language or national language of permanent members in the Security Council, while the remaining two are used due to the large number of their speakers. In alphabetical order of the Latin alphabet, they are:
+
+Arabic (Modern Standard Arabic) – official or national language of several countries in the Middle East and North Africa, and used in the Arab world.
+Chinese (Mandarin Chinese in simplified Chinese characters) – official language of the People's Republic of China.
+English – majority and de facto official language of the United Kingdom, the United States and Australia, and majority (de jure) official language of Canada and New Zealand. It is also the most popular language, the most popular lingua franca, and a majority and/or official language in several other countries and territories.
+French – official language of France. It is also official in Belgium, Switzerland, Canada, and several countries in Africa.
+Russian – official language of the Russian Federation. It is also used in several post-Soviet states.
+Spanish – official or national language in 18 countries and one territory in the Americas (mostly Latin America or Hispanic America), Spain, and Equatorial Guinea."
+104,3219,closed_qa,True,False,"Who did Stafford throw touchdown passes to in Super Bowl LV?
+
+Against the Cincinnati Bengals in Super Bowl LVI, Stafford and the Rams came away victorious on their home field with a final score of 23–20. Scoring started early in the first quarter thanks to a long drive that culminated in a Odell Beckham Jr. touchdown reception. The Bengals managed a field goal to make the score 7–3. Stafford then tossed another touchdown to wide receiver Cooper Kupp on the next possession to extend the lead to 13–3. On the first play of the second half, however, the Bengals retook the lead, 17–13. After field goals by both teams, the Rams trailed by a score of 20–16 in the fourth quarter. Stafford orchestrated a drive in the final minutes that ended with another touchdown pass to Kupp to regain the lead at 23–20. Overall, Stafford completed 26 of his 40 pass attempts for 283 yards, three passing touchdowns, and two interceptions as he earned his first championship ring in his first season with the Rams."
+105,3976,closed_qa,True,False,"Why was Tamazulapam del Espíritu Santo placed under quarantine?
+
+Tamazulapam del Espíritu Santo is a town and municipality in Oaxaca in south-western Mexico. The municipality is at an altitude of 2,040 meters. It is part of the Sierra Mixe district within the Sierra Norte de Oaxaca Region.
+
+The municipality has a total population of 6,908, and the town has a population of 2,372.
+
+Municipal President Artemio Ortiz Ricardez died on May 13, 2020 during the COVID-19 pandemic in Mexico. The town had been placed under quarantine after its first reported case on May 10."
+106,2507,closed_qa,True,False,"Given this paragraph about e-readers, what is the e-reader designed and marketed by Amazon?
+
+Amazon Kindle is a series of e-readers designed and marketed by Amazon. Amazon Kindle devices enable users to browse, buy, download, and read e-books, newspapers, magazines and other digital media via wireless networking to the Kindle Store. The hardware platform, which Amazon subsidiary Lab126 developed, began as a single device in 2007. Currently, it comprises a range of devices, including e-readers with E Ink electronic paper displays and Kindle applications on all major computing platforms. All Kindle devices integrate with Windows and macOS file systems and Kindle Store content and, as of March 2018, the store had over six million e-books available in the United States."
+107,3426,closed_qa,True,True,"Given a reference text about S26, tell me where it begins and ends.
+
+S26 is a line on the Berlin S-Bahn. It runs from Teltow in the district (Kreis) of Potsdam-Mittelmark via Südkreuz, through the Berlin Nord-Süd Tunnel with a stop at Friedrichstraße, and ends in Waidmannslust in the borough of Reinickendorf. On weekends the S26 runs from Teltow to Potsdamer Platz.
+
+Trains on this line run every 20 minutes. This interval is in sections shortened to a 10-minute interval by the S25. There is no night service on this line."
+108,7571,closed_qa,True,True,"Given this paragraph about stainless steel, which of the two series contains the most nickel content?
+
+There are two subgroups of austenitic stainless steel. 300 series stainless steels achieve their austenitic structure primarily by a nickel addition while 200 series stainless steels substitute manganese and nitrogen for nickel, though there is still a small nickel content."
+109,745,closed_qa,True,False,"Who played Harry Bosch in the eponymous TV series?
+
+Detective Hieronymus ""Harry"" Bosch is a fictional character created by American author Michael Connelly. Bosch debuted as the lead character in the 1992 novel The Black Echo, the first in a best-selling police procedural series now numbering 24 novels.
+
+The novels are more or less coincident in timeframe with the year in which they were published. Harry, as he is commonly known by his associates, is a veteran police homicide detective with the Los Angeles Police Department. He was named after the 15th-century Dutch artist Hieronymus Bosch.
+
+Titus Welliver portrayed the title character from 2015 to 2021 in Bosch, a television series adapted from the novels, and from 2022 in its spin-off series Bosch: Legacy."
+110,3608,closed_qa,True,False,"When and where was the field of AI officially born?
+
+Dartmouth Workshop 1956: the birth of AI
+The Dartmouth Workshop of 1956 was organized by Marvin Minsky, John McCarthy and two senior scientists: Claude Shannon and Nathan Rochester of IBM. The proposal for the conference included this assertion: ""every aspect of learning or any other feature of intelligence can be so precisely described that a machine can be made to simulate it"". The participants included Ray Solomonoff, Oliver Selfridge, Trenchard More, Arthur Samuel, Allen Newell and Herbert A. Simon, all of whom would create important programs during the first decades of AI research. At the workshop Newell and Simon debuted the ""Logic Theorist"" and McCarthy persuaded the attendees to accept ""Artificial Intelligence"" as the name of the field. The 1956 Dartmouth workshop was the moment that AI gained its name, its mission, its first success and its major players, and is widely considered the birth of AI. The term ""Artificial Intelligence"" was chosen by McCarthy to avoid associations with cybernetics and connections with the influential cyberneticist Norbert Wiener."
+111,13864,closed_qa,True,True,"When did the Artificer class first appear in D&D
+
+The artificer is a playable character class in the Dungeons & Dragons (D&D) fantasy role-playing game. The Artificer first appeared as a full class in the 3.5 edition of D&D and was introduced in the Eberron campaign setting. The artificer is a unique base class that reflects many of the core themes of Eberron."
+112,11276,closed_qa,True,True,"Given the reference text below about Larry Bird, tell me where he was born, what he did for a living, and who his greatest professional rival was.
+
+Larry Joe Bird (born December 7, 1956) is an American former professional basketball player, coach, and executive in the National Basketball Association (NBA). Nicknamed ""the Hick from French Lick"" and ""Larry Legend"", Bird is widely regarded as one of the greatest basketball players of all time. He is the only person in NBA history to be named Rookie of the Year, Most Valuable Player, Finals MVP, All-Star MVP, Coach of the Year, and Executive of the Year. Growing up in French Lick, Indiana, he was a local basketball star. Highly recruited, he initially signed to play college basketball for coach Bob Knight of the Indiana Hoosiers, but Bird dropped out after one month and returned to French Lick to attend a local community college. The next year he attended the smaller Indiana State University, ultimately playing three years for the Sycamores. Drafted by the Boston Celtics with the sixth overall pick in the 1978 NBA draft after his second year at Indiana State, Bird elected to stay in college and returned for the 1978–1979 season. He then led his team to an undefeated regular season. The season finished with a national championship game match-up of Indiana State against Michigan State and featured a highly anticipated match-up of Bird against Michigan State great Magic Johnson, thus beginning a career-long rivalry that the two shared for over a decade.
+https://en.wikipedia.org/wiki/Larry_Bird"
+113,12356,closed_qa,True,False,"Given a reference text about Stanley Franklin Browne, how many aerial victories during World War II did he have and what did he do when he returned from the war.
+
+Stanley Franklin Browne, DFC & Bar (29 October 1919 – 13 January 2011) was a New Zealand flying ace of the Royal New Zealand Air Force (RNZAF) during the Second World War. He was officially credited with at least five aerial victories.
+
+Born in Wellington, Browne was a university student when he joined the RNZAF in March 1941. Once his flight training in New Zealand was completed, he proceeded to the United Kingdom to serve with the Royal Air Force. He was posted to No. 485 Squadron in early 1942 but was shot down later in the year over Germany-occupied France. With the help of the French Resistance he avoided the Germans and made his way to the south of France. He was caught when crossing the border into Vichy France and was interned for several weeks. He escaped captivity and eventually back to the United Kingdom. He was transferred to the Middle East where he ferried aircraft before being posted to No. 93 Squadron. He flew Supermarine Spitfires in the Tunisian campaign and in the Allied invasion of Sicily, shooting down a number of German aircraft before being rested in December 1943. After a spell on instructing duties he returned to operational flying with No. 485 Squadron during the final stages of the war in Europe. He briefly commanded the squadron before it was disbanded in August 1945.
+
+Returning to civilian life after the war, he returned to his university studies, becoming a chemist. He briefly served in the New Zealand Territorial Air Force and later became a farmer and then a teacher. He died in 2011, aged 91, at Tauranga."
+114,9863,closed_qa,True,True,"Is Davos worth traveling?
+
+Davos is an Alpine resort town and a municipality in the Praettigau/Davos Region in the canton of Graubuenden, Switzerland. It has a permanent population of 10,832 (2020). Davos is located on the river Landwasser, in the Rhaetian Alps, between the Plessur and Albula Ranges.
+
+The municipality covers nearly the entire valley of the Landwasser, and the centre of population, economic activity, and administration is two adjacent villages: Davos Dorf (German: Davos Village) and Davos Platz (Davos Place), at 1,560 m (5,120 ft) above sea level.
+
+Gaining prominence in the 19th century as a mountain health resort, Davos is perhaps best known today for hosting the World Economic Forum—often referred to simply as ""Davos""—an annual meeting of global political and corporate leaders. With a long history of winter sport, Davos also has one of Switzerland's largest ski resorts, and hosts the international Spengler Cup ice hockey tournament each December.
+
+https://en.wikipedia.org/wiki/Davos"
+115,8258,closed_qa,True,False,"Which duke visited Swarcliffe Hall in 1888?
+
+Swarcliffe Hall is a large hall that was constructed in 1800 in Birstwith, near Harrogate, England. The current house was built by John Greenwood in 1850, who engaged Major Rohde Hawkins as his architect, and is a Grade II listed building.
+
+The original Swarcliffe Hall was built on the site c1800 by the Blessard family, however the current hall which was built by the Greenwood family was completed in 1850. Charlotte Brontë was employed as a governess at the hall in 1839 and it is said her time spent there helped inspire her novel Jane Eyre.
+
+Prince Albert Victor, Duke of Clarence and Avondale visited the hall in 1888 and again during the following year whilst opening the New Bath Hospital in nearby Harrogate."
+116,4146,closed_qa,True,False,"Given this paragraph about the movie 'The Bridge on the River Kwai', why did the writers have to work in secret?
+
+It was initially scripted by screenwriter Carl Foreman, who was later replaced by Michael Wilson. Both writers had to work in secret, as they were on the Hollywood blacklist and had fled to the UK in order to continue working. As a result, Boulle, who did not speak English, was credited and received the Academy Award for Best Adapted Screenplay; many years later, Foreman and Wilson posthumously received the Academy Award."
+117,10001,closed_qa,True,False,"What is hidden at Oak Island?
+
+Oak Island has been a subject for treasure hunters ever since the late 1700s, with rumours that Captain Kidd's treasure was buried there. While there is little evidence to support what went on during the early excavations, stories began to be published and documented as early as 1856. Since that time there have been many theories that extend beyond that of Captain Kidd which include among others religious artifacts, manuscripts, and Marie Antoinette's jewels. The ""treasure"" has also been prone to criticism by those who have dismissed search areas as natural phenomena."
+118,10513,closed_qa,True,False,"Given a reference text about Anne Elizabeth Howells, tell me the names' of her parents and how she died.
+
+Anne Elizabeth Howells (12 January 1941 – 18 May 2022) was a British operatic mezzo-soprano.
+
+Biography
+Howells was born in Southport, Lancashire on 12 January 1941, the daughter of Trevor Howells and Mona Howells (née Hewart). She was educated at Sale Grammar School, where her teachers included Alfred Higson. She further studied music at the Royal Manchester College of Music (now the Royal Northern College of Music), where her teachers included Frederic Cox. Howells continued singing studies with Vera Rózsa.
+
+Howells sang in productions at Glyndebourne, the Royal Opera House, and with the Metropolitan Opera in New York, the Lyric Opera of Chicago, the opera houses of both San Francisco and Los Angeles, the four Parisian opera houses, the Grand Théâtre de Genève, the Salzburger Festspiele, the Vienna Staatsoper, the Carnegie Hall, and the Musikverein of Vienna. She sang in the premieres of Rolf Liebermann's Forêt (as Régine), Nicholas Maw's The Rising of the Moon (as Cathleen) and of Richard Rodney Bennett's Victory (as Lena). Following her retirement from public performance, Howells taught at the Royal Academy of Music."
+119,313,closed_qa,True,False,"What's the game engine used by Bethesda before Creation Engine? And what's the last game make with it?
+
+After using the Gamebryo engine to create The Elder Scrolls III: Morrowind, The Elder Scrolls IV: Oblivion, and Fallout 3, Bethesda decided that Gamebryo's capabilities were becoming too outdated and began work on the Creation Engine for their next game, The Elder Scrolls V: Skyrim, by forking the codebase used for Fallout 3.
+
+Following the completion of Skyrim, Bethesda set out to enhance the graphical core of the Creation Engine by first adding a physically based deferred renderer to allow for more dynamic lighting and to paint materials object surfaces with realistic materials. Bethesda worked with technology company Nvidia to implement volumetric lighting through a technique that makes use of hardware tesselation. Additionally the updated version of the Creation Engine powering Bethesda's Fallout 4 offers more advanced character generation."
+120,12015,creative_writing,False,False,Explain telephone numbering system of Russia ?
+121,5582,creative_writing,False,False,Why is Utah a top destination for skiing
+122,5069,creative_writing,False,True,"Write a short story about a young aboriginal man seeking guidance on his place in the world.  Have him consult a wise elder, who will share wisdom and perspective."
+123,13415,creative_writing,False,False,Make up a plausible fishing story about the one that got away. Write in the first person.
+124,5803,creative_writing,False,True,Write one paragraph on the relevance of AI/ML in the field of Data Engineering
+125,9061,creative_writing,False,False,I'm about to leave San Francisco and I love my rickety old apartment. Write it a tribute and make it poetic!
+126,14563,creative_writing,False,True,Who are the avengers?
+127,4056,creative_writing,False,True,"Let's say you have one million dollars, how are you going to invest that?"
+128,2619,creative_writing,False,True,Write a short story about a person talking about how they are going on an airplane journey for the first time. The story should include an unexpected sad outcome at the end.
+129,8309,creative_writing,False,False,Do the new shift rules in Major League Baseball make the game more exciting?
+130,2993,creative_writing,False,True,America’s cup comeback
+131,10950,creative_writing,False,False,Write a story about an ice fishing trip in Minnesota. Make sure to include what you need for a successful trip.
+132,11642,creative_writing,False,False,"Write an e-mail to the office asking employees to clean their coffee mugs rather than leave them in the sink. It should be polite, but express some annoyance."
+133,11798,creative_writing,False,True,Which movie do you like the most and why do you like it?
+134,9635,creative_writing,False,False,Write a brief passage or elaborate in favour of or against the use or impact of social media in our day to day life.
+135,10712,creative_writing,False,True,Argue that large language models are not conscious.
+136,14884,creative_writing,False,False,What makes you smile? What makes you happy?
+137,96,creative_writing,False,False,Write a short story about a person who discovers a hidden room in their house. The story should include a plot twist and a clear resolution at the end.
+138,3158,creative_writing,False,False,Write a description detailing why Soccer is better than Basketball.
+139,56,creative_writing,False,True,Write a short paragraph about why you should not have both a pet cat and a pet bird.
+140,10992,creative_writing,False,False,What is the best way to make an AreoPress coffee
+141,123,creative_writing,False,False,write a short essay on California wild fire
+142,5990,creative_writing,False,False,What Indian sport is like baseball?
+143,2682,creative_writing,False,False,"From a 10-year old child's perspective, write a short summary of a visit to the Rijksmuseum for the Vermeer exhibition."
+144,11914,creative_writing,False,False,What bosses are there and what is their loot in Chapter four season 2 in Fortnite
+145,12146,creative_writing,False,True,How to prevent the extinction of the human species?
+146,2039,creative_writing,False,True,What are some of the things to know about New York City?
+147,8849,creative_writing,False,False,"I have wine tasting plans for the weekend , give me some tips so that I look like an expert"
+148,12423,creative_writing,False,False,Write an essay about whether corona policy measures are beneficial towards society or not
+149,2887,creative_writing,False,True,How can I ask my aging father-in-law to see the cardiologist when he doesn't want to go?
+150,1774,creative_writing,False,False,"Write a manifesto for the ""Be IRL"" movement. The movement advocates being present to your surroundings and fellow humans, vs being immersed in the virtual world created by our smartphones."
+151,11234,creative_writing,False,False,What are the various methods to offer support for the improvement of the traditionally underprivileged sections of the society?
+152,6691,creative_writing,False,True,What are the best day trips near San Francisco?
+153,10737,creative_writing,False,False,how to handle loneliness in your life?
+154,14752,creative_writing,False,True,Write the first paragraph of a blog post describing the appeal of Cape Cod as a vacation destination.
+155,3896,creative_writing,False,False,What do I need to know about drones to become a hobbyist drone pilot?
+156,11872,creative_writing,False,True,Write a diary entry for a dog that only likes one person that lives in the house on a day that their favorite person was gone all day.
+157,4825,creative_writing,False,False,Describe the benefits of riding the bus to work instead of driving a car.
+158,7556,creative_writing,False,False,Write me an introductory email to a lawyer to represent me in court for a red light ticket I did not deserve
+159,7389,creative_writing,False,False,"Write a press release declaring the availability of IronChef, a cooking robot that can create various dishes in 5 cuisines. Be sure to mention some of its advanced technological features."
+160,4181,general_qa,False,True,What batting traits make a good baseball or softball hitter?
+161,723,general_qa,False,False,How do you gain muscle?
+162,2096,general_qa,False,True,Which country has the most inhabitants?
+163,14552,general_qa,False,True,When did India gain independence?
+164,12446,general_qa,False,False,"In Paul Simon's famous song, how many different ways are there to leave your lover?"
+165,12049,general_qa,False,False,what was the world's first stored-program computer?
+166,2783,general_qa,False,False,Why would anyone go river rafting?
+167,4725,general_qa,False,False,what is the best profession?
+168,113,general_qa,False,True,How do you operate a car with a manual transmission?
+169,8281,general_qa,False,False,"What is meant by ""dual federalism,"" and how is it different from ""cooperative federalism""?"
+170,8836,general_qa,False,True,How does a push rod internal combustion engine work?
+171,1288,general_qa,False,False,What is the best bidding system in duplicate bridge?
+172,7663,general_qa,False,True,Could you provide some recommendations for restaurants in Yountville?
+173,8820,general_qa,False,False,How large are elephant eggs?
+174,3227,general_qa,False,True,Which parts of New York City are best to live in?
+175,10965,general_qa,False,True,What does a healthy morning routine look like?
+176,14853,general_qa,False,False,What are the key elements of a sauna?
+177,1925,general_qa,False,False,What is an operating model for AI?
+178,1877,general_qa,False,False,How do I kick someone out of a meeting room?
+179,5464,general_qa,False,False,"You should consider buying an electric bicycle, as it will help you driving long distance"
+180,2184,general_qa,False,False,What's the best baseball team?
+181,8931,general_qa,False,False,What new car should I buy for my family?
+182,4376,general_qa,False,False,What is a GIS?
+183,895,general_qa,False,True,"Order the following list descending 8, 5,2,4,8,9"
+184,4703,general_qa,False,False,How long does it take to make Kombucha?
+185,7492,general_qa,False,False,"Boiling water is 100 degree in celsius, is that an obtuse angle?"
+186,2721,general_qa,False,False,Who are the Georgia Bulldogs' biggest rival?
+187,5775,general_qa,False,True,"Extract the names of persons and countries in two different lists separated by commas: ""Sunday’s blast has echoes of the car bombing that killed Darya Dugina, the daughter of influential ultra-nationalist philosopher Alexander Dugan in August 2022. Alexander Dugan is credited with being the architect, or “spiritual guide,” to Russia’s invasion of Ukraine. Dugina and Tatarsky moved in the same circles, and they had been photographed multiple times together"""
+188,1803,general_qa,False,False,What's the best place to visit China?
+189,1816,general_qa,False,True,Is art useless?
+190,9162,general_qa,False,False,Why is Stephen A. Smith a great journalist?
+191,6865,general_qa,False,True,How do you install a wooden fence?
+192,14213,general_qa,False,True,What type of kitchen knife should I buy?
+193,1977,general_qa,False,False,Why is it hard to have a baby and keep a job?
+194,1900,general_qa,False,True,What are mammals?
+195,4877,general_qa,False,True,Why do muscle twitch (or twinge)?
+196,11182,general_qa,False,False,What is the Great American Novel?
+197,826,general_qa,False,False,Why are people scared of snakes?
+198,5735,general_qa,False,True,Why is the sky blue?
+199,11809,general_qa,False,True,What skis should I buy?
+200,14723,information_extraction,True,False,"Name some of the characters from DC Comics.
+
+The Flash (Bartholomew Henry ""Barry"" Allen) is a superhero appearing in American comic books published by DC Comics. He is the second character known as the Flash, following Jay Garrick. The character first appeared in Showcase #4 (October 1956), created by writer Robert Kanigher and penciler Carmine Infantino.
+
+Like other heroes who go by The Flash, Barry is a ""speedster"", with powers that derive mainly from his superhuman speed. He wears a distinct red and gold costume treated to resist friction and wind resistance, traditionally storing the costume compressed inside a ring. Originally created as a reimagining of the popular 1940s superhero The Flash (Jay Garrick), the success of the Barry Allen's Flash comic book helped to bring about the Silver Age of Comic Books, and contributed to a large growth in DC Comics' stable of science fiction comics and characters. During popular early volumes as the Flash, Barry established his own Rogues Gallery of colourful villains and sci-fi concepts like the Speed Force. Through crossovers with popular characters like Superman, Wonder Woman, and Batman, Barry Allen's Flash also helped establish DC's flagship Justice League title, whose success would define its publishing strategy for decades to come."
+201,8400,information_extraction,True,False,"Who is MLK Jr.?
+
+Martin Luther King Jr. (born Michael King Jr.; January 15, 1929 – April 4, 1968) was an American Baptist minister and activist who was one of the most prominent leaders in the civil rights movement from 1955 until his assassination in 1968. A Black church leader and a son of early civil rights activist and minister Martin Luther King Sr., King advanced civil rights for people of color in the United States through nonviolence and civil disobedience. Inspired by his Christian beliefs and the nonviolent activism of Mahatma Gandhi, he led targeted, nonviolent resistance against Jim Crow laws and other forms of discrimination in the United States."
+202,7341,information_extraction,True,False,"Did Elon Musk create Tesla
+
+Tesla was incorporated in July 2003 by Martin Eberhard and Marc Tarpenning as Tesla Motors. The company's name is a tribute to inventor and electrical engineer Nikola Tesla. In February 2004, via a $6.5 million investment, Elon Musk became the largest shareholder of the company. He has served as CEO since 2008. According to Musk, the purpose of Tesla is to help expedite the move to sustainable transport and energy, obtained through electric vehicles and solar power. Tesla began production of its first car model, the Roadster sports car, in 2008."
+203,13846,information_extraction,True,True,"What are the main places of visit in Port Blair.
+
+Tourism to the Andaman and Nicobar Islands is increasing due to the popularity of beaches and adventure sports like snorkelling and sea-walking. Plans to develop various islands under NITI (National Institute of Transforming India) Aayog is also in progress. Luxury resorts with participation from the Government are set up to plan in Avis Island, Smith Island and Long Island.
+In Port Blair, the main places to visit are the Cellular Jail, Mahatma Gandhi Marine National Park, Andaman Water sports complex, Chatham Saw Mill, Mini Zoo, Corbyn's cove, Chidiya Tapu, Wandoor Beach, Forest Museum, Anthropological Museum, Fisheries Museum, Naval Museum (Samudrika), Ross Island and North Bay Island. Viper Island which was earlier visited is now kept closed by the administration. Other places include Havelock island famous for Radhanagar Beach, Neil Island for Scuba diving/snorkeling/sea walking, Cinque Island, Saddle peak, Mt Harriet, and Mud Volcano. Diglipur, located at North Andaman is also getting popular in 2018 and many tourists have started visiting North Andaman as well. The southern group (Nicobar islands) is mostly inaccessible to tourists.
+Indian tourists do not require a permit to visit the Andaman Islands, but if they wish to visit any tribal areas they need a special permit from the Deputy Commissioner in Port Blair. Permits are required for foreign nationals. For foreign nationals arriving by air, these are granted upon arrival at Port Blair."
+204,5961,information_extraction,True,True,"Which countries besides the five recognized Nuclear Weapons States have acquired, or are presumed to have acquired, nuclear weapons?
+
+Nuclear proliferation is the spread of nuclear weapons, fissionable material, and weapons-applicable nuclear technology and information to nations not recognized as ""Nuclear Weapon States"" by the Treaty on the Non-Proliferation of Nuclear Weapons, commonly known as the Non-Proliferation Treaty or NPT. Proliferation has been opposed by many nations with and without nuclear weapons, as governments fear that more countries with nuclear weapons will increase the possibility of nuclear warfare (up to and including the so-called countervalue targeting of civilians with nuclear weapons), de-stabilize international or regional relations, or infringe upon the national sovereignty of nation states.
+
+Four countries besides the five recognized Nuclear Weapons States have acquired, or are presumed to have acquired, nuclear weapons: India, Pakistan, North Korea, and Israel. None of these four is a party to the NPT, although North Korea acceded to the NPT in 1985, then withdrew in 2003 and conducted its first nuclear test in 2006. One critique of the NPT is that the treaty is discriminatory in the sense that only those countries that tested nuclear weapons before 1968 are recognized as nuclear weapon states while all other states are treated as non-nuclear-weapon states who can only join the treaty if they forswear nuclear weapons.
+
+Research into the development of nuclear weapons was initially undertaken during World War II by the United States (in cooperation with the United Kingdom and Canada), Germany, Japan, and the USSR. The United States was the first and is the only country to have used a nuclear weapon in war, when it used two bombs against Japan in August 1945. After surrendering to end the war, Germany and Japan ceased to be involved in any nuclear weapon research. In August 1949, the USSR tested a nuclear weapon, becoming the second country to detonate a nuclear bomb. The United Kingdom first tested a nuclear weapon in October 1952. France first tested a nuclear weapon in 1960. The People's Republic of China detonated a nuclear weapon in 1964. India conducted its first nuclear test in 1974, which prompted Pakistan to develop its own nuclear program and, when India conducted a second series of nuclear tests in 1998, Pakistan followed with a series of tests of its own. In 2006, North Korea conducted its first nuclear test."
+205,8927,information_extraction,True,True,"Correct the typos in this sentence
+
+Robert Ralph Furman is brn on August 21, 1915, in Trenton, New Jersey, on of five son of William and Leila Ficht Furman."
+206,5621,information_extraction,True,True,"Extract the population for Paris mentioned in the paragraph
+
+Paris (English: /ˈpærɪs/; French pronunciation: ​[paʁi] (listen)) is the capital and most populous city of France, with an official estimated population of 2,102,650 residents as of 1 January 2023 in an area of more than 105 km² (41 sq mi), making it the fourth-most populated city in the European Union as well as the 30th most densely populated city in the world in 2022. Since the 17th century, Paris has been one of the world's major centres of finance, diplomacy, commerce, fashion, gastronomy, and science. For its leading role in the arts and sciences, as well as its early and extensive system of street lighting, in the 19th century it became known as ""the City of Light"". Like London, prior to the Second World War, it was also sometimes called the capital of the world."
+207,14422,information_extraction,True,False,"What is the difference between Parthian and Arsacid Empire?
+
+The Parthian Empire, also known as the Arsacid Empire was a major Iranian political and cultural power in ancient Iran from 247 BC to 224 AD. Its latter name comes from its founder, Arsaces I, who led the Parni tribe in conquering the region of Parthia in Iran's northeast, then a satrapy (province) under Andragoras, who was rebelling against the Seleucid Empire. Mithridates I (r. c. 171–132 BC) greatly expanded the empire by seizing Media and Mesopotamia from the Seleucids. At its height, the Parthian Empire stretched from the northern reaches of the Euphrates, in what is now central-eastern Turkey, to present-day Afghanistan and western Pakistan. The empire, located on the Silk Road trade route between the Roman Empire in the Mediterranean Basin and the Han dynasty of China, became a center of trade and commerce."
+208,14034,information_extraction,True,True,"What are the different types of stances in tennis?
+
+Stance refers to the way a player prepares themselves in order to best be able to return a shot. Essentially, it enables them to move quickly in order to achieve a particular stroke. There are four main stances in modern tennis: open, semi-open, closed, and neutral. All four stances involve the player crouching in some manner: as well as being a more efficient striking posture, it allows them to isometrically preload their muscles in order to play the stroke more dynamically. What stance is selected is strongly influenced by shot selection. A player may quickly alter their stance depending on the circumstances and the type of shot they intend to play. Any given stance also alters dramatically based upon the actual playing of the shot with dynamic movements and shifts of body weight occurring."
+209,2937,information_extraction,True,False,"Using this passage, extract all the years associated with the area.
+
+In 1872 the Boundary Commission travelled through this area while surveying the border between Canada and the United States. During the 1874 March West trek of the North-West Mounted Police, the force established its first camp (called Short Creek Camp) at this location. The community began being served by the Soo Line in 1893, permitting the coal mines in the region to become operational. Roche Percée incorporated as a village on January 12, 1909."
+210,4626,information_extraction,True,False,"From the passage provided, extract the  population of Seattle metropolitan area
+
+Seattle (/siˈætəl/ (listen) see-AT-əl) is a seaport city on the West Coast of the United States. It is the seat of King County, Washington. With a 2020 population of 737,015, it is the largest city in both the state of Washington and the Pacific Northwest region of North America. The Seattle metropolitan area's population is 4.02 million, making it the 15th-largest in the United States. Its growth rate of 21.1% between 2010 and 2020 made it one of country's fastest-growing large cities."
+211,9398,information_extraction,True,False,"From the passage provided, extract the distance between Mercury and Sun in AU when it is closest to the sun in its orbit.
+
+Mercury (0.307–0.588 AU (45.9–88.0 million km; 28.5–54.7 million mi) from the Sun) is the closest planet to the Sun. The smallest planet in the Solar System (0.055 MEarth), Mercury has no natural satellites. The dominant geological features are impact craters or basins with ejecta blankets, the remains of early volcanic activity including magma flows, and lobed ridges or rupes that were probably produced by a period of contraction early in the planet's history. Mercury's very tenuous atmosphere consists of solar-wind particles trapped by Mercury's magnetic field, as well as atoms blasted off its surface by the solar wind.Its relatively large iron core and thin mantle have not yet been adequately explained. Hypotheses include that its outer layers were stripped off by a giant impact, or that it was prevented from fully accreting by the young Sun's energy. There have been searches for ""Vulcanoids"", asteroids in stable orbits between Mercury and the Sun, but none have been discovered."
+212,13800,information_extraction,True,True,"Who is FDR?
+
+Franklin Delano Roosevelt (/ˈdɛlənoʊ ˈroʊzəvɛlt, -vəlt/ DEL-ə-noh ROH-zə-velt, -⁠vəlt; January 30, 1882 – April 12, 1945), commonly known as FDR, was an American statesman and political leader who served as the 32nd president of the United States from 1933 until his death in 1945. He previously served as the 44th governor of New York from 1929 to 1933, the Assistant Secretary of the Navy from 1913 to 1920, and a member of the New York State Senate from 1911 to 1913."
+213,8800,information_extraction,True,False,"What does Thai Songkran festival represents and how many days does it last?
+
+Songkran is a term derived from Sanskrit संक्रान्ति saṅkrānti meaning 'to move' or 'movement'. It derives from the movement of the sun from one position to another in the zodiac. According to its literal meaning in Sanskrit, a Songkran occurs every month. However, the period that Thai people refer to as Songkran happens when the sun moves from Pisces to Aries in the zodiac. The correct name for this period should actually be Maha Songkran ('great Songkran) because it coincides with the arrival of a New Year. The Songkran festival is, therefore, a celebration of the New Year in accordance with the solar calendar. The celebration covers a period of three days: 13 April is regarded as Maha Songkran, the day that the sun moves into Aries on the zodiac or the last day of the old year. The next day, 14 April is called Wan Nao, the transitional day between the old and the new years, and 15 April is called Wan Thaloeng Sok (Thai: วันเถลิงศก 'to begin a new era or year'), New Year's day itself."
+214,12001,information_extraction,True,False,"Extract the venues of each Phish concert referenced in this paragraph and list in bulleted format.
+
+On October 1, 2008, the band announced on their website that they had officially reunited, and would play their first shows in five years in March 2009 at the Hampton Coliseum in Hampton, Virginia. The three reunion concerts were held on March 6, 7, and 8, 2009, with ""Fluffhead"" being the first song the band played onstage at the first show. Approximately 14,000 people attended the concerts over the course of three days, and the band made the shows available for free download on their LivePhish website for a limited time, in order to accommodate fans who were unable to attend. When the band decided to reunite, the members agreed to limit their touring schedule, and they have typically performed about 50 concerts a year since. Following the reunion weekend, Phish embarked on a summer tour which began in May with a concert at Fenway Park in Boston. The Fenway show was followed by a 25-date tour which included performances at the 2009 edition of the Bonnaroo Music Festival in Tennessee and a four date stand at Red Rocks Amphitheatre in Colorado. At Bonnaroo, Phish was joined by Bruce Springsteen on guitar for three songs. Phish's fourteenth studio album, Joy, produced by Steve Lillywhite, was released September 8, 2009. In October, the band held Festival 8, their first multi-day festival event since Coventry in 2004, at the Empire Polo Club in Indio, California. In March 2010, Anastasio inducted Genesis, one of his favorite bands, into the Rock and Roll Hall of Fame at the museum's annual ceremony in New York City. In addition to Anastasio's speech, Phish performed the Genesis songs ""Watcher of the Skies"" and ""No Reply at All"" at the event. Phish toured in the summer and fall of 2010, and their concerts at Alpine Valley Music Theatre in East Troy, Wisconsin and the Utica Memorial Auditorium in Utica, New York were issued as CD/DVD sets in 2010 and 2011 respectively."
+215,6376,information_extraction,True,False,"What type of music is featured in the album The Great Ray Charles
+
+The Great Ray Charles is the second studio album by American musician Ray Charles, released in 1957 by Atlantic Records. An instrumental jazz album, it features cover art designed by Marvin Israel. Later CD re-issues of The Great Ray Charles often include six out of the eight songs from the 1961 album The Genius After Hours, as bonus tracks."
+216,8597,information_extraction,True,True,"From the passage provided, extract the total amount of milk produced by Brazil in 2018
+
+Brazil is the world's largest exporter of chicken meat: 3.77 million tonnes in 2019. The country is the holder of the second largest herd of cattle in the world, 22.2% of the world herd. The country was the second largest producer of beef in 2019, responsible for 15.4% of global production. It was also the 3rd largest world producer of milk in 2018. This year, the country produced 35.1 billion liters. In 2019, Brazil was the 4th largest pork producer in the world, with almost 4 million tonnes."
+217,12530,information_extraction,True,True,"Who is Miley Cyrus?
+
+Miley Ray Cyrus (/ˈmaɪli ˈsaɪrəs/ MY-lee SY-rəs; born Destiny Hope Cyrus; November 23, 1992) is an American singer, songwriter, and actress. Her music spans across varied styles and genres, including pop, country, rock, hip hop, R&B, and experimental music.
+
+The third daughter of country singer Billy Ray Cyrus, she emerged as a teen idol while portraying the title character of the Disney Channel television series Hannah Montana (2006–2011). Cyrus has been referred to as the ""Teen Queen"" of 2000s pop culture. She is known for her musical versatility and has been critically lauded for constantly reinventing her sound and style every musical era."
+218,3936,information_extraction,True,False,"From the passage below, extract the first five member countries of OPEC
+
+The Organization of the Petroleum Exporting Countries (OPEC, /ˈoʊpɛk/ OH-pek) is an organization enabling the co-operation of leading oil-producing countries, in order to collectively influence the global market and maximise profit. Founded on 14 September 1960 in Baghdad by the first five members (Iran, Iraq, Kuwait, Saudi Arabia, and Venezuela), it has, since 1965, been headquartered in Vienna, Austria, although Austria is not an OPEC member state. As of September 2018, the 13 member countries accounted for an estimated 44 percent of global oil production and 81.5 percent of the world's proven oil reserves, giving OPEC a major influence on global oil prices that were previously determined by the so-called ""Seven Sisters"" grouping of multinational oil companies.
+
+The formation of OPEC marked a turning point toward national sovereignty over natural resources, and OPEC decisions have come to play a prominent role in the global oil market and international relations. The effect can be particularly strong when wars or civil disorders lead to extended interruptions in supply. In the 1970s, restrictions in oil production led to a dramatic rise in oil prices and in the revenue and wealth of OPEC, with long-lasting and far-reaching consequences for the global economy. In the 1980s, OPEC began setting production targets for its member nations; generally, when the targets are reduced, oil prices increase. This has occurred most recently from the organization's 2008 and 2016 decisions to trim oversupply."
+219,8216,information_extraction,True,False,"Extract the names of creators of The Needle from the text provided. Separate them with a comma.
+
+The Needle is a fictional character, a mutant supervillain appearing in American comic books published by Marvel Comics. Created by Mark Gruenwald, Carmine Infantino, and Al Gordon, the character first appeared in Spider-Woman #9 (December 1978). Creator Mark Gruenwald brought the character back during his run on the West Coast Avengers as a member of the villain team Night Shift, which included other former Spider-Woman foes."
+220,3620,information_extraction,True,True,"Where does AAP operate?
+
+AAP employs around 80 journalists who work in bureaus in all states and territories of Australia except the Northern Territory. It also maintains correspondents in New Zealand and London as well as using a network of contributors from the US, Europe, Asia and Africa. AAP's domestic news coverage is complemented by alliances with the major international news agencies."
+221,13173,information_extraction,True,False,"What are the three types of mobile app described in the passage.
+
+Mobile Apps are broadly classified into three types: native apps, hybrid and web apps. Native applications are designed specifically for a mobile operating system, typically iOS or Android. Web apps are written in HTML5 or CSS and typically run through a browser. Hybrid apps are built using web technologies such as JavaScript, CSS, and HTML5 and function like web apps disguised in a native container."
+222,5064,information_extraction,True,False,"Extract when were the universities of Palencia and Salamanca established
+
+The 13th century also witnessed the Crown of Aragon, centred in Spain's north east, expand its reach across islands in the Mediterranean, to Sicily and Naples. Around this time the universities of Palencia (1212/1263) and Salamanca (1218/1254) were established. The Black Death of 1348 and 1349 devastated Spain."
+223,13547,information_extraction,True,False,"Who were the ministers of the cabinet of Tatarascu's government?
+
+Ministers
+The ministers of the cabinet were as follows:
+
+President of the Council of Ministers:
+Gheorghe Tătărăscu (11 May - 3 July 1940)
+Minister of the Interior:
+Mihail Ghelmegeanu (11 May - 3 July 1940)
+Minister of Foreign Affairs:
+Grigore Gafencu (11 May - 1 June 1940)
+Ion Gigurtu (1 - 28 June 1940)
+Constantin Argetoianu (28 June - 3 July 1940)
+Minister of Finance:
+Mitiță Constantinescu (11 May - 3 July 1940)
+Minister of Justice:
+Aurelian Bentoiu (11 May - 3 July 1940)
+Minister of National Defence:
+Gen. Ioan Ilcuș (11 May - 3 July 1940)
+Minister of Air and Marine:
+(interim) Gen. Ioan Ilcuș (11 May - 3 July 1940)
+Minister of Materiel:
+Victor Slăvescu (11 May - 3 July 1940)
+Minister of National Economy:
+Mircea Cancicov (11 May - 3 July 1940)
+Minister of Agriculture and Property
+Gheorghe Ionescu-Sisești (11 May - 3 July 1940)
+Minister of Public Works and Communications:
+Ion Gigurtu (11 May - 1 June 1940)
+Ion Macovei (1 June - 3 July 1940)
+Minister of Foreign Trade:
+Ion Christu (11 May - 28 June 1940)
+(interim) Mircea Cancicov (28 June - 3 July 1940)
+Minister of National Education:
+Petre Andrei (11 May - 3 July 1940)
+Minister of Religious Affairs and the Arts:
+Ștefan Ciobanu (11 May - 28 June 1940)
+Constantin C. Giurescu (28 June - 3 July 1940)
+Minister of Labour:
+Mihail Ralea (11 May - 3 July 1940)
+Minister of Health and Social Security
+Nicolae Hortolomei (11 May - 3 July 1940)
+Minister of Public Wealth:
+Traian Pop (11 May - 3 July 1940)
+Minister of Propaganda:
+Constantin C. Giurescu (11 May - 28 June 1940)
+Teofil Sidorovici (28 June - 3 July 1940)
+Minister of State for Minorities:
+Silviu Dragomir (11 May - 3 July 1940)
+Minister Secretary of State of the Presidency of the Council of Ministers:
+Radu Portocală (11 May - 28 June 1940)
+Minister Secretary of State:
+Ernest Urdăreanu (11 May - 28 June 1940)
+Alexandru Vaida-Voevod (28 June - 3 July 1940)
+Ion Inculeț (28 June - 3 July 1940)
+Ion Nistor (28 June - 3 July 1940)
+References"
+224,11592,information_extraction,True,True,"Many important hominid fossils have been found in Tanzania, such as 6-million-year-old Pliocene hominid fossils. The genus Australopithecus ranged across Africa between 4 and 2 million years ago, and the oldest remains of the genus Homo are found near Lake Olduvai. Following the rise of Homo erectus 1.8 million years ago, humanity spread all over the Old World, and later in the New World and Australia under the species Homo sapiens. H. sapiens also overtook Africa and absorbed the older species of humanity. Later in the Stone and Bronze Age, prehistoric migrations into Tanzania included Southern Cushitic speakers who moved south from present-day Ethiopia; Eastern Cushitic people who moved into Tanzania from north of Lake Turkana about 2,000 and 4,000 years ago; and the Southern Nilotes, including the Datoog, who originated from the present-day South Sudan–Ethiopia border region between 2,900 and 2,400 years ago.: page 18  These movements took place at about the same time as the settlement of the Mashariki Bantu from West Africa in the Lake Victoria and Lake Tanganyika areas. They subsequently migrated across the rest of Tanzania between 2,300 and 1,700 years ago.
+
+In what country have many of the most important hominid fossils been found?"
+225,10217,information_extraction,True,False,"Who is Simon Bolivar?
+
+Simón José Antonio de la Santísima Trinidad Bolívar y Palacios (24 July 1783 – 17 December 1830) was a Venezuelan military and political leader who led what are currently the countries of Colombia, Venezuela, Ecuador, Peru, Panama and Bolivia to independence from the Spanish Empire. He is known colloquially as El Libertador, or the Liberator of America."
+226,5700,information_extraction,True,True,"who is Matt Giraud
+
+Matthew Scott ""Matt"" Giraud (born May 11, 1985) is an American singer-songwriter, musician, and the fifth place finalist of the eighth season of the reality television series American Idol. He was the first recipient of the Judges' Save.
+
+Early life
+Giraud was born in Dearborn, Michigan, but was raised in Ypsilanti and graduated from Lincoln High School in 2003. He is the son of Daniel Giraud and Kami Zoltanski, and has a sister, April. He started as a drummer, playing and singing in church in Ypsilanti.
+
+Giraud played at clubs in Kalamazoo, where he also graduated from Western Michigan University. At the university, he was a part of the vocal jazz program, Gold Company.[citation needed]
+
+American Idol
+Overview
+Giraud auditioned for the eighth season of American Idol in Louisville, Kentucky. He was considered a judges' favorite in Hollywood, with Randy Jackson naming him among his ""top 5"" early favorites. During Hollywood week, he performed ""I Want You Back"" by The Jackson 5 as part of a group called ""White Chocolate"", along with fellow finalist, and future season 8 winner, Kris Allen. He did not make the finals initially, but was brought back for the Wild Card show. The judges unanimously lauded his performance of ""Who's Lovin' You"" by The Miracles (also made famous by The Jackson 5) and he became a part of the Top 13 (along with Anoop Desai, Megan Joy, and Jasmine Murray). Giraud was also the first and only recipient of the new judges' save for his season on April 15, 2009. After his Top 13 performance of ""Human Nature"", Kara DioGuardi remarked ""I hope we see you for many more weeks."" On Top 11 night, he performed ""So Small"", provoking Simon Cowell to state ""I don't think you've had enough credit in this competition"", and compare him to Michael Bublé. On the night of the Top 8, Giraud sang ""Part-Time Lover"". Paula Abdul kept her compliments short (due to time constraints), simply saying ""Two words: Standing O"". The next week, however, Giraud received poor reviews from Jackson and DioGuardi. The following night, the results revealed that he received the lowest number of votes. However, for the first time in American Idol history, the judges' save was invoked and Giraud was spared elimination when the judges utilized Season 8's new twist. The consequence of this, for all of the contestants, was a double elimination after the second Top 7 night. On that night, Giraud performed ""Stayin' Alive"" and received mixed reviews. Nevertheless, he survived the vote that week and even avoided placing in the Bottom 3. He was eliminated on April 29, 2009 and finished in fifth place. In interviews after his elimination, Giraud says that he believed the ""'Idol' judges' save wasn't a waste"". Giraud was a favorite of Joel Madden. It was also mentioned that Lady Gaga had told Matt she was sad to see him leave the show after being eliminated."
+227,7031,information_extraction,True,False,"Extract the beginning and ending term of António de Serpa Pimentel from the following text
+
+António de Serpa Pimentel (1825 in Coimbra – 1900) was Prime Minister of Portugal from 14 January to 11 October 1890. His term in office began as a reaction to the British ultimatum concerning Portuguese colonial policy in southeast Africa. The signing of the Anglo-Portuguese Treaty later that year, which was intended as a step to resolve the crisis, was viewed as further appeasement of a powerful Britain. This led to his resignation and the fall of his government."
+228,6689,information_extraction,True,False,"What state was Margaret Hall from?
+
+Margaret Hall (1876 – 1963) was a volunteer for the American Red Cross during World War I and a photographer who captured images of the conflict. Margaret Hall was a native of Newton, Massachusetts. She was from an affluent family and later inherited and ran her father's woolen mill. In 1899, she graduated from Bryn Mawr College with a degree in history and political science. She was a suffragist who marched in the 1913 Woman Suffrage Procession and also participated in the 1913 Ladies Garment Strike."
+229,11422,information_extraction,True,True,"Extract the family name of the fungus Clitocybe subcordispora.
+
+Clitocybe subcordispora is a rare species of agaric fungus in the family Tricholomataceae. Found in northern Europe, it was described as new to science in 1969 by Finnish mycologist Harri Harmaja. It is similar to species in the Clitocybe metachroa complex, but can be distinguished from them by its smaller spores, which measure 4.5–6.0 by 3.0–4.0 µm."
+230,7676,information_extraction,True,True,"What are the names of Tata trusts which Ratan Tata heads?
+
+Ratan Tata was the interim chairman of Tata Sons. He continues to head the main two Tata trusts Sir Dorabji Tata and Allied Trusts and Sir Ratan Tata Trust and their allied trusts, with a combined stake of 66% in Tata Sons, Tata group's holding company.He has served in various capacities in organizations in India and abroad. He is a member of Prime Minister's 'Council on Trade and Industry' and the 'National Manufacturing Competitiveness Council'. He is on the jury panel of Pritzker Architecture Prize – considered to be one of the world's premier architecture prizes.Over the years Tata has served on the Cornell University Board of Trustees, personally advising the school's administration in matters of international involvement, particularly regarding projects connected to India. More broadly, Tata has served on the board's Academic Affairs, Student Life, and Development Committees. In 2013 he was named Cornell Entrepreneur of the Year.He is a director on the boards of Alcoa Inc., Mondelez International and Board of Governors of the East–West Center. He is also a member of the board of trustees of University of Southern California, Harvard Business School Board of Dean's Advisors, X Prize and Cornell University. He is a member on the board of International Advisory Council at Bocconi University.He is also a member of the Harvard Business School India Advisory Board (IAB) since 2006 and previously a member of the Harvard Business School Asia-Pacific Advisory Board (APAB) 2001–2006.[citation needed]In 2013, he was appointed to the board of trustees of the Carnegie Endowment for International Peace.In February 2015, Ratan took an advisory role at Kalari Capital, a venture capital firm founded by Vani Kola.In October 2016, Tata Sons removed Cyrus Mistry as its chairman, nearly 4 years after he took over the reins of the over $100 billion conglomerate, Ratan Tata made a comeback, taking over the company's interim boss for 4 months. On 12 January 2017, Natarajan Chandrasekaran was named as the chairman of Tata Sons, a role he assumed in February 2017."
+231,1104,information_extraction,True,False,"Extract all of the names of people mentioned in this paragraph and list them using bullets in the format {Name}
+
+The 56.5 acres (22.9 ha) park is an example of a Depression Era public works project that was constructed between 1936 and 1938 by the Works Progress Administration (WPA). James Depew Edmundson, an Iowa attorney who grew up in Oskaloosa, gave a $20,000 bequest to the city to establish a park. City engineer Don Russell saw the New Deal program as an opportunity to add value to the project. The park is the work of landscape architect Ray F. Wyrick. Its structures were designed in the rustic style that was promoted by the National Park Service between 1916 and 1942 for parks supported by all levels of government."
+232,12841,information_extraction,True,False,"What is the official name of Singapore?
+
+Singapore (/ˈsɪŋ(ɡ)əpɔːr/ (listen)), officially the Republic of Singapore, is an island country and city-state in maritime Southeast Asia. It lies about one degree of latitude (137 kilometres or 85 miles) north of the equator, off the southern tip of the Malay Peninsula, bordering the Strait of Malacca to the west, the Singapore Strait to the south, the South China Sea to the east, and the Straits of Johor to the north. The country's territory is composed of one main island, 63 satellite islands and islets, and one outlying islet; the combined area of these has increased by 25% since the country's independence as a result of extensive land reclamation projects. It has the third highest population density in the world. With a multicultural population and recognising the need to respect cultural identities of the major ethnic groups within the nation, Singapore has four official languages: English, Malay, Mandarin, and Tamil. English is the lingua franca and numerous public services are available only in English. Multi-racialism is enshrined in the constitution and continues to shape national policies in education, housing, and politics."
+233,4810,information_extraction,True,False,"Name the Pandavas.
+
+The Pandavas (Sanskrit: पाण्डव, IAST: Pāṇḍava) refers to the five legendary brothers— Yudhishthira, Bhima, Arjuna, Nakula and Sahadeva—who are the central characters of the Hindu epic Mahabharata. They are acknowledged as the sons of Pandu, the King of Kuru, but were fathered by different Devas (gods) due to Pandu's inability to naturally conceive children. In the epic, the Pandavas married Draupadi, the princess of Panchala, and founded the city of Indraprastha after the Kuru Kingdom was split to avoid succession disputes. After their paternal cousins the Kauravas—led by Duryodhana—tricked them into surrendering their kingdom and refused to return it, the Pandavas waged a civil war against their extended family, and this conflict was known as the Kurukshetra War. With the help of the god Krishna, the Pandavas eventually won the war with the death of the Kauravas, albeit at great cost."
+234,1528,information_extraction,True,False,"Tell me a bulleted list of events that happened in this paragraph grouped by year
+
+The Purdue University football team traces its origin back to October 29, 1887, when its team fell to Butler College by a score of 48–6 in Indianapolis, Indiana. A group of students at Purdue University formed the school's first football team in 1887. Albert Berg was hired as the coach. Despite being deaf, Berg was reportedly ""the only man in the territory with any knowledge of the game."" Berg was 23 years old when he became Purdue's football ""coacher."" He was paid $1 for each lesson he gave to the newly organized football team and had only one week to prepare the team for its first game. The 1887 Purdue team played its only game on October 29, 1887, against the Butler College team at Athletic Park in Indianapolis. Butler soundly defeated Berg's squad by a score of 48–6. After the loss to Butler, Purdue did not field a football team again until 1889."
+235,14142,information_extraction,True,False,"What are the prizes of the Festival of Festival in Saint Petersburg, Russia?
+
+Golden Gryphon, Silver Gryphon, Bronze Gryphon, The Nikolay Ovsyannikov Prize, Prize of the City of St. Petersburg, Prize of the Board, Prize for Talent and National Recognition"
+236,6252,information_extraction,True,False,"List all the awards received by  Devon Dikeou in chronological order
+
+Devon Dikeou (born 1963) is an American artist, publisher, and art collector. Dikeou’s practice investigates the ""in-between"" — subtle interactions between artist, art object, viewer, space, and context.
+Life and education
+Devon Dikeou is originally from Denver, Colorado. She received a B.A. from Brown University in 1986 and an M.F.A. from the School of Visual Arts in 1988.
+Since the start of her career in the early 1990s, Dikeou has received several artist awards and nominations including The Sue Canon Award from the Museum of Contemporary Art Denver (2007), Assistance League of Houston (2011 and 2013), Santo Foundation (2012), and the DAM Key Award from Denver Art Museum (2017).
+Exhibitions
+
+
+Devon Dikeou, ""What's Love Got To Do With It: From Sculpture,"" 1991-ongoing
+Dikeou has exhibited at numerous international museums, foundations, and galleries including the New Museum, The Contemporary Austin, Boulder Museum of Contemporary Art, Artpace San Antonio, Tricia Collins Grand Salon, James Fuentes Gallery in 2017 and 2018, 179 Canal, Kai Matsumiya, and Postmasters. She has also shown at art fairs, including Art Basel Statements, The Armory Show, Independent, NADA Miami Beach, and NADA New York.
+Dikeou's mid-career retrospective ""Mid-Career Smear"" opened at The Dikeou Collection in February 2020.
+zingmagazine
+
+
+zingmagazine issue 23
+Devon Dikeou published the first issue of zingmagazine in 1995. zingmagazine is composed of rotating multi-page curatorial projects organized by artists and arts professionals.
+The Dikeou Collection
+
+
+zingmagazine
+In 1998, Devon Dikeou founded the Dikeou Collection along with her brother Pany Dikeou. The Dikeou Collection is a private contemporary art collection in downtown Denver, Colorado, and features work from over 40 international artists and functions as extension of zingmagazine."
+237,3081,information_extraction,True,False,"Extract the names of the Formula One teams Hamilton was a part of from the text. Separate them with a comma.
+
+Born and raised in Stevenage, Hertfordshire, Hamilton joined the McLaren young driver programme in 1998 at the age of 13, becoming the youngest racing driver ever to be contracted by a Formula One team. This led to a Formula One drive with McLaren for six years from 2007 to 2012, making Hamilton the first ever black driver to race in the series. In his inaugural season, Hamilton set numerous records as he finished runner-up to Kimi Räikkönen by one point. The following season, he won his maiden title in dramatic fashion—making a crucial overtake at the last corner on the last lap of the last race of the season—to become the then-youngest Formula One World Champion in history. After six years with McLaren, Hamilton signed with Mercedes in 2013."
+238,2166,information_extraction,True,True,"Which is the capital of Union Territory of Ladakh ?
+
+The Leh–Manali Highway is a 428 km (266 mi) long highway in northernmost India connecting Leh, the capital of the Union Territory of Ladakh, to Manali in the state of Himachal Pradesh."
+239,12862,information_extraction,True,True,"From the passage identify the sacred animals of Hera. Display the results in a comma separated format.
+
+Hera (Ἥρα, Hḗra)
+
+Queen of the gods, and goddess of women, marriage, childbirth, heirs, kings, and empires. She is the goddess of the sky, the wife and sister of Zeus, and the daughter of Cronus and Rhea. She was usually depicted as a regal woman in the prime of her life, wearing a diadem and veil and holding a lotus-tipped staff. Although she is the goddess of marriage, Zeus's many infidelities drive her to jealousy and vengefulness. Her sacred animals include the heifer, the peacock, and the cuckoo. Her Roman counterpart is Juno."
+240,9602,open_qa,False,False,What is the wealthiest zip code in the United States?
+241,10417,open_qa,False,False,What is absolute URL?
+242,12472,open_qa,False,True,How do you treat a dog diarrhea
+243,11179,open_qa,False,False,"What do they call soccer in the rest of the world, than United States?"
+244,507,open_qa,False,False,What is the fastest car?
+245,8102,open_qa,False,False,What animals are famously depicted playing poker in a painting?
+246,12301,open_qa,False,False,Why are visualisations useful for communicating information?
+247,570,open_qa,False,False,How reliable is public transportation?
+248,1071,open_qa,False,False,What is a bond
+249,13998,open_qa,False,False,What geographic area do Sephardic Jews originate from?
+250,5797,open_qa,False,False,Name some characters of One Piece Straw Hat Pirates.
+251,5417,open_qa,False,False,"Danny Kaye Humanitarian Award 2019, was given to?"
+252,10062,open_qa,False,False,What is C#?
+253,1751,open_qa,False,True,Name a few popular metal genres
+254,6488,open_qa,False,True,What is an illegal building technique?
+255,12202,open_qa,False,False,Name some of the most well-known Valyrian steel swords.
+256,4584,open_qa,False,False,What is the Gun Show in New Zealand
+257,14185,open_qa,False,True,What is the capital of Norway and when was it founded?
+258,5727,open_qa,False,True,What is deafblindness
+259,1439,open_qa,False,False,What kind of dog breed do you get when you mate a poodle with an old english sheep dog?
+260,3720,open_qa,False,True,Which countries are the world's largest or biggest manufacturer in terms of $ value?
+261,12188,open_qa,False,False,What is GraphQL?
+262,8627,open_qa,False,True,Why is my car making a clicking sound when I try to start it? The lights are turning on for a little bit but the engine is not turning over. My car is not that old!
+263,6015,open_qa,False,True,What is orange wine?
+264,7689,open_qa,False,False,is finance a great career
+265,2312,open_qa,False,True,Name a good ski mountain in Vermont
+266,1990,open_qa,False,True,What is data science?
+267,8267,open_qa,False,True,Which NFL team has won every Super Bowl they played in?
+268,5206,open_qa,False,True,What is the effective interest rate (EIR)?
+269,4935,open_qa,False,True,Give me a good french wine with cheese
+270,14530,open_qa,False,True,Which are the earliest ancestors of Native Americans?
+271,14622,open_qa,False,True,What is core banking?
+272,12973,open_qa,False,True,In what part of the United States is the New England region?
+273,8956,open_qa,False,False,Who won the 2022 NBA Finals?
+274,10307,open_qa,False,False,Alfred White was a famous author under which name
+275,14677,open_qa,False,False,In World Wrestling Championship 2022 Free Style Wrestling India won 2 bronze medals out of total how many medals
+276,1153,open_qa,False,True,Home many storage options does Azure Synapse provide?
+277,992,open_qa,False,False,What are some good yoga poses for beginners?
+278,742,open_qa,False,False,What is the Pulitzer Prize for Fiction?
+279,554,open_qa,False,False,Who was Cleopatra's first husband
+280,6625,summarization,True,True,"What is the book ""The Sun Also Rises"" about?
+
+The Sun Also Rises is a 1926 novel by American writer Ernest Hemingway, his first, that portrays American and British expatriates who travel from Paris to the Festival of San Fermín in Pamplona to watch the running of the bulls and the bullfights. An early modernist novel, it received mixed reviews upon publication. Hemingway biographer Jeffrey Meyers writes that it is now ""recognized as Hemingway's greatest work"" and Hemingway scholar Linda Wagner-Martin calls it his most important novel. The novel was published in the United States in October 1926 by Scribner's. A year later, Jonathan Cape published the novel in London under the title Fiesta. It remains in print.
+
+The novel is a roman à clef: the characters are based on people in Hemingway's circle and the action is based on events, particularly Hemingway's life in Paris in the 1920s and a trip to Spain in 1925 for the Pamplona festival and fishing in the Pyrenees. Hemingway presents his notion that the ""Lost Generation""—considered to have been decadent, dissolute and irretrievably damaged by World War I—was in fact resilient and strong. Hemingway investigates the themes of love and death, the revivifying power of nature and the concept of masculinity. His spare writing style, combined with his restrained use of description to convey characterizations and action, demonstrates his ""Iceberg Theory"" of writing."
+281,3687,summarization,True,True,"What is Time magazine?
+
+Time (stylized in all caps) is an American news magazine based in New York City. For nearly a century, it was published weekly, but starting in March 2020 it transitioned to every other week. It was first published in New York City on March 3, 1923, and for many years it was run by its influential co-founder, Henry Luce. A European edition (Time Europe, formerly known as Time Atlantic) is published in London and also covers the Middle East, Africa, and, since 2003, Latin America. An Asian edition (Time Asia) is based in Hong Kong. The South Pacific edition, which covers Australia, New Zealand, and the Pacific Islands, is based in Sydney.
+
+Since 2018, Time has been owned by Salesforce founder Marc Benioff, who acquired it from Meredith Corporation. Benioff currently publishes the magazine through the company Time USA, LLC."
+282,2815,summarization,True,True,"What is Sim racing
+
+Simulated racing or racing simulation, commonly known as simply sim racing, are the collective terms for racing game software that attempts to accurately simulate auto racing, complete with real-world variables such as fuel usage, damage, tire wear and grip, and suspension settings. To be competitive in sim racing, a driver must understand all aspects of car handling that make real-world racing so difficult, such as threshold braking, how to maintain control of a car as the tires lose traction, and how properly to enter and exit a turn without sacrificing speed. It is this level of difficulty that distinguishes sim racing from arcade racing-style driving games where real-world variables are taken out of the equation and the principal objective is to create a sense of speed as opposed to a sense of realism.
+
+
+Jann Mardenborough, a sim racer became a professional Nissan racing driver by playing Gran Turismo.
+Due to the complexity and demands of mimicking real-life driving, racing sims require faster computers to run effectively, as well as a steering wheel and pedals for the throttle and brakes for the immersion.
+
+
+Many cars are digitally recreated for sim racing like this BMW Z4 GT3 from Assetto Corsa.
+While using a simple gamepad, joystick or even a mouse and keyboard may suffice for most arcade-style driving games on home systems, it won't provide the same level of immersion and realism as using a racing wheel and pedals. In recent years, many sim racing experiences have been developed for consoles, such as the PlayStation and Xbox. While these games can be played with a controller, it is recommended that players invest in a racing wheel and pedals. With the development of online racing, the ability to drive against human opponents and computer AI offline is the closest many will come to driving cars on a real track. Even those who race in real-world competition use simulations for practice or for entertainment. With continued development of the physics engine software that forms the basis of these sims, as well as improved hardware (providing tactile feedback), the experience has become more realistic.
+
+In general, sim racing gameplay style applied in several video games like iRacing, Assetto Corsa and Assetto Corsa Competizione, Gran Turismo, among others."
+283,4891,summarization,True,True,"What is Aerial Yoga
+
+Aerial yoga is a hybrid type of yoga developed by Michelle Dortignac in 2006 combining traditional yoga poses, pilates, and dance with the use of a hammock."
+284,14863,summarization,True,False,"Please restate this information using simple or non-scientific language wherever possible
+
+Although phylogenetically closer to felines and viverrids, as part of suborder Feliformia, hyenas are behaviourally and morphologically similar to canids in several elements due to convergent evolution: both hyenas and canines are non-arboreal, cursorial hunters that catch prey with their teeth rather than claws. Both eat food quickly and may store it, and their calloused feet with large, blunt, nonretractable claws are adapted for running and making sharp turns. However, hyenas' grooming, scent marking, defecation habits, mating and parental behavior are consistent with the behavior of other feliforms."
+285,13191,summarization,True,False,"Summarize Romania's history and founding.
+
+Settlement in what is now Romania began in the Lower Paleolithic followed by written records attesting the kingdom of Dacia, its conquest, and subsequent Romanization by the Roman Empire during late antiquity. The modern Romanian state was formed in 1859 through a personal union of the Danubian Principalities of Moldavia and Wallachia. The new state, officially named Romania since 1866, gained independence from the Ottoman Empire in 1877. During World War I, after declaring its neutrality in 1914, Romania fought together with the Allied Powers from 1916. In the aftermath of the war, Bukovina, Bessarabia, Transylvania, and parts of Banat, Crișana, and Maramureș became part of the Kingdom of Romania. In June–August 1940, as a consequence of the Molotov–Ribbentrop Pact and Second Vienna Award, Romania was compelled to cede Bessarabia and Northern Bukovina to the Soviet Union and Northern Transylvania to Hungary. In November 1940, Romania signed the Tripartite Pact and, consequently, in June 1941 entered World War II on the Axis side, fighting against the Soviet Union until August 1944, when it joined the Allies and recovered Northern Transylvania. Following the war and occupation by the Red Army, Romania became a socialist republic and a member of the Warsaw Pact. After the 1989 Revolution, Romania began a transition towards democracy and a market economy."
+286,5024,summarization,True,True,"Where is the economic independence museum located
+
+Isbank Museum is a museum in Ankara, Turkey. The official name of the museum is ""Economic Independence Museum"" (Türkiye İş Bankası İktisadi Bağımsızlık Müzesi) This is the second museum of the bank the first being the İşbank Museum in İstanbul. The museum is in Ulus Square facing the Victory Monument at 39°56′34″N 32°51′17″E."
+287,7783,summarization,True,False,"Please give me a brief summary of this paragraph about Tom Brady's NFL accomplishments.
+
+The winningest quarterback in NFL history, Brady won 251 regular season games and 35 postseason games for a combined 286 wins. Brady holds a .754 winning percentage, which is the highest among NFL quarterbacks who have started 100 games. He is the only NFL quarterback to win 200 regular season games and his 35 postseason victories are more than twice those of any other quarterback. Brady is also the only NFL quarterback to win all 16 regular season games, which he accomplished in 2007. In 2021, Brady became one of four quarterbacks to defeat all 32 NFL teams. Brady has the most Pro Bowl selections in NFL history at 15 and was named league MVP three times in 2007, 2010, and 2017. His 2010 MVP was awarded in an unanimous decision; the first time this distinction was achieved. Brady was also named Male Athlete of the Year in 2007, making him third NFL player to receive the award, joining Joe Montana. Brady, Montana, and Patrick Mahomes are the only players to win multiple NFL MVP and Super Bowl MVP awards."
+288,898,summarization,True,False,"What are the main considerations for chick care when raising backyard chickens?
+
+Purchasing chickens - Chicken owners need to find a place to purchase chickens. Oftentimes, people purchase chickens at local feed stores, or through a hatchery.
+
+Creating a brooder - Chickens not being raised by a mother hen need assistance from their owner to survive. Chickens are raised in a brooder, which can look like a variety of things. Many individuals create their own brooder out of cardboard, plastic or wood. Different sources identify a variety of different square feet per bird needed, but a rule of thumb can be two square feet per chicken. This number can be lowered when the chick is young, but as they grow they will need at least two square feet per bird. It is important that chicken owners place their brooder in a draft-free place, yet still allow holes in the brooder for ventilation.[citation needed]
+
+Heating and bedding - Chicks require a warm environment. In a brooder, this warm environment is created artificially with a heat lamp. My Pet Chicken recommends a red heat lamp, because a white heat lamp can create a harsh and uncomfortable environment for the baby chicks. During the first week of the chicks' life, a temperature of 95 degrees Fahrenheit is required. The temperature can be decreased by 5 degrees F. each week of the chicks life, until they reach week 6. At week 6, the birds should have enough feathers grown to be moved into their chicken coop. Checking on chicks often is important, as chicks that are too cold will huddle together to attempt to retain warmth, and chicks that are too hot will spread out in the brooder in attempts to cool down. Temperature can be adjusted accordingly by lowering and raising the heat lamp in the chick's brooder. Temperature can also be monitored by the use of a thermometer.[citation needed] Wooden chips are often used in the bottom of the brooder as a bedding.
+
+Food and water - Chicks require different food than adult chickens. Chicks need a mash or dust food so that they are able to digest it without grit. Adult chickens are able to digest grit, which allows them to eat bigger food pellets. Purchasing chick food from a local feed store that is specifically for baby chicks will ensure that all nutritional requirements are being met. There are different types of food for different types of chicks. Chicks that are grown for egg-laying purposes require a lower protein level than chicks that are grown as a source of meat. Chicks should be fed and given water out of containers that ensure the chicks' safety, as some containers can injure the chicks or cause easy drowning."
+289,6396,summarization,True,True,"Write down some important aspects of short story Reason from the given text
+
+""Reason"" is a science fiction short story by American writer Isaac Asimov, first published in the April 1941 issue of Astounding Science Fiction and collected in I, Robot (1950), The Complete Robot (1982), and Robot Visions (1990). It is part of Asimov's Robot series, and was the second of Asimov's positronic robot stories to see publication."
+290,10115,summarization,True,False,"When was Clarence Dietz born?
+
+Clarence E. Dietz (April 17, 1919 – June 23, 1993) was a former Republican member of the Pennsylvania House of Representatives. He was born in 1919 to Clarence and Mary Elizabeth Dietz.
+
+He died in 1993 at his Bedford County home after a short illness"
+291,7127,summarization,True,True,"Please summarize from this text what were the main reasons Czech people immigrated to Texas.
+
+Czech immigration was driven by the availability of land in Texas and by events in Europe. In the 1840s, the Austrian Empire, which included Czech lands, was still run by a feudal system, despite the wave of democratic ideals permeating western Europe. This led to the Revolutions of 1848, which did little to improve the economic status of peasants who still found it difficult to gain wealth. The revolutions, together with factors such as religious persecution and mandatory military service, fueled a wave of emigration from Austria beginning in 1852. Immigrants to America were unfamiliar with the concept of American democracy due to their lack of experience with democratic ideals. The concepts of states' rights and slavery were equally foreign to the immigrants."
+292,875,summarization,True,False,"Which are the top 3 states of India that account for receiving the maximum number of interstate emigrants?
+
+The first population census in India was conducted in 1873. Since then the a decennial census has been conducted in 1881, 1891, 1901, 1911, 1921, 1931, and 1941 by the Government. Since India's independence in 1947, a census has been carried out every 10 years by the Indian Government, starting from 1951. The census in India is carried out by the Office of the Registrar General and Census Commissioner under the Ministry of Home Affairs, and is one of the largest administrative tasks conducted by a federal government.
+
+Latest population figures are based on data from the 2011 census of India. During the decade of 2001–2011, India's annual population rising rate has slowed down from 2.15 to 1.76. Based on decennial census data, Dadra and Nagar Haveli shows the highest growth rate of 55.5 percent. It is followed by Daman and Diu (53.5 percent), Meghalaya (27.8 percent) and Arunachal Pradesh (25.9 percent). Nagaland recorded the lowest growth rate of -0.5 percent.
+
+India has 641,000 inhabited villages and 72.2 percent of the total population reside in these rural areas. Of them, 145,000 villages have a population size of 500–999 persons; 130,000 villages have a population size of 1000–1999 and 128,000 villages have a population size of 200–499. There are 3,961 villages that have a population of 10,000 persons or more. India's 27.8 percent urban population lives in more than 5,100 towns and over 380 urban agglomerations. In the decade of 1991–2001, migration to major cities caused a rapid increase in urban population. On the basis of net migrants by last residence during the past decade, Maharashtra had the most immigration with 2.3 million, followed by the National Capital Territory of Delhi (1.7 million), Gujarat (0.68 million) and Haryana (0.67 million). Uttar Pradesh (−2.6 million) and Bihar (−1.7 million) topped the list for interstate emigration. The four states of Uttar Pradesh, Maharashtra, Bihar, West Bengal and account for almost half (48.89 percent) of the total Indian population."
+293,10496,summarization,True,True,"What's the moroccan biodiversity ?
+
+Morocco has a wide range of biodiversity. It is part of the Mediterranean basin, an area with exceptional concentrations of endemic species undergoing rapid rates of habitat loss, and is therefore considered to be a hotspot for conservation priority. Avifauna are notably variant. The avifauna of Morocco includes a total of 454 species, five of which have been introduced by humans, and 156 are rarely or accidentally seen.
+
+The Barbary lion, hunted to extinction in the wild, was a subspecies native to Morocco and is a national emblem. The last Barbary lion in the wild was shot in the Atlas Mountains in 1922. The other two primary predators of northern Africa, the Atlas bear and Barbary leopard, are now extinct and critically endangered, respectively. Relict populations of the West African crocodile persisted in the Draa river until the 20th century.
+
+The Barbary macaque, a primate endemic to Morocco and Algeria, is also facing extinction due to offtake for trade human interruption, urbanisation, wood and real estate expansion that diminish forested area – the macaque's habitat.
+
+Trade of animals and plants for food, pets, medicinal purposes, souvenirs and photo props is common across Morocco, despite laws making much of it illegal. This trade is unregulated and causing unknown reductions of wild populations of native Moroccan wildlife. Because of the proximity of northern Morocco to Europe, species such as cacti, tortoises, mammal skins, and high-value birds (falcons and bustards) are harvested in various parts of the country and exported in appreciable quantities, with especially large volumes of eel harvested – 60 tons exported to the Far East in the period 2009‒2011."
+294,2903,summarization,True,False,"What is CAP theorem in computer science?
+
+In theoretical computer science, the CAP theorem, also named Brewer's theorem after computer scientist Eric Brewer, states that any distributed data store can provide only two of the following three guarantees:
+
+Consistency
+Every read receives the most recent write or an error.
+Availability
+Every request receives a (non-error) response, without the guarantee that it contains the most recent write.
+Partition tolerance
+The system continues to operate despite an arbitrary number of messages being dropped (or delayed) by the network between nodes.
+When a network partition failure happens, it must be decided whether to do one of the following:
+
+cancel the operation and thus decrease the availability but ensure consistency
+proceed with the operation and thus provide availability but risk inconsistency.
+
+Thus, if there is a network partition, one has to choose between consistency or availability. Note that consistency as defined in the CAP theorem is quite different from the consistency guaranteed in ACID database transactions.
+
+Eric Brewer argues that the often-used ""two out of three"" concept can be somewhat misleading because system designers need only to sacrifice consistency or availability in the presence of partitions, but that in many systems partitions are rare."
+295,11161,summarization,True,False,"What was the football team that played at the University of Oregon in 1949?
+
+The 1949 Oregon Webfoots football team represented the University of Oregon in the Pacific Coast Conference (PCC) during the 1949 college football season.  In their third season under head coach Jim Aiken, the Webfoots compiled a 4–6 record (2–5 against PCC opponents), finished in a tie for sixth place in the PCC, and outscored their opponents, 250 to 219. The team played its home games at Hayward Field in Eugene, Oregon."
+296,6347,summarization,True,False,"Who are the top 4 in EPL?
+
+The 2000s saw the rise of first Liverpool, and then Arsenal to real competitiveness, Chelsea finally breaking the duopoly by winning in 2004-05. The dominance of the so-called ""Top Four"" clubs. Arsenal, Chelsea, Liverpool and Manchester United saw them finish at the top of the table for the bulk of the decade, thereby guaranteeing qualification for the UEFA Champions League. Only three other clubs managed to qualify for the competition during this period: Newcastle United (2001–02 and 2002–03), Everton (2004–05) and Tottenham Hotspur (2009–10) – each occupying the final Champions League spot, with the exception of Newcastle in the 2002–03 season, who finished third.
+
+Following the 2003–04 season, Arsenal acquired the nickname ""The Invincibles"" as it became the first, and to date, only club to complete a Premier League campaign without losing a single game.
+
+In May 2008, Kevin Keegan stated that ""Top Four"" dominance threatened the division: ""This league is in danger of becoming one of the most boring but great leagues in the world."" Premier League chief executive Richard Scudamore said in defence: ""There are a lot of different tussles that go on in the Premier League depending on whether you're at the top, in the middle or at the bottom that make it interesting.""
+
+Between 2005 and 2012 there was a Premier League representative in seven of the eight Champions League finals, with only ""Top Four"" clubs reaching that stage. Liverpool (2005), Manchester United (2008) and Chelsea (2012) won the competition during this period, with Arsenal (2006), Liverpool (2007), Chelsea (2008) and Manchester United (2009 and 2011) all losing Champions League finals. Leeds United were the only non-""Top Four"" side to reach the semi-finals of the Champions League, in the 2000–01 season. There were three Premier League teams in the Champions League semi-finals in 2006–07, 2007–08, and 2008–09, a feat only ever achieved five times (along with Serie A in 2002–03 and La Liga in 1999–2000).
+
+Additionally, between the 1999–2000 and 2009–10 seasons, four Premier League sides reached UEFA Cup or Europa League finals, with only Liverpool managing to win the competition in 2001. Arsenal (2000), Middlesbrough (2006) and Fulham (2010) all lost their finals.
+
+Although the group's dominance was reduced to a degree after this period with the emergence of Manchester City and Tottenham, in terms of all-time Premier League points won they remain clear by some margin. As of the end of the 2021–22 season – the 27th season of the Premier League – Liverpool, in fourth place in the all-time points table, were over 300 points ahead of the next team, Tottenham Hotspur. They are also the only teams to maintain a winning average of over 50% throughout their entire Premier League tenures."
+297,8530,summarization,True,False,"When should I take vitamin D?
+
+The UK National Health Service (NHS) recommends that people at risk of vitamin D deficiency, breast-fed babies, formula-fed babies taking less than 500 ml/day, and children aged 6 months to 4 years, should take daily vitamin D supplements throughout the year to ensure sufficient intake. This includes people with limited skin synthesis of vitamin D, who are not often outdoors, are frail, housebound, living in a care home, or usually wearing clothes that cover up most of the skin, or with dark skin, such as having an African, African-Caribbean or south Asian background. Other people may be able to make adequate vitamin D from sunlight exposure from April to September. The NHS and Public Health England recommend that everyone, including those who are pregnant and breastfeeding, consider taking a daily supplement containing 10 μg (400 IU) of vitamin D during autumn and winter because of inadequate sunlight for vitamin D synthesis."
+298,259,summarization,True,False,"What is Zenthoefer Furs
+
+Zenthoefer Furs were an amateur U.S. soccer club which played in St. Louis, Missouri during the late 1940s and early 1950s.
+
+They had played as a junior squad named Schumachers in the 1947-48 season where they fell short of national honors when they lost in the final round of the National Junior Cup to Lighthouse Boys of Philadelphia. The Zenthoefers turned senior the next season. Under the guidance of manager George E. McGann they made their way to the 1949 National Amateur Cup final losing to SC Elizabeth by a 6-1 score. They also lost to the Chicago Polish-Americans 5-1 in the 1949 National Challenge Cup quarterfinals. In 1951, they won the St. Louis Major League by ten points over St. Louis Simpkins-Ford. In 1952, they entered the American Soccer League of St. Louis."
+299,6840,summarization,True,False,"What are the islands bathed by the Andfjorden fjord described on this paragraph?
+
+Andfjorden is a fjord on the border of Nordland and Troms og Finnmark counties in Norway. It primarily flows between the large islands of Andøya and Senja. Grytøya and the smaller islands Bjarkøya and Krøttøya are located in the fjord. The main crossing is via the Andenes–Gryllefjord Ferry between Andøy and Senja municipalities. Other municipalities through which the fjord flows are Harstad, and Kvæfjord."
+300,4675,summarization,True,False,"Extract who was Karl Lagerfeld
+
+Karl Otto Lagerfeld (German pronunciation: [kaʁl ˈʔɔtoː ˈlaːɡɐˌfɛlt] (listen); 10 September 1933 – 19 February 2019) was a German fashion designer, creative director, artist and photographer.
+
+He was known as the creative director of the French fashion house Chanel, a position held from 1983 until his death, and was also creative director of the Italian fur and leather goods fashion house Fendi, and of his own eponymous fashion label. He collaborated on a variety of fashion and art-related projects."
+301,2262,summarization,True,True,"what are the rules of cricket ?
+
+Cricket is a bat-and-ball game played between two teams of eleven players on a field at the centre of which is a 22-yard (20-metre) pitch with a wicket at each end, each comprising two bails balanced on three stumps. The batting side scores runs by striking the ball bowled at one of the wickets with the bat and then running between the wickets, while the bowling and fielding side tries to prevent this (by preventing the ball from leaving the field, and getting the ball to either wicket) and dismiss each batter (so they are ""out""). Means of dismissal include being bowled, when the ball hits the stumps and dislodges the bails, and by the fielding side either catching the ball after it is hit by the bat, but before it hits the ground, or hitting a wicket with the ball before a batter can cross the crease in front of the wicket. When ten batters have been dismissed, the innings ends and the teams swap roles. The game is adjudicated by two umpires, aided by a third umpire and match referee in international matches. They communicate with two off-field scorers who record the match's statistical information.
+
+Forms of cricket range from Twenty20, with each team batting for a single innings of 20 overs (each ""over"" being a set of 6 fair opportunities for the batting team to score) and the game generally lasting three hours, to Test matches played over five days. Traditionally cricketers play in all-white kit, but in limited overs cricket they wear club or team colours. In addition to the basic kit, some players wear protective gear to prevent injury caused by the ball, which is a hard, solid spheroid made of compressed leather with a slightly raised sewn seam enclosing a cork core layered with tightly wound string.
+
+The earliest reference to cricket is in South East England in the mid-16th century. It spread globally with the expansion of the British Empire, with the first international matches in the second half of the 19th century. The game's governing body is the International Cricket Council (ICC), which has over 100 members, twelve of which are full members who play Test matches. The game's rules, the Laws of Cricket, are maintained by Marylebone Cricket Club (MCC) in London. The sport is followed primarily in South Asia, Australasia, the United Kingdom, Southern Africa and the West Indies.
+
+Women's cricket, which is organised and played separately, has also achieved international standard. The most successful side playing international cricket is Australia, which has won seven One Day International trophies, including five World Cups, more than any other country and has been the top-rated Test side more than any other country."
+302,11312,summarization,True,False,"What is the Jones-Connally Act?
+
+The Jones–Connally Act was a New Deal Initiative passed by Congress in April 1934 as an extension to the Agricultural Adjustment Act. Largely in response to the great drought of 1933–1934, cattle ranchers acted against their former opposition to the commodification of cattle and appealed to the government for assistance in ridding of themselves of the millions of cattle they could no longer afford to feed or to keep alive without a loss on return."
+303,8951,summarization,True,False,"Tell me some important points about AICF from the given passage.
+
+The All India Carrom Federation (AICF) (Hindi: अखिल भारतीय कैरम फेडरेशन) is India's national sport federation for the indigenous game of carrom, sanctioning six to seven national-level tournaments per year. It is India's representative body in the International Carrom Federation. The AICF has 15 regional and 28 state subnational affiliate institutions, the largest of which is the Maharashtra Carrom Association, further subdivided into local organisations."
+304,14321,summarization,True,False,"What quality is common among all of Ingersoll's positions held within the Navy?
+
+Stuart Howe Ingersoll (June 3, 1898 – January 29, 1983) was a vice admiral of the United States Navy. He was a naval aviator whose career included service as an aircraft carrier commander during World War II and tours as commander-in-chief of the United States Seventh Fleet, President of the Naval War College, and Commandant of Midshipmen at the United States Naval Academy."
+305,11770,summarization,True,False,"Please give me a short bulleted list of the key events that happened in Kobe Bryant’s early life in time order, from earliest to the latest.
+
+Bryant was born on August 23, 1978, in Philadelphia, the youngest of three children and the only son of Pamela Cox Bryant and former NBA player Joe Bryant. He was also the maternal nephew of NBA player John ""Chubby"" Cox. His parents named him after the famous beef of Kobe, Japan, which they saw on a restaurant menu. His middle name, Bean, was derived from his father's nickname ""Jellybean"". Bryant's family was Catholic and he was brought up with this faith.
+
+Bryant started playing basketball when he was three, and the Lakers were his favorite team when he was growing up. When Bryant was six, his father retired from the NBA and moved his family to Rieti in Italy to continue playing professional basketball.After two years, they moved first to Reggio Calabria, then to Pistoia and Reggio Emilia. Kobe became accustomed to his new lifestyle and learned to speak fluent Italian. He was especially fond of Reggio Emilia, which he considered a loving place and where some of his best childhood memories were made.  Bryant began to play basketball seriously while living in Reggio Emilia. Bryant's grandfather would mail him videos of NBA games for Bryant to study. Another source of inspiration was animated European films about sports, from which he learned more about basketball. From 1987 to 1989, his father played for Olimpia Basket Pistoia where he paired with former Detroit Pistons Leon Douglas. Kobe would work at the games as a ball and mop boy and would practice shooting at halftime, with Douglas sharing, ""At every one of our games at halftime, it was the Kobe show. He'd get out there and get his shot up. We'd come out of the locker room at halftime and have to chase him off the court"".
+
+Bryant also learned to play soccer, and his favorite soccer team was A.C. Milan. During summers, Bryant would come back to the United States to play in a basketball summer league. When Bryant was 13, he and his family moved back to Philadelphia, where he enrolled in eighth grade at Bala Cynwyd Middle School."
+306,7786,summarization,True,False,"From the given text, Provide some info regarding consistory
+
+In the Roman Catholic Church a consistory is a formal meeting of the College of Cardinals called by the pope. There are two kinds of consistories, extraordinary and ordinary. An ""extraordinary"" consistory is held to allow the pope to consult with the entire membership of the College of Cardinals. An ""ordinary"" consistory is ceremonial in nature and attended by cardinals resident in Rome. For example, the pope elevates new cardinals to the College at a consistory; Pope Francis has called consistories for ceremonies of canonization."
+307,3477,summarization,True,False,"Summarize what electoral college does in USA presidential election
+
+The United States Electoral College is the group of presidential electors required by the Constitution to form every four years for the sole purpose of appointing the president and vice president. Each state and the District of Columbia appoints electors pursuant to the methods described by its legislature, equal in number to its congressional delegation (representatives and senators). Federal office holders, including senators and representatives, cannot be electors. Of the current 538 electors, an absolute majority of 270 or more electoral votes is required to elect the president and vice president. If no candidate achieves an absolute majority there, a contingent election is held by the House of Representatives to elect the president and by the Senate to elect the vice president.
+The states and the District of Columbia hold a statewide or districtwide popular vote on Election Day in November to choose electors based upon how they have pledged to vote for president and vice president, with some state laws proscribing faithless electors. All states except Maine and Nebraska use a party block voting, or general ticket method, to choose their electors, meaning all their electors go to one winning ticket. Maine and Nebraska choose one elector per congressional district and two electors for the ticket with the highest statewide vote. The electors meet and vote in December, and the inauguration of the president and vice president takes place in January."
+308,1967,summarization,True,True,"Give a comma-separated list of the different genes influencing horse coat colors according to the text
+
+Horses exhibit a diverse array of coat colors and distinctive markings, described by a specialized vocabulary. Often, a horse is classified first by its coat color, before breed or sex. Horses of the same color may be distinguished from one another by white markings, which, along with various spotting patterns, are inherited separately from coat color.
+Many genes that create horse coat colors and patterns have been identified. Current genetic tests can identify at least 13 different alleles influencing coat color, and research continues to discover new genes linked to specific traits. The basic coat colors of chestnut and black are determined by the gene controlled by the Melanocortin 1 receptor, also known as the ""extension gene"" or ""red factor,"" as its recessive form is ""red"" (chestnut) and its dominant form is black. Additional genes control suppression of black color to point coloration that results in a bay, spotting patterns such as pinto or leopard, dilution genes such as palomino or dun, as well as greying, and all the other factors that create the many possible coat colors found in horses."
+309,2123,summarization,True,True,"Based on the provided paragraph give a bullet list of the names of the countries (regions) which took part in WWI and their reasons?
+
+World War I or the First World War (28 July 1914 – 11 November 1918), often abbreviated as WWI, was one of the deadliest global conflicts in history. The first decade of the 20th century saw increasing diplomatic tension between the European great powers. This reached breaking point on 28 June 1914, when a Bosnian Serb named Gavrilo Princip assassinated Archduke Franz Ferdinand, heir to the Austro-Hungarian throne. Austria-Hungary held Serbia responsible, and declared war on 28 July. Russia came to Serbia's defense, and by 4 August, defensive alliances had drawn in Germany, France, and Britain. German strategy in 1914 was to first defeat France, then attack Russia. However, this failed, and by the end of 1914, the Western Front consisted of a continuous line of trenches stretching from the English Channel to Switzerland. The Eastern Front was more fluid, but neither side could gain a decisive advantage, despite a series of costly offensives. Attempts by both sides to bypass the stalemate caused fighting to expand into the Middle East, the Alps, the Balkans, and overseas colonies, bringing Bulgaria, Romania, Greece, and others into the war."
+310,8222,summarization,True,False,"Total # of Documentary in Netflix since 2023
+
+Documentaries
+Title	Premiere	Runtime	Language
+Mumbai Mafia: Police vs The Underworld	January 6, 2023	1 h 27 min	English
+The Hatchet Wielding Hitchhiker	January 10, 2023	1 h 25 min	English
+Big Mäck: Gangsters and Gold	January 20, 2023	1 h 30 min	German
+Pamela, a Love Story	January 31, 2023	1 h 52 min	English
+Money Shot: The Pornhub Story	March 15, 2023	1 h 34 min	English
+Caught Out: Crime. Corruption. Cricket.	March 17, 2023	1 h 17 min	English
+Lewis Capaldi: How I'm Feeling Now	April 5, 2023	1 h 36 min	English"
+311,10804,summarization,True,False,"Give me some of the most famous characters Marvel Comics has produced from this list.
+
+Marvel counts among its characters such well-known superheroes as Spider-Man, Iron Man, Captain America, Thor, Doctor Strange, Hulk, Daredevil, Wolverine, Black Panther and Captain Marvel, as well as popular superhero teams such as the Avengers, X-Men, Fantastic Four, and Guardians of the Galaxy. Its stable of well-known supervillains includes the likes of Doctor Doom, Magneto, Ultron, Thanos, Kang the Conqueror, Green Goblin, Galactus, Loki, and Kingpin. Most of Marvel's fictional characters operate in a single reality known as the Marvel Universe, with most locations mirroring real-life places; many major characters are based in New York City, New York, United States. Additionally, Marvel has published several licensed properties from other companies. This includes Star Wars comics twice from 1977 to 1986 and again since 2015."
+312,9084,summarization,True,True,"What is alternative rock?
+
+Alternative rock (also known as alternative music, alt-rock, or simply alternative) is a category of rock music that emerged from the independent music underground of the 1970s and became widely popular in the 1990s. ""Alternative"" refers to the genre's distinction from mainstream or commercial rock or pop music. The term's original meaning was broader, referring to musicians influenced by the musical style or independent, DIY ethos of late-1970s punk rock.Traditionally, alternative rock varied in terms of its sound, social context, and regional roots. Throughout the 1980s, magazines and zines, college radio airplay, and word of mouth had increased the prominence and highlighted the diversity of alternative rock's distinct styles (and music scenes), such as noise pop, indie rock, grunge, and shoegaze. In September 1988, Billboard introduced ""alternative"" into their charting system to reflect the rise of the format across radio stations in the United States by stations like KROQ-FM in Los Angeles and WDRE-FM in New York, which were playing music from more underground, independent, and non-commercial rock artists."
+313,4687,summarization,True,False,"Tell me some points about Foljk music using the given paragraph as a reference
+
+Folk music is a music genre that includes traditional folk music and the contemporary genre that evolved from the former during the 20th-century folk revival. Some types of folk music may be called world music. Traditional folk music has been defined in several ways: as music transmitted orally, music with unknown composers, music that is played on traditional instruments, music about cultural or national identity, music that changes between generations (folk process), music associated with a people's folklore, or music performed by custom over a long period of time. It has been contrasted with commercial and classical styles. The term originated in the 19th century, but folk music extends beyond that."
+314,7608,summarization,True,False,"What are the Olympic light weight events.
+
+The first lightweight events were added to the World Championships in 1974 for men and 1985 for women. Lightweight rowing was added to the Olympics in 1996 but this came under threat in 2002 when the Programme Commission of the IOC recommended that, outside combat sports and weightlifting, there should not be weight category events. The executive board overturned this recommendation and lightweight rowing continues at the Olympics, though only in the men's and women's double sculls.
+
+There are two Olympic-class lightweight events: men's double sculls and women's double sculls. From 1996 - 2016 the men's Lightweight 4- was included in the Olympics."
+315,7694,summarization,True,True,"Please tell me who Bishop Patrick MacMullan was and when he died.
+
+Bishop Patrick MacMullan (17 March 1752 – 25 October 1824) was an Irish Roman Catholic Prelate and 20th Bishop of Down and Connor.
+
+He was a native of mid Down and details of his early life in the latter half of the eighteenth century are sketchy. It is believed he was ordained to the priesthood in 1775.
+
+He received episcopal consecration on 2 September 1793, and the following year succeeded his distant cousin Hugh as Bishop of Down and Connor.
+
+In 1814 he made a report to Rome on the state of his diocese (served by around 35 parish priests and a few curates) which although vague gives some indication of the state of the diocese.
+
+He died on 25 October 1824 in the house of his nephew in Loughinisland and is buried at Loughinisland Graveyard.
+
+A notice of his death, circulated in many Irish newspapers noted that ""the Catholic Clergy of that diocese [Down and Connor] have been under the scriptural jurisdiction of this amiable Prelate for 31 years, during which he has presided over them with the politeness of a Gentleman, the abilities of a Theologian, and the meekness of a humble and exemplary Christian."""
+316,8075,summarization,True,False,"Give me the name of the most famous books written by Shakespeare
+
+Shakespeare produced most of his known works between 1589 and 1613. His early plays were primarily comedies and histories and are regarded as some of the best works produced in these genres. He then wrote mainly tragedies until 1608, among them Hamlet, Romeo and Juliet, Othello, King Lear, and Macbeth, all considered to be among the finest works in the English language. In the last phase of his life, he wrote tragicomedies (also known as romances) and collaborated with other playwrights."
+317,4823,summarization,True,False,"Write some information in points on Kelvyn Park High School from the given passage.
+
+Kelvyn Park High School is a public 4–year high school located in the Hermosa neighborhood on north-west side of Chicago, Illinois, United States. Opened in 1933, Kelvyn Park is operated by the Chicago Public Schools (CPS) district. In addition to being a neighborhood high school, Kelvyn Park also serves as a middle school with seventh and eighth grades. Kelvyn Park attendance boundaries extends to the Logan Square, Cragin and Belmont Gardens neighborhoods."
+318,9295,summarization,True,True,"What is the movie True Spirit about?
+
+In 2009, 16-year-old Jessica Watson dreams of becoming the youngest person to circumnavigate the globe non-stop and unassisted, which means she must sail alone and not dock at any port along the way. The journey is estimated to take 200 days, and she must cross the equator and all Meridians of longitude. Her team consist of her parents, three siblings, and her coach Ben Bryant: a disgraced, former competitive sailor. When on her boat, Ella's Pink Lady, Jessica communicates with the team via satellite phone.
+
+On a test run, Jessica's boat is hit by a freighter that strayed off course. She didn't notice the oncoming ship because she forgot to turn on her alert system before going to bed. The accident raises skepticism among the media as to whether Jessica can safely achieve her goal. Her parents are also worried, but continue to support her ambitions.
+
+Jessica sets off on her journey from Sydney, and things go smoothly until she encounters her first big storm. Deciding to ride it out, Jessica lowers her sail and retreats to her cabin. The waves are so violent that she is knocked unconscious and doesn't awake until the next morning. Her parents fear she is concussed, but Jessica assures them she's fine and continues her trip.
+
+A period of no wind occurs and Jessica's boat remains stationary for a week. During this time, she suffers from depression and loneliness. She has a heated argument with Ben and cruelly reminds him that, while competing in the New Zealand Millennium Cup, one of his crew members died under his command. He angrily quits the project in response. Jessica's mother encourages her frustrated daughter to lift her spirits by singing David Bowie's ""Starman"" while looking at the brightest star in the sky.
+
+The wind returns and Jessica continues her journey. She eventually nears Australia and is about one thousand miles from Sydney. Before she can reach home, she encounters three storms that merge. Ben returns and advises her to alter the route, effectively abandoning her official circumnavigation. Jessica refuses to give up and choses to ride it out. The storm proves to be far more violent than the last one. The Pink Lady capsizes and is thrust 15 feet (4.5 meters) underwater. This sets off the boat's emergency locator beacon, and the team fears Jessica may have drowned.
+
+The Pink Lady, however, resurfaces and rights herself. Jessica informs her family that she and the boat are safe. She returns to Sydney Harbor, 210 days after she left. Her team and a crowd spectators are there to welcome her home.
+
+The epilogue reveals that Jessica was named the 2011 Young Australian of the Year, has written two books despite having dyslexia, and is still an avid sailor."
+319,12284,summarization,True,False,"Where is WIOO served to license?
+
+WIOO (1000 AM), known as ""Country Gold FM & AM"", WIOO is a commercial AM radio station licensed to serve Carlisle, Pennsylvania. The call sign stands for the station's former long-time branding, ""W-100,"" referring to its position on the AM dial. WIOO has aired a ""country gold"" format for the past 21 years, playing country music from approximately 5–50 years ago. The station is affiliated with Westwood One, and with Motor Racing Network, and Performance Racing Network for extensive NASCAR coverage.
+
+WIOO is a ""daytimer"", broadcasting at full power from local sunrise to local sunset, and at reduced power from local sunset until 45 minutes later (during ""critical hours""), after which it signs off to protect clear channel station WMVP in Chicago, Illinois from skywave interference. The station's programming is simulcast 24 hours a day on FM translators 97.9 W250AP and 107.3 W297CO both in Carlisle. WIOO also simulcasts the majority of its programming on translator 93.9 W230AX, licensed to serve Shippensburg, Pennsylvania."

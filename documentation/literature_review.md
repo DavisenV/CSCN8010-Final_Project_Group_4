@@ -23,8 +23,12 @@ AI's energy demand is growing quickly, and regulators are starting to require re
   - The Guardian (2025). *AI boom means regulator cannot predict future water shortages in England.* https://www.theguardian.com/environment/2025/jun/17/ai-boom-environment-agency-cannot-predict-future-water-shortages-england-data-centres
   - Reuters (2025). *Trump's big bill shrinks America's energy future.* https://www.reuters.com/commentary/breakingviews/trumps-big-bill-shrinks-americas-energy-future-2025-07-09/
   - Johnson, K. (2025, Feb 21). *Crackdown on power-guzzling data centers may soon come online in California.* CalMatters. https://calmatters.org/economy/technology/2025/02/data-center-crackdown-to-protect-california-electricity-rates/
-- **EU AI Act:** providers of general-purpose AI models must document the model's known or estimated energy consumption.
-  > ⚠️ **To check:** the protocol says "August 2026". The obligations for general-purpose AI models started on **2 August 2025**, and most of the rest of the Act applies from **2 August 2026**. Confirm on the official EU AI Act site and cite the exact article/annex before using this in the report.
+- **EU AI Act:** providers of general-purpose AI (GPAI) models must keep technical documentation that includes the model's **known or estimated energy consumption** (Article 53 and Annex XI). If the energy use is unknown, it may be estimated from the computing resources used. This is exactly the kind of estimate our project produces.
+  - **Dates** (which explain the protocol's "August 2026"):
+    - **2 August 2025:** GPAI obligations started to apply.
+    - **2 August 2026:** the European Commission's AI Office started **enforcing** them (information requests, model evaluations, fines up to €15 million or 3% of worldwide turnover).
+    - **2 August 2027:** deadline for GPAI models already on the market before 2 August 2025.
+  - **Sources:** EU AI Act Service Desk, Annex XI (https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-11) and Article 53 (https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-53); European Commission, *General-purpose AI obligations under the AI Act* (https://digital-strategy.ec.europa.eu/en/factpages/general-purpose-ai-obligations-under-ai-act); AI Act Service Desk FAQ on enforcement powers (https://ai-act-service-desk.ec.europa.eu/en/ai-act/faq/commissions-enforcement-powers-related-ai-act-obligations-providers-most-advanced-models).
 
 **Training vs. inference:** early research focused on the energy needed to *train* a model (a one-time cost). Newer research shows that *inference* (answering prompts) is repeated billions of times, so over a model's lifetime it can add up to as much as training or more. **Our project is about inference: the energy of a single prompt.**
 
@@ -94,25 +98,49 @@ AI's energy demand is growing quickly, and regulators are starting to require re
 - **My notes:**
   > _…_
 
-#### B4. *Where Do the Joules Go?* (2026), follow-up analysis on ML.ENERGY data 🔲
-- **Where:** https://arxiv.org/abs/2601.22076
+#### B4. Chung, Wu, Ma & Chowdhury (2026): *Where Do the Joules Go? Diagnosing Inference Energy Consumption* 🔲
+- **Where:** arXiv, January 2026. https://arxiv.org/abs/2601.22076 (same group as ML.ENERGY, B3; released with ML.ENERGY Leaderboard v3.0)
+- **Setup:** 46 models, 7 tasks, 1,858 configurations, on NVIDIA H100 and B200 GPUs, served with vLLM. GPU energy measured with Zeus (the ML.ENERGY tool).
 - **Key points:**
-  - Reports that problem-solving (reasoning) tasks use on average **~25× more energy per response** than text conversation, largely because the **outputs are much longer**.
-- **Why it matters for us:** It is strong evidence that **output length** is the main driver of energy, which is the key insight for our features and our prompt recommender (ask for shorter answers → less energy).
-- **My notes (fill in authors when you open it):**
-  > _…_
-
-#### B5. *From Prompts to Power: Measuring the Energy Footprint of LLM Inference* (2025) 🔲
-- **Where:** https://arxiv.org/abs/2511.05597
-- **Key points:** _(not yet read; fill in)_
-- **Look for:** Which prompt features did they find matter? Did they build a prediction model? This may be the closest paper to our project.
+  - **Task type changes energy by up to 25×.** Problem solving (reasoning on) used on average **25× more energy per response** than text conversation. This came from **~10× more output tokens**, plus higher energy per token: long outputs fill GPU memory, which limits batch size.
+  - **"Static power wastage":** a GPU draws a fixed baseline power the whole time it's on. If it is under-used (small batches, or waiting for the CPU), that baseline is spent while little work gets done, so the energy per token rises. Differences in GPU utilization alone caused **3–5×** energy differences.
+  - **Batch size:** larger batches can cut energy per token **3–5×**, at the cost of higher latency.
+  - **Model size:** for dense models, energy per token rises with parameter count. Mixture-of-Experts models use much less than dense models of the same total size, so *active* parameters matter.
+- **Why it matters for us:**
+  - Output length is the main driver, and task type acts mostly *through* output length. Both are key features, and they are the reason the "Improve" button can save energy.
+  - It explains our pilot: GPT-2 left the RTX 3070 mostly idle, so about half of each prompt's energy was the idle baseline (static power wastage).
 - **My notes:**
   > _…_
 
-#### B6. *TokenPowerBench: Benchmarking the Power Consumption of LLM Inference* (2025) 🔲
-- **Where:** https://arxiv.org/abs/2512.03024
-- **Key points:** _(not yet read; fill in)_
-- **Look for:** How does energy change with input tokens vs. output tokens? Their measurement method.
+#### B5. Caravaca, Cuevas & Cuevas (2025): *From Prompts to Power: Measuring the Energy Footprint of LLM Inference* 🔲
+- **Where:** arXiv, November 2025. https://arxiv.org/abs/2511.05597
+- **Setup:** over **32,500 measurements** (almost 1 million prompts), **155 model architectures** (55 base models plus modified versions), **21 GPU configurations** (V100, T4, L4, A100, H100) on Google Cloud, served with vLLM. GPU-only energy measured with **CodeCarbon (NVML)**. Prompts were a grid of input × output lengths below 1,000 tokens.
+- **Key points:**
+  - **Input and output tokens both increase energy roughly linearly, but output matters much more.** On an A100, a prompt with 100 input / 900 output tokens used **11×** the energy of 100/100, while 900 input / 100 output used only **2.2×**.
+  - **Parameter count alone is a weak predictor** (linear regression on parameters alone: R² = 0.49). Models of similar size can differ by up to an order of magnitude. Energy grows **linearly with the number of layers** and roughly **quadratically with the hidden size** (model dimension).
+  - **Batch size has a large effect:** one prompt at a time is inefficient; batching spreads the cost.
+  - **They built a prediction model.** Features: model architecture (parameters, layers, hidden size, attention heads…), hardware (GPU type, number of GPUs, memory bandwidth…) and usage (input tokens, output tokens, batch size). They compared 6 regressors. **Random Forest was best** (R² = 0.97, MAPE ≈ 8% in cross-validation; MAPE ≈ 10% on a held-out model, Qwen2.5-14B). Linear regression was poor (MAPE > 150%).
+  - Turned into a **browser extension** ("Carbon AI Extension" for Chrome) that estimates the energy of ChatGPT, Gemini and DeepSeek conversations.
+- **Why it matters for us:** this is the **closest existing work to our project**, and it supports our design:
+  - It confirms that output tokens matter most and that Random Forest is a strong model choice. The protocol suggests Random Forest, and linear regression makes a good baseline to beat.
+  - **Key difference:** their model uses the **actual output length**, known only *after* the answer is generated (their extension counts the tokens of the reply). Our tool predicts energy **before** the prompt runs, so it has to **estimate the output length from the prompt**. On top of that, our tool **recommends a cheaper prompt**, which B5 doesn't do.
+  - Their GPU-only measurement is justified by a study finding CPU, RAM and disk at only ~12% of the total. In our single-prompt, small-model pilot, CPU and RAM were ~55%, because the GPU was barely busy. Worth discussing in the report.
+- **My notes:**
+  > _…_
+
+#### B6. Niu, Zhang, Li, Zhao, Wang, Wang & Chen (2025 on arXiv; AAAI 2026): *TokenPowerBench: Benchmarking the Power Consumption of LLM Inference* 🔲
+- **Where:** AAAI 2026 (main track). https://arxiv.org/abs/2512.03024
+- **Setup:** an open-source benchmark tool. Tested on 8 nodes × 4 H100 GPUs with the Llama 3, Mistral, Qwen and Falcon families (1B up to 405B parameters), prompts from **Alpaca** and LongBench, and 4 inference engines (Hugging Face Transformers, DeepSpeed, TensorRT-LLM, vLLM).
+- **Key points:**
+  - Splits energy into the two phases of generation: **prefill** (reading the prompt) and **decode** (generating each new token). Measures at three levels: GPU only, whole node, and wall plug.
+  - **Energy per token rises faster than parameter count** within a model family; the authors attribute this to extra memory traffic in larger models.
+  - **Longer prompts cost more:** the prefill must process every input token. For Llama 3 70B, going from 2K to 10K input tokens raised energy per token about **3×**.
+  - **Batch size:** larger batches lower energy per token, with a 2–3× spread between batch 32 and 1024.
+  - **Software matters:** the inference engine changes energy per token. vLLM and TensorRT-LLM use less per token than plain Hugging Face Transformers (which we use).
+  - FP8 quantization cut energy per token by about **30%** for Llama 3 405B.
+- **Why it matters for us:**
+  - Input length matters more for **long** prompts. Our Dolly prompts are mostly short (median ~70 characters), which fits our pilot's weak input-token correlation, but we should still keep input tokens as a feature.
+  - Our numbers are specific to our setup (one RTX 3070, Hugging Face Transformers, one prompt at a time) and **should not be compared directly** with cloud batch numbers. The report should state this scope.
 - **My notes:**
   > _…_
 
@@ -182,9 +210,9 @@ AI's energy demand is growing quickly, and regulators are starting to require re
 | B1 | Samsi et al. | 2023 | LLaMA inference energy | Measured | Model size / hardware effect |
 | B2 | Luccioni et al. | 2024 | Energy by task type | Measured | Task-type feature |
 | B3 | ML.ENERGY | 2025 | Energy per response | Measured | Validation data, method |
-| B4 | Where Do the Joules Go? | 2026 | Energy by task | Measured | Output length = main driver |
-| B5 | From Prompts to Power | 2025 | _fill in_ | _fill in_ | _fill in_ |
-| B6 | TokenPowerBench | 2025 | _fill in_ | _fill in_ | _fill in_ |
+| B4 | Chung et al. (Where Do the Joules Go?) | 2026 | Why energy differs (task, batch, utilization) | Measured (H100/B200) | Output length = main driver; explains idle-baseline waste |
+| B5 | Caravaca et al. (From Prompts to Power) | 2025 | Per-prompt energy + **prediction model** | Measured (21 GPU configs) | Closest work: Random Forest best; uses actual output length |
+| B6 | Niu et al. (TokenPowerBench) | 2025 | Benchmark tool; prefill vs decode | Measured (H100 cluster) | Long inputs matter; results depend on engine and batch size |
 
 ---
 
@@ -195,11 +223,12 @@ AI's energy demand is growing quickly, and regulators are starting to require re
 ### 4.1 What drives the energy of one prompt
 From the literature so far, the energy of a single LLM response depends mainly on:
 
-1. **Model size** (parameters / layers): bigger model → more FLOPs per token (A3, B1).
-2. **Number of output tokens**: each generated token needs a full pass through the model, so long answers cost the most (B3, B4). **Confirmed by our pilot:** correlation with energy = 0.95 (Section 4.4).
-3. **Number of input tokens**: the prompt is processed once, in parallel, so it usually costs less per token than output does. **Our pilot:** correlation with energy = only 0.24 for short prompts (6–45 tokens). Still to check with longer prompts in notebook 02 and in B5/B6.
-4. **Hardware**: GPU type and efficiency (A2, B1).
-5. **Task type**: generation vs. classification, reasoning vs. chat (B2, B4).
+1. **Model size** (parameters / layers / hidden size): bigger model → more FLOPs per token (A3, B1). But parameter count alone is a weak predictor (R² = 0.49 in B5). Energy grows linearly with **layers** and roughly quadratically with **hidden size** (B5), and faster than parameter count within a family (B6).
+2. **Number of output tokens**: each generated token needs a full pass through the model, so long answers cost the most (B3, B4, B5: 9× more output tokens → 11× energy, vs. 2.2× for 9× more input). **Confirmed by our pilot:** correlation with energy = 0.95 (Section 4.4).
+3. **Number of input tokens**: the prompt is processed once, in parallel, so it costs less per token than output does (B5). It matters more for **long** prompts (B6: 3× energy per token from 2K to 10K input tokens). **Our pilot:** correlation = only 0.24 for short prompts (6–45 tokens).
+4. **Hardware and software**: GPU type and number of GPUs (A2, B1, B5), and the inference engine (B6).
+5. **How busy the GPU is (batch size / utilization)**: a GPU working on one prompt at a time is under-used and wastes its baseline power (B4: 3–5×; B5; B6: 2–3×). Our tool, like a single user's chat, runs **one prompt at a time**, so we hold this fixed and state it as part of our scope.
+6. **Task type**: generation vs. classification, reasoning vs. chat (B2, B4: up to 25×). This works mostly **through output length**: some tasks produce much longer answers.
 
 ### 4.2 Note on the protocol's input features
 The protocol's GUI asks for **number of layers, training time, and FLOPs/hour**.
@@ -208,7 +237,17 @@ The protocol's GUI asks for **number of layers, training time, and FLOPs/hour**.
 - We **add prompt-level features** (token counts, complexity, task type) because the literature shows these drive per-prompt energy, and because the protocol's NLP module already calls for a token count and a complexity score.
 
 ### 4.3 Gap our project fills
-Existing benchmarks *measure* energy per model or per task, but ordinary users get no **prediction before running a prompt**, and no **suggestion for a cheaper prompt**. Our project fills that gap: it predicts energy from prompt features and recommends a lower-energy alternative.
+Existing benchmarks (B3, B4, B6) *measure* energy per model or per task. The closest work, B5, also *predicts* per-prompt energy, but from the **actual** input and output lengths, which are only known **after** the answer is generated. So users get no **estimate before running a prompt**, and no **suggestion for a cheaper prompt**.
+
+Our project fills both gaps:
+1. **Module 1 (energy transparency):** predict a prompt's energy *before* it runs. This means estimating the answer's length from the prompt itself (task type, wording such as "briefly" vs. "in detail").
+2. **Module 2 (the "Improve" button):** recommend a rewritten prompt that gets an equivalent answer for less energy. Since output length is the main driver (B4, B5, our pilot), the main lever is prompts that lead to **shorter, focused answers**. Notebook 02 measures this directly with "concise" versions of Dolly prompts.
+
+**Design choices supported by the literature**
+- **Model choice:** Random Forest performed best in B5 (R² 0.97, MAPE ≈ 8–10%), and linear regression was poor. We use linear regression as the baseline, then Random Forest and an MLP (as the protocol requires).
+- **Evaluation:** report R², RMSE, MAE and **MAPE** like B5, so the results can be compared. Also test on a **held-out model** (B5 held out Qwen2.5-14B; we can hold out one of our three Qwen sizes).
+- **Model features:** layers, hidden size and parameters, not parameters alone (B5).
+- **Scope (state it in the report):** one consumer GPU (RTX 3070), Hugging Face Transformers, one prompt at a time, short-to-medium prompts. Absolute numbers will differ from cloud batch serving (B4, B5, B6). The method carries over, but the exact numbers don't.
 
 ### 4.4 Our own pilot measurements (notebook 01)
 
@@ -240,10 +279,14 @@ Existing benchmarks *measure* energy per model or per task, but ordinary users g
 
 ## 5. References (APA, to finalize)
 
+- Caravaca, F., Cuevas, Á., & Cuevas, R. (2025). *From prompts to power: Measuring the energy footprint of LLM inference.* arXiv:2511.05597. https://arxiv.org/abs/2511.05597
 - Chung, J.-W., et al. (2025). *The ML.ENERGY Benchmark: Toward automated inference energy measurement and optimization.* NeurIPS 2025 Datasets & Benchmarks. https://arxiv.org/abs/2505.06371
+- Chung, J.-W., Wu, R., Ma, J. J., & Chowdhury, M. (2026). *Where do the joules go? Diagnosing inference energy consumption.* arXiv:2601.22076. https://arxiv.org/abs/2601.22076
+- European Commission. (n.d.). *General-purpose AI obligations under the AI Act.* https://digital-strategy.ec.europa.eu/en/factpages/general-purpose-ai-obligations-under-ai-act
 - Kaplan, J., et al. (2020). *Scaling laws for neural language models.* arXiv:2001.08361.
 - Luccioni, A. S., Jernite, Y., & Strubell, E. (2024). *Power hungry processing: Watts driving the cost of AI deployment?* ACM FAccT 2024. arXiv:2311.16863.
 - Patterson, D., et al. (2021). *Carbon emissions and large neural network training.* arXiv:2104.10350.
 - Samsi, S., et al. (2023). *From words to watts: Benchmarking the energy costs of large language model inference.* IEEE HPEC 2023. arXiv:2310.03003.
 - Strubell, E., Ganesh, A., & McCallum, A. (2019). *Energy and policy considerations for deep learning in NLP.* ACL 2019. arXiv:1906.02243.
-- _Add B4, B5, B6 and the C sources once their authors are confirmed._
+- Niu, C., Zhang, W., Li, J., Zhao, Y., Wang, T., Wang, X., & Chen, Y. (2026). *TokenPowerBench: Benchmarking the power consumption of LLM inference.* AAAI 2026. arXiv:2512.03024. https://arxiv.org/abs/2512.03024
+- _To add: C1 (AI Energy Score), C2 (Epoch AI), C3 (CodeCarbon), D (Alpaca, Dolly 15k), and the Week 2 tools (e.g. sentence-transformers)._
