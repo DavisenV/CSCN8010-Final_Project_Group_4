@@ -1,0 +1,13 @@
+{
+  "final_model": "Final: two-stage MLP + embeddings",
+  "trained_on": "data/processed/features.csv (train split)",
+  "created": "2026-12-03",
+  "seed": 42,
+  "test_scores": {
+    "R2 (log)": 0.643,
+    "MAE (J)": 175.1207,
+    "MdAPE (%)": 38.2601,
+    "MAPE (%)": 84.0158,
+    "within 2x (%)": 73.6318
+  }
+}

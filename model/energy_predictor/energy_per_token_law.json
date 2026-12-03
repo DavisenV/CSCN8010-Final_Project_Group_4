@@ -1,0 +1,11 @@
+{
+  "a": 7.624420590043498e-07,
+  "b": 0.7107777226301706,
+  "formula": "joules_per_output_token = a * n_params ** b",
+  "hardware": "NVIDIA GeForce RTX 3070",
+  "models": [
+    "Qwen2.5-0.5B",
+    "Qwen2.5-1.5B",
+    "Qwen2.5-3B"
+  ]
+}

@@ -81,7 +81,10 @@ uv export --no-hashes -o requirements.txt
 | `nvidia-ml-py` | Reading the GPU's built-in energy meter (`import pynvml`) |
 | `codecarbon` | Whole-computer energy (CPU + GPU + RAM) and CO₂ estimates |
 | `numpy`, `pandas`, `matplotlib` | Data tables and charts |
-| `scikit-learn`, `tensorflow` | Model training (Week 2). TensorFlow runs on the CPU only on native Windows; that's fine for our small models |
+| `scikit-learn` | Linear regression, Random Forest, scaling, PCA (notebook 04) |
+| `sentence-transformers` | Sentence embeddings of prompts (notebook 04, later Module 2). Add it with `uv add sentence-transformers` |
+| `joblib` | Saving scikit-learn models (comes with scikit-learn) |
+| `tensorflow` | Optional. Notebook 04 uses PyTorch for the MLP. TensorFlow runs on the CPU only on native Windows |
 | `ipykernel` | Running notebooks in the `.venv` |
 
 ## Warnings you can ignore
@@ -89,6 +92,7 @@ uv export --no-hashes -o requirements.txt
 - **"You are sending unauthenticated requests to the HF Hub…"**: downloads still work. A free Hugging Face token only raises the download speed limit.
 - **"cache-system uses symlinks… your machine does not support them"**: Windows-only. Downloads still work but use more disk space. To remove it, turn on **Developer Mode** in Windows Settings, or set the environment variable `HF_HUB_DISABLE_SYMLINKS_WARNING=1`.
 - **"Multiple instances of codecarbon are allowed to run at the same time"**: harmless.
+- **"IProgress not found. Please update jupyter and ipywidgets"**: only affects progress bars. `uv add ipywidgets` removes it.
 
 ## Tips for accurate energy measurements
 

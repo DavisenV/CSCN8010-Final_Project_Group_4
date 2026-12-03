@@ -12,6 +12,7 @@ dependencies = [
     "nvidia-ml-py>=13.615.71",
     "pandas>=3.1.2",
     "scikit-learn>=1.9.1",
+    "sentence-transformers>=6.3.0",
     "tensorflow>=2.22.0",
     "torch>=2.15.0",
     "transformers>=5.25.0",

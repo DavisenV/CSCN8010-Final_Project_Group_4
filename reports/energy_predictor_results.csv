@@ -1,0 +1,34 @@
+model,data,R2 (log),MAE (J),MdAPE (%),MAPE (%),within 2x (%)
+Baseline: median per model,val,0.1449,348.9912,69.2397,195.0918,33.3333
+Baseline: linear regression (protocol inputs),val,0.2219,338.1469,68.9165,151.8034,39.0476
+"Linear (Ridge, alpha=0.1)",val,0.5827,232.9101,46.1087,97.2791,72.8571
+"Linear (Ridge, alpha=1)",val,0.584,226.7071,46.0442,96.7818,73.3333
+"Linear (Ridge, alpha=10)",val,0.5849,224.5394,45.2828,95.594,72.8571
+"Linear (Ridge, alpha=30)",val,0.587,226.6758,45.453,94.3826,71.9048
+"Linear (Ridge, alpha=100)",val,0.5847,232.7362,45.6634,93.7885,68.0952
+"Random Forest (leaf=1, max_features=1.0)",val,0.5652,240.4471,41.2423,105.4098,68.0952
+"Random Forest (leaf=1, max_features=0.33)",val,0.578,237.8286,43.4553,98.0665,67.1429
+"Random Forest (leaf=3, max_features=1.0)",val,0.576,238.5004,43.2082,105.2331,67.1429
+"Random Forest (leaf=3, max_features=0.33)",val,0.5785,238.6939,46.448,100.1491,65.2381
+"Random Forest (leaf=5, max_features=1.0)",val,0.5705,239.9227,44.0006,105.1675,67.1429
+"Random Forest (leaf=5, max_features=0.33)",val,0.5734,239.4099,48.4406,101.4436,65.2381
+"Random Forest (leaf=10, max_features=1.0)",val,0.5555,244.7708,44.4228,106.5615,64.2857
+"Random Forest (leaf=10, max_features=0.33)",val,0.5595,244.5982,48.1693,102.9795,65.2381
+"MLP (32, 16) dropout=0.2 wd=0.001",val,0.5944,227.8823,43.6417,94.9636,71.4286
+"MLP (64, 32) dropout=0.3 wd=0.001",val,0.5818,225.1391,43.0447,101.887,70.0
+"MLP (128, 64) dropout=0.3 wd=0.001",val,0.6137,217.2567,43.7051,95.0345,72.381
+"MLP (128, 64) dropout=0.5 wd=0.01",val,0.6124,224.7754,44.067,93.4565,70.9524
+"Two-stage with TRUE length (ceiling, not usable)",val,0.9978,13.1882,3.1337,3.9115,100.0
+Two-stage: Ridge length,val,0.5805,229.4223,45.1201,95.3812,70.4762
+Two-stage: Random Forest length,val,0.5876,236.1587,43.5648,98.0243,67.1429
+Two-stage: MLP length,val,0.5923,221.9108,44.3099,104.3434,70.0
+Two-stage + embeddings: Ridge length,val,0.6061,226.514,43.387,87.5956,70.4762
+Two-stage + embeddings: RF length,val,0.6188,223.7518,43.1761,91.7291,70.0
+Two-stage + embeddings: MLP length,val,0.6559,209.9219,38.6851,88.0173,74.2857
+Direct: Ridge,unseen 1.5B,0.3594,194.2941,49.0799,119.8087,67.1533
+Direct: Random Forest,unseen 1.5B,0.215,224.4405,48.8076,174.9816,67.1533
+Two-stage: Ridge length,unseen 1.5B,0.3365,194.6077,50.108,127.4712,67.1533
+Two-stage with TRUE length (ceiling),unseen 1.5B,0.994,20.7214,5.6865,6.4448,100.0
+Final: two-stage MLP + embeddings,test,0.643,175.1207,38.2601,84.0158,73.6318
+Baseline: median per model,test,0.1118,332.7449,69.2584,195.8228,36.8159
+Baseline: linear regression (protocol inputs),test,0.2116,314.4208,67.2931,156.7861,40.2985
