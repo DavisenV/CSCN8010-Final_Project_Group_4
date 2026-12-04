@@ -1,0 +1,22 @@
+{
+  "method": "IsolationForest + training-range check",
+  "contamination": 0.02,
+  "n_estimators": 300,
+  "features": [
+    "n_words",
+    "context_words",
+    "n_paragraphs",
+    "n_list_items_in_prompt",
+    "requested_count",
+    "word_limit",
+    "avg_sentence_len",
+    "fk_grade",
+    "type_token_ratio",
+    "input_tokens",
+    "pred_output_tokens"
+  ],
+  "seed": 42,
+  "extreme_percentile": 97.5,
+  "high_energy_percentile": 95,
+  "eval_flag_rate": 0.0803
+}

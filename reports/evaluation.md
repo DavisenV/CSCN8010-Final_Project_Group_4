@@ -50,3 +50,21 @@ On the 57 original/concise pairs in the test set, the predictor says the concise
 ### Saved files (`model/energy_predictor/`)
 
 `length_mlp.pt`, `length_preprocessing.joblib`, `energy_per_token_law.json`, `length_rf.joblib` (backup), `metadata.json`. Figures in `reports/visualizations/`; all scores in `reports/energy_predictor_results.csv`.
+
+## Anomaly detection (notebook 05)
+
+**Method:** Isolation Forest (contamination 2%, 300 trees) on an 11-feature request profile (prompt features + predicted answer length), plus a rule that flags any value above the training maximum (the energy predictor would be extrapolating). Every flag comes with plain-language reasons. Code: `src/anomaly/detector.py`.
+
+**No labels exist**, so the flags were checked against things the detector did not see, on the 411 unseen val + test rows:
+
+| | Rows | Hit the 512-token cap | Energy vs. model median | Prediction error (MdAPE) |
+|---|---|---|---|---|
+| Normal | 389 | 5% | 0.65× | 38% |
+| Flagged by Isolation Forest | 22 | 23% | 1.02× | 53% |
+
+- One-Class SVM with the same setting flagged 12.4% of new prompts (Isolation Forest: 5.4%), so it was not used.
+- With the range check, 8.0% of new requests are flagged.
+- **Stress test:** 4/4 made-up anomalies flagged (huge pasted text, 100 items, 2,000-word essay, 60 topics); 0/3 normal prompts flagged.
+- **Weakness found in the energy predictor:** requests beyond the training range get far too short predictions (2,000-word essay → ~18 tokens). The range check warns about these.
+
+Saved: `model/anomaly_detector/anomaly_detector.joblib`, `metadata.json`.

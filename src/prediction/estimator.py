@@ -68,3 +68,72 @@ def save_json(obj, path):
 
 def load_json(path):
     return json.loads(Path(path).read_text())
+
+
+# ---------------------------------------------------------------------------
+# Loading the trained predictor (saved by notebook 04) and using it
+# ---------------------------------------------------------------------------
+
+def build_mlp(n_inputs, hidden=(64, 32), dropout=0.2):
+    """The MLP architecture used in notebook 04 (must match to load the saved weights)."""
+    import torch.nn as nn
+    layers, size = [], n_inputs
+    for h in hidden:
+        layers += [nn.Linear(size, h), nn.ReLU(), nn.Dropout(dropout)]
+        size = h
+    layers.append(nn.Linear(size, 1))
+    return nn.Sequential(*layers)
+
+
+class EnergyEstimator:
+    """Two-stage energy predictor: answer length (MLP) x energy per token (law).
+
+    Usage:
+        est = EnergyEstimator(PROJECT_ROOT / "model" / "energy_predictor")
+        est.predict(features_df, prompts)  -> DataFrame with pred_output_tokens, j_per_token, pred_energy_j
+    features_df needs the prompt features (src/nlp/complexity_score.py) + n_params + input_tokens.
+    """
+
+    def __init__(self, model_dir):
+        import joblib
+        import torch
+        model_dir = Path(model_dir)
+        self.prep = joblib.load(model_dir / "length_preprocessing.joblib")
+        ckpt = torch.load(model_dir / "length_mlp.pt", weights_only=True)
+        self.mlp = build_mlp(ckpt["n_inputs"], ckpt["hidden"], ckpt["dropout"])
+        self.mlp.load_state_dict(ckpt["state_dict"])
+        self.mlp.eval()
+        self.law = load_json(model_dir / "energy_per_token_law.json")
+        self._encoder = None
+
+    @property
+    def encoder(self):
+        # the sentence-embedding model is loaded only when first needed
+        if self._encoder is None and self.prep["use_embeddings"]:
+            from sentence_transformers import SentenceTransformer
+            self._encoder = SentenceTransformer(self.prep["embedding_model"])
+        return self._encoder
+
+    def predict(self, features_df, prompts):
+        import torch
+        X = prepare_features(features_df, self.prep["length_features"]).values
+        if self.prep["use_embeddings"]:
+            vectors = self.encoder.encode(list(prompts), normalize_embeddings=True, show_progress_bar=False)
+            X = np.hstack([X, self.prep["pca"].transform(vectors)])
+        X = self.prep["scaler"].transform(X)
+        with torch.no_grad():
+            log_tokens = self.mlp(torch.tensor(X, dtype=torch.float32)).numpy().ravel()
+        tokens = np.maximum(np.expm1(log_tokens), 1.0)
+        n_params = features_df["n_params"].to_numpy(dtype=float)
+        return pd.DataFrame({
+            "pred_output_tokens": tokens,
+            "j_per_token": joules_per_token(self.law, n_params),
+            "pred_energy_j": energy_from_tokens(self.law, n_params, tokens),
+        }, index=features_df.index)
+
+
+def count_input_tokens(prompt, tokenizer):
+    """Tokens the model reads, including the chat template (same as notebook 02)."""
+    text = tokenizer.apply_chat_template([{"role": "user", "content": prompt}],
+                                         tokenize=False, add_generation_prompt=True)
+    return len(tokenizer(text)["input_ids"])
