@@ -86,6 +86,7 @@ uv export --no-hashes -o requirements.txt
 | `joblib` | Saving scikit-learn models (comes with scikit-learn) |
 | `tensorflow` | Optional. Notebook 04 uses PyTorch for the MLP. TensorFlow runs on the CPU only on native Windows |
 | `ipykernel` | Running notebooks in the `.venv` |
+| `flask` | The web app in `src/gui/app.py` (serves the page and the `/api/*` routes) |
 
 ## Warnings you can ignore
 

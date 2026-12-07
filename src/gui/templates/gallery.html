@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WP8 · Sustainable AI capture gallery</title>
+<link rel="icon" href="data:,">
+<!--
+  Screenshot gallery for the WP8 report. It loads the real GUI page in an iframe
+  (offline sample data, no animation) and puts it into one of 11 states.
+
+  Open it through a server, not as a file:
+    Flask:   uv run python src/gui/app.py   then  http://127.0.0.1:8000/gallery
+    Static:  python3 -m http.server -d src/gui   then  http://127.0.0.1:8000/templates/gallery.html
+
+  URL options: ?scene=1..11  &theme=dark|light  &bare=1 (frame only, at 1366 × 768,
+  for headless screenshots). When a state is ready, <body data-ready="1"> is set.
+-->
+<style>
+*{box-sizing:border-box}body{font:15px/1.5 system-ui,sans-serif;background:#e9edf0;margin:0;color:#18252b}main{max-width:1440px;margin:auto;padding:20px}h1{margin:0;font-size:25px;letter-spacing:-.04em}
+nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0}button,select{background:white;color:#13232b;border:1px solid #aab5bd;border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer}
+#all{background:#064c37;color:white}#box{overflow:hidden;box-shadow:0 8px 32px #1232}iframe{border:0;transform-origin:top left;display:block;pointer-events:none}
+#status{margin-left:auto}button:disabled{opacity:.55;cursor:wait}small{display:block;margin:14px 0;color:#40535e}
+.bare main{padding:0;max-width:none}.bare main>:not(#box){display:none}.bare #box{box-shadow:none}
+@media print{body,main{margin:0;padding:0;background:white}main>:not(#box){display:none}#box{box-shadow:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Sustainable AI · WP8 capture gallery</h1>
+<nav>
+<select id="scene" aria-label="Sample state"></select>
+<select id="mode" aria-label="Theme"><option value="dark">Dark</option><option value="light">Light</option></select>
+<button id="one">Save PNG</button><button id="all">Export all 22 PNGs</button>
+<span role="status" id="status"></span>
+</nav>
+<div id="box"><iframe id="page" width="1366" height="768" title="Screen preview" tabindex="-1"></iframe></div>
+<small>Each preview runs the app with its offline sample data at 1366 × 768. The sample values are real outputs of the trained models. Use Chrome or Edge for PNG export. The loading state is held for capture. If an export is blocked, use the browser’s screenshot or print command on the selected view.</small>
+</main>
+<script>
+'use strict';
+const query=new URLSearchParams(location.search);
+// Served by Flask at /gallery, the app is at /. Opened from templates/, it is index.html next door.
+const appURL=(location.pathname.endsWith('.html')?'index.html':'/')+'?mock=1&capture=1';
+const scenes=['Empty start','Car engine','Short story','No suggestion','Long text','Custom 7B','Empty submit','Loading','Car engine rewrites','Story rewrite','Accepted rewrite'];
+const get=id=>document.getElementById(id), page=get('page'), scene=get('scene'), mode=get('mode');
+scenes.forEach((name,i)=>scene.add(new Option((i+1)+'. '+name,i)));
+if(query.get('bare')==='1')document.documentElement.classList.add('bare');
+const start=Math.min(scenes.length,Math.max(1,+query.get('scene')||1))-1;
+scene.value=String(start);
+if(query.get('theme')==='light')mode.value='light';
+
+function resize(){
+ const scale=Math.min(1,get('box').clientWidth/1366);
+ page.style.transform='scale('+scale+')';get('box').style.height=768*scale+'px';
+}
+onresize=resize;resize();
+
+// Runs inside the app page, so it can use the app's own globals (example, run, accept…).
+// Returns the energy the page should show, so the gallery can check the state finished.
+const prep=`async (index,mode)=>{
+  themeChoice=mode;theme();local=true;updateMode();
+  const names=['empty','normal','creative','extract','anomaly','custom','error','normal','normal','creative','normal'];
+  const key=names[index];
+  let expected=null;
+  if(index===6)$('submit').click();
+  else if(index!==0){
+    example(key,false);field.blur();
+    if(index===7)busy(true,'Loading models…');
+    else{
+      await run([3,8,9,10].includes(index));
+      if(index===10){const chosen=suggestions[0];await accept(chosen);expected=chosen.pred_energy_j}
+      else expected=result.pred_energy_j;
+    }
+  }
+  document.activeElement.blur();hideTip();
+  await document.fonts.ready;drawWave();
+  await new Promise(done=>{requestAnimationFrame(()=>requestAnimationFrame(done));setTimeout(done,100)});
+  scrollTo(0,0);
+  return expected;
+}`;
+function lock(b){for(const el of document.querySelectorAll('button,select'))el.disabled=b}
+async function display(index,theme){
+ document.body.dataset.ready='';
+ const loaded=new Promise(resolve=>page.onload=resolve);
+ page.src=appURL+'&scene='+index+'&t='+Date.now();
+ await loaded;
+ const w=page.contentWindow;
+ if(typeof w.example!=='function')throw Error('Could not start the app. Open the gallery through a server.');
+ const expected=await w.eval('('+prep+')('+index+','+JSON.stringify(theme)+')');
+ const doc=w.document;
+ if(index!==0&&index!==6&&index!==7&&doc.getElementById('value').textContent==='—')throw Error('Estimate missing.');
+ if(expected!==null&&w.eval('result?.pred_energy_j')!==expected)throw Error('State did not finish.');
+ if(doc.documentElement.scrollWidth>1366)throw Error('Preview exceeds the frame.');
+ document.body.dataset.ready='1';
+}
+async function draw(){
+ lock(true);get('status').textContent='Preparing preview…';
+ try{await display(+scene.value,mode.value);get('status').textContent='1366 × 768'}
+ catch(e){get('status').textContent=e.message;document.body.dataset.ready='error'}
+ finally{lock(false)}
+}
+scene.onchange=mode.onchange=draw;
+
+// The stylesheet and font, inlined: an SVG image cannot load linked files.
+let inlineCSS;
+async function css(doc){
+ if(inlineCSS)return inlineCSS;
+ const href=doc.querySelector('link[rel=stylesheet]').href;
+ let text=await (await fetch(href)).text();
+ for(const [,url] of [...text.matchAll(/url\("?([^")]+\.woff2)"?\)/g)]){
+   const blob=await (await fetch(new URL(url,href))).blob();
+   const data=await new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(blob)});
+   text=text.replaceAll(url,data);
+ }
+ return inlineCSS=text;
+}
+// Serialize the same browser layout with its font and point field embedded.
+// Use static controls so form state survives the SVG image boundary.
+async function png(){
+ const doc=page.contentDocument;
+ const clone=doc.documentElement.cloneNode(true);
+ clone.querySelectorAll('script,link,meta,title').forEach(n=>n.remove());
+ const picture=document.createElement('img');
+ picture.src=doc.getElementById('wave').toDataURL();picture.id='wave';
+ clone.querySelector('canvas').replaceWith(picture);
+ const text=doc.querySelector('textarea'),copy=clone.querySelector('textarea');
+ copy.textContent=text.value;copy.setAttribute('readonly','');
+ const controls=doc.querySelectorAll('input');
+ clone.querySelectorAll('input').forEach((el,i)=>{
+   el.setAttribute('value',controls[i].value);
+   el.toggleAttribute('checked',controls[i].checked);
+ });
+ const style=doc.createElement('style');
+ style.textContent=await css(doc)+'\nhtml,body{margin:0!important;width:1366px;height:768px;overflow:hidden}*{animation:none!important;transition:none!important}#wave{display:block}';
+ clone.querySelector('head').append(style);
+ const xml=new XMLSerializer().serializeToString(clone);
+ const svg='<svg data-theme="'+mode.value+'" xmlns="http://www.w3.org/2000/svg" width="1366" height="768"><foreignObject width="1366" height="768">'+xml+'</foreignObject></svg>';
+ const img=new Image();
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+ await img.decode();
+ const canvas=document.createElement('canvas');canvas.width=1366;canvas.height=768;
+ const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0);
+ if(!ctx.getImageData(10,10,1,1).data[3])throw Error('Browser blocked rendering. Try Chrome or Edge.');
+ const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+ return new Uint8Array(await blob.arrayBuffer());
+}
+// Small, uncompressed ZIP writer. PNGs are already compressed.
+function zip(files){
+ const blocks=[],directory=[];
+ const table=Array.from({length:256},(_,i)=>{for(let k=0;k<8;k++)i=(i&1)?0xedb88320^(i>>>1):i>>>1;return i>>>0});
+ const le=(n,size=4)=>Array.from({length:size},(_,i)=>(n>>>(i*8))&255);
+ let offset=0;
+ for(const [filename,data] of files){
+   const name=new TextEncoder().encode(filename);
+   let crc=-1;for(const byte of data)crc=table[(crc^byte)&255]^(crc>>>8);
+   const base=[20,0,0,0,0,0,0,0,33,0,...le(~crc),...le(data.length),...le(data.length),...le(name.length,2),0,0];
+   const local=new Uint8Array([80,75,3,4,...base,...name]);
+   blocks.push(local,data);
+   directory.push(new Uint8Array([80,75,1,2,20,0,...base,...Array(10).fill(0),...le(offset),...name]));
+   offset+=local.length+data.length;
+ }
+ const end=new Uint8Array([80,75,5,6,0,0,0,0,...le(files.length,2),...le(files.length,2),...le(directory.reduce((n,a)=>n+a.length,0)),...le(offset),0,0]);
+ return new Blob([...blocks,...directory,end],{type:'application/zip'});
+}
+function save(name,blob){
+ const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(blob);a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+function filename(i,t){return String(i+1).padStart(2,'0')+'-'+scenes[i].toLowerCase().replaceAll(' ','-')+'-'+t+'.png'}
+async function capture(batch){
+ lock(true);
+ try{
+   if(batch){
+     const files=[];
+     for(let i=0;i<scenes.length;i++)for(const theme of ['dark','light']){
+       get('status').textContent='Capturing '+(files.length+1)+' / 22';
+       scene.value=String(i);mode.value=theme;
+       await display(i,theme);
+       files.push([filename(i,theme),await png()]);
+     }
+     save('WP8-screenshots.zip',zip(files));
+   }else save(filename(+scene.value,mode.value),new Blob([await png()],{type:'image/png'}));
+   get('status').textContent='Export prepared';
+ }catch(e){get('status').textContent='Capture unavailable. '+e.message}
+ finally{lock(false)}
+}
+get('one').onclick=()=>capture(false);get('all').onclick=()=>capture(true);
+draw();
+</script>
+</body>
+</html>

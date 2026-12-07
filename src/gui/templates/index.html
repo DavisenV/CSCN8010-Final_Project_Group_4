@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sustainable AI · Energy-efficient prompting</title>
+  <link rel="icon" href="data:,">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('sai-theme') || ''; } catch {}
+  </script>
+  <link rel="preload" href="../static/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true" fill="currentColor">
+          <path d="M3 20 13 3h8L11 20zM12 24 24 3h8l-8 14h9L15 34l5-10z"/>
+          <path d="M2 24h7l-5 8H0z"/>
+        </svg>Sustainable AI
+      </div>
+      <span id="mode" class="mode" hidden>Demo mode</span>
+      <button id="guide" aria-label="How it works"><i data-icon="book"></i><span>How it works</span></button>
+      <button id="theme" class="square" aria-label="Switch theme"></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <h1>Energy-efficient prompting</h1>
+      <p>Predict GPU energy before you run a prompt. Save energy by asking for a shorter answer.</p>
+    </div>
+    <div class="workspace" id="workspace">
+      <section class="panel model" aria-labelledby="modelTitle">
+        <div class="heading"><i data-icon="cpu"></i><h2 id="modelTitle">Model</h2>
+          <button data-tip="Model size sets the energy used per answer token. Choose a Qwen2.5 preset or enter your own FLOPs." aria-label="About model size"></button>
+        </div>
+        <div class="presets" role="radiogroup" aria-label="Model">
+          <label><input type="radio" name="model" value="0"><b>0.5B</b><small>Qwen2.5</small></label>
+          <label><input type="radio" name="model" value="1" checked><b>1.5B</b><small>Qwen2.5</small></label>
+          <label><input type="radio" name="model" value="2"><b>3B</b><small>Qwen2.5</small></label>
+          <label><input type="radio" name="model" value="3"><b>Custom</b><small>Set FLOPs</small></label>
+        </div>
+        <dl id="specs">
+          <div><dt>Parameters</dt><dd id="params"></dd></div>
+          <div><dt>Layers</dt><dd id="layers"></dd></div>
+          <div><dt>FLOPs / token</dt><dd id="flops"></dd></div>
+        </dl>
+        <div id="custom" hidden>
+          <div class="row"><label for="ops">FLOPs per token</label><button data-tip="Enter raw FLOPs, e.g. 14e9 for a 7B model. Parameters are estimated as half this value." aria-label="About FLOPs"></button></div>
+          <input id="ops" type="number" min="2" step="any" value="14000000000" aria-describedby="computed">
+          <p class="note" id="computed" aria-live="polite"></p>
+        </div>
+        <div class="training">
+          <div class="row"><label for="hours">Training time</label><button data-tip="Optional course record. Training happens before inference and is excluded from this estimate." aria-label="About training time"></button></div>
+          <div class="field"><input id="hours" type="number" min="0" step="any" placeholder="0" aria-label="Training time in hours" aria-describedby="trainNote"><span>hours</span></div>
+          <p class="note" id="trainNote">Doesn’t affect energy for a single prompt.</p>
+        </div>
+        <div class="gpu row"><label for="gpu">Run and measure on this GPU</label><button data-tip="available on the demo PC with an NVIDIA GPU" aria-label="GPU measurement availability"></button><input type="checkbox" id="gpu" role="switch" disabled></div>
+      </section>
+
+      <section class="panel composer" aria-labelledby="promptTitle">
+        <div class="heading"><i data-icon="edit"></i><h2 id="promptTitle"><label for="prompt">Prompt</label></h2>
+          <button data-tip="Enter what you would ask the model. Submit estimates energy without generating the answer." aria-label="About the prompt"></button>
+          <button id="erase" aria-label="Eraser — clear prompt and results"><i data-icon="eraser"></i>Eraser</button>
+        </div>
+        <div class="editor">
+          <textarea id="prompt" aria-describedby="count error" placeholder="Type or paste your prompt here…"></textarea>
+          <div id="count"></div>
+        </div>
+        <p role="alert" id="error" hidden></p>
+        <div class="examples">
+          <div class="row"><h3>Try an example</h3><button id="more" aria-label="All demo states" data-tip="Open all eight demo states, including loading and validation." data-icon="more"></button></div>
+          <div class="chips">
+            <button data-example="normal"><i data-icon="car"></i>Car engine</button>
+            <button data-example="creative"><i data-icon="pen"></i>Short story</button>
+            <button data-example="extract"><i data-icon="calendar"></i>Extract year</button>
+            <button data-example="anomaly"><i data-icon="file"></i>Long text</button>
+            <button data-example="custom"><i data-icon="sliders"></i>Custom 7B</button>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="submit" aria-keyshortcuts="Control+Enter Meta+Enter">Submit <kbd id="shortcut">⌘ ↵</kbd></button>
+          <button id="improve"><i data-icon="spark"></i>Improve</button>
+        </div>
+      </section>
+
+      <section class="panel energy" aria-labelledby="energyTitle">
+        <div class="heading"><i data-icon="bolt"></i><h2 id="energyTitle">Predicted energy</h2>
+          <div id="units" role="group" aria-label="Energy unit"><button aria-pressed="true">J</button><button aria-pressed="false">mWh</button><button aria-pressed="false">kWh</button></div>
+        </div>
+        <div class="instrument">
+          <svg id="dial" viewBox="0 0 360 212" role="img" aria-label="Log energy scale from 10 joules to 10 kilojoules"></svg>
+          <div class="reading">
+            <div id="digits"><span id="value">—</span><span id="unit">J</span></div>
+            <span id="status">Awaiting prompt</span>
+          </div>
+        </div>
+        <div class="reference"><span class="diamond"></span>Typical prompt
+          <button data-tip="Log scale from 10 J to 10 kJ. Diamonds mark typical energy for 0.5B (138 J), 1.5B (256 J) and 3B (613 J)." aria-label="Typical model energy and scale"></button>
+        </div>
+        <div class="metrics">
+          <div><span>Energy per token</span><strong id="rate">—</strong> <small>J/token</small></div>
+          <span class="times">×</span>
+          <div><span>Answer length</span><strong id="tokens">—</strong> <small>tokens</small></div>
+        </div>
+        <div class="equiv row"><i data-icon="bulb"></i><span id="equiv">10 W LED equivalent</span><button data-tip="Seconds of light from a 10 W LED = energy in joules ÷ 10." aria-label="LED conversion formula"></button></div>
+        <p class="uncertainty">Typical error ±38% · 74% of predictions within 2×</p>
+      </section>
+      <aside id="warning" role="alert" hidden></aside>
+      <section class="panel ideas" id="ideas" aria-labelledby="ideaTitle" hidden>
+        <div class="heading"><i data-icon="spark"></i><h2 id="ideaTitle" tabindex="-1">Suggested prompts</h2><button id="closeIdeas" class="square" aria-label="Close suggestions"><i data-icon="close"></i></button></div>
+        <div id="options"></div>
+      </section>
+    </div>
+    <div class="principle">
+      <div class="formula"><i data-icon="activity"></i>Energy <em>≈</em> Energy per token <em>×</em> Answer length</div>
+      <p>Model size sets the rate. Shorter answers save energy, even with a longer prompt.</p>
+    </div>
+  </main>
+  <dialog id="help" aria-labelledby="helpTitle">
+    <div class="heading"><h2 id="helpTitle">How it works</h2><button class="square" aria-label="Close"><i data-icon="close"></i></button></div>
+    <p>Choose a model and enter a prompt. <b>Submit</b> predicts the GPU energy needed to generate the answer. It doesn’t run the prompt.</p>
+    <p>A larger model generally uses more joules per token. A token is a word or part of a word. The estimate multiplies this rate by the predicted number of <b>answer tokens</b>.</p>
+    <p><b>Improve</b> adds a length limit. Even when this adds words to your prompt, a shorter answer can save energy. Check the rewrite for lost detail before using it.</p>
+    <p>The meter uses a logarithmic scale. Each major interval represents ten times as much energy. The diamonds show typical prompts for the three presets.</p>
+    <p id="demoInfo"></p>
+  </dialog>
+  <dialog id="samples" aria-labelledby="sampleTitle">
+    <div class="heading"><h2 id="sampleTitle">Demo states</h2><button class="square" aria-label="Close"><i data-icon="close"></i></button></div>
+    <p>Preview a sample using local data. Your next edit returns to the current API mode.</p>
+    <div class="chips" id="allStates"></div>
+  </dialog>
+  <div id="tip" role="tooltip" hidden></div>
+  <div class="sr" id="live" role="status" aria-atomic="true"></div>
+  <div id="toast" hidden><span></span><button>Undo</button></div>
+  <script src="../static/js/mock.js"></script>
+  <script src="../static/js/app.js"></script>
+</body>
+</html>
