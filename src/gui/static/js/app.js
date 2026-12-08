@@ -232,7 +232,10 @@ function error(message,el){
 function valid(){
   clearError();
   if(!field.value.trim()){error('Enter a prompt or choose an example to get an estimate.',field);return false}
+  // Same limits as MAX_PROMPT_CHARS and MAX_N_PARAMS in src/utils/config.py.
+  if([...field.value.trim()].length>100000){error('This prompt is longer than 100,000 characters. Shorten it and submit again.',field);return false}
   if(!(params()>=1 && Number.isFinite(params()))){error('Enter at least 2 FLOPs per token.',$('ops'));return false}
+  if(params()>1e13){error('Enter at most 2e13 FLOPs per token (a 10-trillion-parameter model).',$('ops'));return false}
   if(!$('hours').validity.valid){error('Training time must be zero or more hours.',$('hours'));return false}
   return true;
 }
