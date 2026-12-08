@@ -13,27 +13,20 @@ Thresholds are chosen in notebook 06.
 """
 
 from functools import lru_cache
-from pathlib import Path
 
 import pandas as pd
 
 from nlp.parser import build_request, load_tokenizer
 from nlp.simplifier import generate_rewrites
-
-# TODO (after WP4 is merged): take these from src/utils/config.py
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-ENERGY_MODEL_DIR = PROJECT_ROOT / "model" / "energy_predictor"
-ANOMALY_MODEL_PATH = (
-    PROJECT_ROOT / "model" / "anomaly_detector" / "anomaly_detector.joblib"
+from utils.config import (
+    ANOMALY_MODEL_PATH,
+    ENERGY_MODEL_DIR,
+    MAX_SUGGESTIONS,
+    MIN_ORIGINAL_TOKENS,
+    MIN_SAVING_PCT,
+    MIN_SIMILARITY,
+    PROJECT_ROOT,  # noqa: F401  (kept importable from here)
 )
-
-# Thresholds chosen in notebooks/training_notebooks/06_prompt_optimizer.ipynb
-MIN_ORIGINAL_TOKENS = (
-    100  # predicted answer of the original below this -> no suggestion
-)
-MIN_SIMILARITY = 0.85  # cosine similarity: original prompt vs. rewrite
-MIN_SAVING_PCT = 20.0  # a rewrite must save at least this much predicted energy
-MAX_SUGGESTIONS = 3
 
 
 @lru_cache(maxsize=1)

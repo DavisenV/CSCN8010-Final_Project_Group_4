@@ -9,6 +9,7 @@ import pytest
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT / "src" / "gui"))
 import app as gui  # noqa: E402
+from utils import config, logger  # noqa: E402  (app puts src/ on sys.path)
 
 N_1_5B = 1543714304
 ENGINE = "Could you please explain in detail how a car engine works?"
@@ -17,7 +18,15 @@ ENGINE = "Could you please explain in detail how a car engine works?"
 @pytest.fixture()
 def client(tmp_path, monkeypatch):
     monkeypatch.setattr(gui, "LOG_PATH", tmp_path / "logs" / "gui_feedback.jsonl")
+    monkeypatch.setattr(config, "LOG_DB_PATH", tmp_path / "logs" / "requests.db")
     return gui.app.test_client()
+
+
+@pytest.fixture()
+def fake_estimate(monkeypatch):
+    result = {"pred_output_tokens": 357.07, "pred_energy_j": 924.68, "is_anomaly": True,
+              "reasons": ["Very long prompt."], "features": {"words": 11}}
+    monkeypatch.setattr(gui.recommender, "estimate", lambda prompt, n_params: dict(result))
 
 
 # ---------- pages and input checks (fast: no models) ----------
@@ -63,6 +72,50 @@ def test_log_appends_one_json_line(client):
     assert len(lines) == 2
     saved = json.loads(lines[0])
     assert saved["prompt"] == ENGINE and saved["accepted"] is True and "time" in saved
+
+
+def test_log_also_adds_a_database_row(client):
+    record = {"prompt": ENGINE, "settings": {"n_params": N_1_5B, "training_hours": 2},
+              "estimate": {"pred_energy_j": 924.7, "is_anomaly": False, "reasons": []},
+              "suggestion": {"prompt": "short", "pred_energy_j": 87.2}, "accepted": True}
+    assert client.post("/api/log", json=record).status_code == 200
+    rows = logger.read_log()
+    assert len(rows) == 1
+    row = rows.iloc[0]
+    assert row["prompt"] == ENGINE and row["accepted"] == 1 and row["pred_energy_j"] == 924.7
+    assert json.loads(row["settings"]) == record["settings"]
+    assert json.loads(row["suggestion"]) == record["suggestion"]
+
+
+@pytest.mark.parametrize("key", ["settings", "estimate", "suggestion"])
+def test_log_rejects_wrong_types_without_writing(client, key):
+    response = client.post("/api/log", json={"prompt": ENGINE, key: "text"})
+    assert response.status_code == 400 and response.get_json()["error"]
+    assert not gui.LOG_PATH.exists() and logger.read_log().empty
+
+
+def test_log_still_writes_the_file_when_the_database_fails(client, tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "LOG_DB_PATH", tmp_path)  # a folder cannot be opened
+    assert client.post("/api/log", json={"prompt": ENGINE}).get_json() == {"ok": True}
+    assert len(gui.LOG_PATH.read_text().splitlines()) == 1
+
+
+def test_estimate_adds_one_database_row(client, fake_estimate):
+    assert client.post("/api/estimate", json={"prompt": ENGINE, "n_params": N_1_5B}).status_code == 200
+    rows = logger.read_log()
+    assert len(rows) == 1
+    row = rows.iloc[0]
+    assert row["prompt"] == ENGINE and row["accepted"] == 0 and row["suggestion"] is None
+    assert row["pred_energy_j"] == 924.68 and row["is_anomaly"] == 1
+    assert json.loads(row["settings"]) == {"n_params": N_1_5B}
+    assert json.loads(row["anomaly_reasons"]) == ["Very long prompt."]
+    assert not gui.LOG_PATH.exists()
+
+
+def test_estimate_answers_when_logging_fails(client, fake_estimate, tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "LOG_DB_PATH", tmp_path)  # a folder cannot be opened
+    response = client.post("/api/estimate", json={"prompt": ENGINE, "n_params": N_1_5B})
+    assert response.status_code == 200 and response.get_json()["pred_energy_j"] == 924.68
 
 
 # ---------- estimate and recommend (slow: loads the models) ----------

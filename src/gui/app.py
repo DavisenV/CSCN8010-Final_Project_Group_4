@@ -9,6 +9,12 @@ backed by src/optimization/recommender.py:
     GET  /api/health                         -> {"ok": true, "models_ready": bool}
     GET  /gallery                            -> WP8 screenshot gallery
 
+Logs, both in logs/ (paths in src/utils/config.py). Both store the prompts users
+type, as plain text:
+
+    requests.db          SQLite: every estimate and every accepted rewrite
+    gui_feedback.jsonl   file: what is sent to /api/log
+
 Run from the repository root:
 
     uv run python src/gui/app.py            # http://127.0.0.1:8000
@@ -31,17 +37,18 @@ from werkzeug.exceptions import HTTPException
 
 GUI_DIR = Path(__file__).resolve().parent
 SRC_DIR = GUI_DIR.parent
-ROOT_DIR = SRC_DIR.parent
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
 from optimization import recommender  # noqa: E402  (needs SRC_DIR on sys.path)
-
-# Limits on what the API accepts.
-MAX_PROMPT_CHARS = 100_000
-MAX_N_PARAMS = 1e13  # 10 trillion parameters: anything larger is a typo
-LOG_PATH = ROOT_DIR / "logs" / "gui_feedback.jsonl"
-WARMUP_PROMPT = "Could you please explain in detail how a car engine works?"
+from utils.config import (  # noqa: E402
+    DEFAULT_PORT,
+    LOG_PATH,
+    MAX_N_PARAMS,
+    MAX_PROMPT_CHARS,
+    WARMUP_PROMPT,
+)
+from utils.logger import log_request  # noqa: E402
 
 log = logging.getLogger("sustainable_ai.gui")
 
@@ -98,6 +105,16 @@ def _plain(value):
     return value
 
 
+def _log_to_db(prompt, settings, estimate, suggestion, accepted) -> None:
+    """Add one row to the database. A failure is logged and never reaches the client."""
+    flags = ("is_anomaly", "high_energy", "model_extrapolated", "reasons")
+    anomaly = {k: estimate[k] for k in flags if estimate and k in estimate}
+    try:
+        log_request(prompt, settings, estimate, anomaly, suggestion, accepted)
+    except Exception:
+        log.exception("Could not write to the request database.")
+
+
 def _warm_up() -> None:
     try:
         with _model_lock:
@@ -131,7 +148,9 @@ def api_estimate():
         result = recommender.estimate(prompt, n_params)
     _models_ready.set()
     result.pop("features", None)  # model inputs: large and not used by the GUI
-    return jsonify(_plain(result))
+    result = _plain(result)
+    _log_to_db(prompt, {"n_params": n_params}, result, None, False)
+    return jsonify(result)
 
 
 @app.post("/api/recommend")
@@ -148,6 +167,9 @@ def api_log():
     body = request.get_json(silent=True)
     if not isinstance(body, dict) or not isinstance(body.get("prompt"), str):
         raise BadRequest("Send a JSON object with at least 'prompt'.")
+    for key in ("settings", "estimate", "suggestion"):
+        if not isinstance(body.get(key), (dict, type(None))):
+            raise BadRequest(f"'{key}' must be a JSON object.")
     record = {
         "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "prompt": body["prompt"][:MAX_PROMPT_CHARS],
@@ -160,6 +182,13 @@ def api_log():
         LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
         with LOG_PATH.open("a", encoding="utf-8") as f:
             f.write(json.dumps(record, ensure_ascii=False) + "\n")
+    _log_to_db(
+        record["prompt"],
+        record["settings"],
+        record["estimate"],
+        record["suggestion"],
+        record["accepted"],
+    )
     return jsonify(ok=True)
 
 
@@ -184,7 +213,7 @@ def server_error(err: Exception):
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     threading.Thread(target=_warm_up, name="warm-up", daemon=True).start()
-    port = int(os.environ.get("PORT", "8000"))
+    port = int(os.environ.get("PORT", DEFAULT_PORT))
     log.info("Sustainable AI GUI on http://127.0.0.1:%d", port)
     app.run(host="127.0.0.1", port=port, debug=False, threaded=True)
 

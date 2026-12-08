@@ -72,9 +72,9 @@ page sends `FLOPs per token ÷ 2`.
 
 | Route | Request | Response |
 | --- | --- | --- |
-| `POST /api/estimate` | `{"prompt": str, "n_params": number}` | the dict from `recommender.estimate()` without `features` |
+| `POST /api/estimate` | `{"prompt": str, "n_params": number}` | the dict from `recommender.estimate()` without `features`; one row is added to `logs/requests.db` |
 | `POST /api/recommend` | `{"prompt": str, "n_params": number}` | `{"suggestions": recommender.recommend(...)}`, up to 3 |
-| `POST /api/log` | `{prompt, settings, estimate, suggestion, accepted}` | `{"ok": true}`; one JSON line is added to `logs/gui_feedback.jsonl` |
+| `POST /api/log` | `{prompt, settings, estimate, suggestion, accepted}` | `{"ok": true}`; one JSON line is added to `logs/gui_feedback.jsonl` and one row to `logs/requests.db` |
 | `GET /api/health` | none | `{"ok": true, "models_ready": bool}` |
 
 Estimate fields: `pred_output_tokens`, `j_per_token`, `pred_energy_j`, `pred_energy_mwh`,
@@ -82,9 +82,30 @@ Estimate fields: `pred_output_tokens`, `j_per_token`, `pred_energy_j`, `pred_ene
 Suggestion fields: `prompt`, `similarity`, `pred_energy_j`, `saving_pct`.
 
 Input rules: `prompt` must be non-empty text of at most 100,000 characters, and
-`n_params` a positive number up to 10¹³. Bad input gets `400 {"error": "..."}`. A server
-failure gets `500 {"error": "..."}`, and the traceback goes to the server log. The `logs/`
-folder is in `.gitignore`.
+`n_params` a positive number up to 10¹³. The page checks both limits before sending and
+says which one was exceeded. Bad input gets `400 {"error": "..."}`. A server
+failure gets `500 {"error": "..."}`, and the traceback goes to the server log. On
+`/api/log`, `settings`, `estimate` and `suggestion` must each be an object or `null`.
+
+## Logs
+
+**The prompts users type are stored as plain text** in `logs/`. The folder is in
+`.gitignore`, but delete test entries before sharing a copy of the project.
+
+| File | What goes in |
+| --- | --- |
+| `logs/requests.db` | SQLite, table `requests`: every estimate (`accepted` = 0) and every accepted rewrite (`accepted` = 1) |
+| `logs/gui_feedback.jsonl` | what is sent to `/api/log`, which the page calls when a rewrite is accepted |
+
+Accepting a rewrite adds two rows to the database: the accept, and the estimate of the new
+prompt. Estimates record only `n_params` as settings. Demo mode logs nothing. A database
+error is written to the server log and the request still succeeds.
+
+Read the database with `read_log()` from `src/utils/logger.py`:
+
+```bash
+uv run python -c "import sys; sys.path.insert(0, 'src'); from utils.logger import read_log; print(read_log().tail())"
+```
 
 Example:
 
