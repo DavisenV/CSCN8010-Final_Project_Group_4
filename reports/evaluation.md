@@ -68,3 +68,46 @@ On the 57 original/concise pairs in the test set, the predictor says the concise
 - **Weakness found in the energy predictor:** requests beyond the training range get far too short predictions (2,000-word essay → ~18 tokens). The range check warns about these.
 
 Saved: `model/anomaly_detector/anomaly_detector.joblib`, `metadata.json`.
+
+<!-- WP6:start -->
+## Data-center workload simulation (WP6)
+
+We simulated one day of traffic for a data center: 1,000,000 prompts drawn from the
+437 unique Dolly prompts in our dataset, served by a model mix of
+Qwen2.5-0.5B 50%, Qwen2.5-1.5B 30%, Qwen2.5-3B 20%. The energy of each prompt comes from the Module 1 predictor (`EnergyEstimator`),
+run once per unique prompt and model and then sampled up to the full day. Improve savings
+come from WP1 recommend(); a suggestion exists for 59% of prompt/model pairs. Grid intensity:
+Ontario 74 g/kWh, Coal-heavy 820 g/kWh. Electricity price: 0.142 CAD/kWh. PUE: 1.0.
+
+| Improve adoption | Energy (kWh/day) | Saving | CO₂ Ontario (kg) | CO₂ Coal-heavy (kg) | Cost (CAD/day) |
+|---:|---:|---:|---:|---:|---:|
+| 0% | 97.8 | 0.0% | 7.2 | 80.2 | 13.89 |
+| 25% | 81.3 | 16.9% | 6.0 | 66.6 | 11.54 |
+| 50% | 64.8 | 33.7% | 4.8 | 53.1 | 9.20 |
+| 100% | 32.0 | 67.2% | 2.4 | 26.3 | 4.55 |
+
+Without Improve the day uses 97.8 kWh (352 J per
+prompt). If every user accepted the suggestion, this falls to 32.0 kWh, a
+67% saving, or about 24.0 MWh
+per year. The same workload emits about 11x more CO₂ on the
+Coal-heavy grid than on the Ontario grid.
+
+![Daily energy per scenario](visualizations/07_simulation_energy.png)
+
+![Daily CO2 per scenario](visualizations/07_simulation_co2.png)
+
+**Limitations.** Energy is GPU energy measured on one RTX 3070 (PUE 1.0 adds no cooling or
+idle power); a production data center with batching on server GPUs would use less per prompt.
+The predictor's typical error is about 38% per prompt, which largely averages out over a
+million prompts but any systematic bias does not. Prompts are drawn uniformly from Dolly,
+and the model mix and adoption rates are assumptions, not observed behaviour.
+
+**Model mix sensitivity (kWh per day).**
+
+| mix | kWh, no Improve | kWh, 100% Improve |
+|---|---:|---:|
+| Default mix | 97.8 | 32.0 |
+| All Qwen2.5-0.5B | 48.1 | 17.2 |
+| All Qwen2.5-1.5B | 114.0 | 38.6 |
+| All Qwen2.5-3B | 197.6 | 59.3 |
+<!-- WP6:end -->
