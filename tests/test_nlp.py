@@ -7,11 +7,13 @@ from pathlib import Path
 
 # Make `constants` (this folder) and `src` (repo root) importable however pytest is started.
 _HERE = Path(__file__).resolve().parent
-for _p in (str(_HERE), str(_HERE.parent)):
+for _p in (str(_HERE), str(_HERE.parent), str(_HERE.parent / "src")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-from constants import CONCISE_SUFFIX, LARGE_MODEL, NORMAL_PROMPT, ROOT, SMALL_MODEL
+from constants import (
+    CONCISE_SUFFIX, CUSTOM_MODEL, LARGE_MODEL, MEDIUM_MODEL, NORMAL_PROMPT, ROOT, SMALL_MODEL,
+)
 
 FEATURES_CSV = ROOT / "data" / "processed" / "features.csv"  # CHECK file name
 
@@ -23,8 +25,42 @@ def test_build_request_returns_one_row(build):
 
 
 def test_build_request_has_no_missing_values(build):
-    row = build(NORMAL_PROMPT)
+    row = build(NORMAL_PROMPT, SMALL_MODEL)  # a preset, so every column is known
     assert not row.isna().any().any(), row.columns[row.isna().any()].tolist()
+
+
+def test_custom_model_only_leaves_shape_unknown(build):
+    """For a non-preset size, only n_layers and hidden_size may be NaN (no model uses them)."""
+    row = build(NORMAL_PROMPT, CUSTOM_MODEL)
+    nan_cols = set(row.columns[row.isna().any()])
+    assert nan_cols <= {"n_layers", "hidden_size"}, nan_cols
+
+
+@pytest.mark.parametrize(
+    "n_params, n_layers, hidden_size",
+    [(SMALL_MODEL, 24, 896), (MEDIUM_MODEL, 28, 1536), (LARGE_MODEL, 36, 2048)],
+)
+def test_preset_size_fills_model_shape(build, n_params, n_layers, hidden_size):
+    row = build(NORMAL_PROMPT, n_params).iloc[0]
+    assert row["n_layers"] == n_layers
+    assert row["hidden_size"] == hidden_size
+
+
+def test_flops_are_twice_params(build):
+    row = build(NORMAL_PROMPT, MEDIUM_MODEL).iloc[0]
+    assert row["flops_per_token"] == 2 * row["n_params"]
+    assert row["prompt_flops"] == row["flops_per_token"] * row["input_tokens"]
+
+
+def test_columns_match_feature_columns(build):
+    from nlp.parser import feature_columns
+
+    assert list(build(NORMAL_PROMPT).columns) == feature_columns() + ["prompt"]
+
+
+def test_empty_prompt_is_rejected(build):
+    with pytest.raises(ValueError):
+        build("   ")
 
 
 def test_build_request_is_deterministic(build):
@@ -42,14 +78,9 @@ def test_plain_prompt_has_no_sentence_limit(build):
 
 
 def test_longer_prompt_has_more_tokens(build):
-    short = build(NORMAL_PROMPT)
-    long = build(NORMAL_PROMPT + " " + "Please explain each cause in detail. " * 20)
-    token_cols = [c for c in short.columns if "token" in c.lower()]
-    # Prefer the prompt-length column (e.g. input_tokens / prompt_tokens) if there is one.
-    prompt_cols = [c for c in token_cols if "input" in c.lower() or "prompt" in c.lower()]
-    cols = prompt_cols or token_cols
-    assert cols, f"no token-count feature found in {list(short.columns)}"
-    assert (long[cols].iloc[0] > short[cols].iloc[0]).any(), cols
+    short = build(NORMAL_PROMPT).iloc[0]
+    long = build(NORMAL_PROMPT + " " + "Please explain each cause in detail. " * 20).iloc[0]
+    assert long["input_tokens"] > short["input_tokens"]
 
 
 def test_model_size_changes_only_model_features(build):

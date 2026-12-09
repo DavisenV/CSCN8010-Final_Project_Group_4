@@ -1,6 +1,15 @@
 """Anomaly detector: normal prompts pass, huge pastes are flagged."""
 import random
 
+import sys
+from pathlib import Path
+
+# Make `constants` (this folder) and `src` (repo root) importable however pytest is started.
+_HERE = Path(__file__).resolve().parent
+for _p in (str(_HERE), str(_HERE.parent), str(_HERE.parent / "src")):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
 from constants import NORMAL_PROMPT
 
 EXPECTED_COLUMNS = {

@@ -9,11 +9,11 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-# Make both `src` (repo root) and `constants` (this folder) importable,
+# Make `constants` (this folder) and the src/ modules importable,
 # whichever way pytest is started.
 TESTS_DIR = Path(__file__).resolve().parent
 ROOT = TESTS_DIR.parent
-for _p in (str(TESTS_DIR), str(ROOT)):
+for _p in (str(TESTS_DIR), str(ROOT), str(ROOT / "src")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
@@ -31,14 +31,14 @@ def tokenizer():
 
 @pytest.fixture(scope="session")
 def estimator():
-    from src.prediction.estimator import EnergyEstimator
+    from prediction.estimator import EnergyEstimator
 
     return EnergyEstimator(str(ENERGY_MODEL_DIR))
 
 
 @pytest.fixture(scope="session")
 def detector():
-    from src.anomaly.detector import AnomalyDetector
+    from anomaly.detector import AnomalyDetector
 
     return AnomalyDetector(str(ANOMALY_MODEL_FILE))
 
@@ -46,7 +46,7 @@ def detector():
 @pytest.fixture(scope="session")
 def build(tokenizer):
     """build(prompt, n_params) -> one-row feature table from WP2's parser."""
-    from src.nlp.parser import build_request
+    from nlp.parser import build_request
 
     def _build(prompt: str, n_params: float = SMALL_MODEL) -> pd.DataFrame:
         return build_request(prompt, n_params, tokenizer)
