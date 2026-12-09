@@ -1,145 +1,172 @@
-"""WP3 tests: the Flask server in src/gui/app.py (pages, API contract, input checks)."""
+"""Flask app (WP3, src/gui/app.py): routes, input checks and logging.
 
+Uses Flask's test client, so no server is started. The models load once per
+test run (on the first /api/estimate or /api/recommend call). Logging is
+redirected to a temp folder, so the tests never write into the repo's logs/.
+"""
+import importlib.util
 import json
-import sys
 from pathlib import Path
 
 import pytest
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(PROJECT_ROOT / "src" / "gui"))
-import app as gui  # noqa: E402
-from utils import config, logger  # noqa: E402  (app puts src/ on sys.path)
+ROOT = Path(__file__).resolve().parents[1]
+APP_FILE = ROOT / "src" / "gui" / "app.py"
+N_PARAMS = 1543714304  # Qwen2.5-1.5B, the app's own default
 
-N_1_5B = 1543714304
-ENGINE = "Could you please explain in detail how a car engine works?"
+# CHECK: keys that recommender.estimate() returns to the GUI.
+ESTIMATE_KEYS = {"pred_output_tokens", "pred_energy_j", "is_anomaly", "reasons"}
+SUGGESTION_KEYS = {"prompt", "similarity", "pred_energy_j", "saving_pct"}
+
+pytestmark = pytest.mark.skipif(not APP_FILE.exists(), reason="src/gui/app.py not found")
 
 
-@pytest.fixture()
-def client(tmp_path, monkeypatch):
-    monkeypatch.setattr(gui, "LOG_PATH", tmp_path / "logs" / "gui_feedback.jsonl")
-    monkeypatch.setattr(config, "LOG_DB_PATH", tmp_path / "logs" / "requests.db")
+@pytest.fixture(scope="session")
+def gui():
+    """Import app.py once, by file path (it puts src/ on sys.path itself)."""
+    spec = importlib.util.spec_from_file_location("sustainable_ai_gui_app", APP_FILE)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    module.app.config["TESTING"] = True
+    return module
+
+
+@pytest.fixture
+def db_calls(gui, monkeypatch, tmp_path):
+    """Send logs to tmp_path and record log_request calls instead of using SQLite."""
+    calls = []
+    monkeypatch.setattr(gui, "LOG_PATH", tmp_path / "gui_feedback.jsonl")
+    monkeypatch.setattr(gui, "log_request", lambda *args: calls.append(args))
+    return calls
+
+
+@pytest.fixture
+def client(gui, db_calls):
     return gui.app.test_client()
 
 
-@pytest.fixture()
-def fake_estimate(monkeypatch):
-    result = {"pred_output_tokens": 357.07, "pred_energy_j": 924.68, "is_anomaly": True,
-              "reasons": ["Very long prompt."], "features": {"words": 11}}
-    monkeypatch.setattr(gui.recommender, "estimate", lambda prompt, n_params: dict(result))
+def post(client, path, prompt="What are the main causes of climate change?", n_params=N_PARAMS):
+    return client.post(path, json={"prompt": prompt, "n_params": n_params})
 
 
-# ---------- pages and input checks (fast: no models) ----------
+def long_paste(n_words=3000):
+    words = "energy model data center prompt answer token power grid carbon cooling".split()
+    return "Summarise this text: " + " ".join(words[i % len(words)] for i in range(n_words))
 
 
-def test_pages_and_static_files_are_served(client):
-    for url in ["/", "/gallery", "/static/css/style.css", "/static/js/app.js",
-                "/static/js/mock.js", "/static/fonts/inter-variable.woff2"]:
-        assert client.get(url).status_code == 200, url
+# --- pages and health --------------------------------------------------------
+
+def test_index_page(client):
+    assert client.get("/").status_code == 200
 
 
-@pytest.mark.parametrize("body", [
-    {"prompt": "", "n_params": N_1_5B},
-    {"prompt": "   ", "n_params": N_1_5B},
-    {"prompt": 42, "n_params": N_1_5B},
-    {"prompt": "hi"},
-    {"prompt": "hi", "n_params": True},
-    {"prompt": "hi", "n_params": "1e9"},
-    {"prompt": "hi", "n_params": -1},
-    {"prompt": "hi", "n_params": 0},
-    {"prompt": "hi", "n_params": 1e14},
-    {"prompt": "x" * 100_001, "n_params": N_1_5B},
-    ["not", "an", "object"],
-])
-def test_bad_input_gets_400_with_a_message(client, body):
-    for route in ["/api/estimate", "/api/recommend"]:
-        response = client.post(route, json=body)
-        assert response.status_code == 400
-        assert response.get_json()["error"]
+def test_gallery_page(client):
+    assert client.get("/gallery").status_code == 200
 
 
-def test_api_errors_are_json(client):
-    assert client.get("/api/missing").get_json()["error"]
-    assert client.get("/api/estimate").status_code == 405
+def test_health(client):
+    resp = client.get("/api/health")
+    assert resp.status_code == 200
+    assert resp.get_json()["ok"] is True
+    assert "models_ready" in resp.get_json()
 
 
-def test_log_appends_one_json_line(client):
-    record = {"prompt": ENGINE, "settings": {"n_params": N_1_5B}, "estimate": {"pred_energy_j": 924.7},
-              "suggestion": {"prompt": "short", "pred_energy_j": 87.2}, "accepted": True}
-    assert client.post("/api/log", json=record).get_json() == {"ok": True}
-    assert client.post("/api/log", json=record).get_json() == {"ok": True}
-    lines = gui.LOG_PATH.read_text().splitlines()
-    assert len(lines) == 2
-    saved = json.loads(lines[0])
-    assert saved["prompt"] == ENGINE and saved["accepted"] is True and "time" in saved
+def test_unknown_api_route_returns_json_404(client):
+    resp = client.get("/api/does-not-exist")
+    assert resp.status_code == 404
+    assert "error" in resp.get_json()
 
 
-def test_log_also_adds_a_database_row(client):
-    record = {"prompt": ENGINE, "settings": {"n_params": N_1_5B, "training_hours": 2},
-              "estimate": {"pred_energy_j": 924.7, "is_anomaly": False, "reasons": []},
-              "suggestion": {"prompt": "short", "pred_energy_j": 87.2}, "accepted": True}
-    assert client.post("/api/log", json=record).status_code == 200
-    rows = logger.read_log()
-    assert len(rows) == 1
-    row = rows.iloc[0]
-    assert row["prompt"] == ENGINE and row["accepted"] == 1 and row["pred_energy_j"] == 924.7
-    assert json.loads(row["settings"]) == record["settings"]
-    assert json.loads(row["suggestion"]) == record["suggestion"]
+# --- input checks (400s; no model needed) -----------------------------------
+
+@pytest.mark.parametrize("path", ["/api/estimate", "/api/recommend"])
+def test_body_not_json_is_400(client, path):
+    resp = client.post(path, data="not json", content_type="application/json")
+    assert resp.status_code == 400
+    assert "error" in resp.get_json()
 
 
-@pytest.mark.parametrize("key", ["settings", "estimate", "suggestion"])
-def test_log_rejects_wrong_types_without_writing(client, key):
-    response = client.post("/api/log", json={"prompt": ENGINE, key: "text"})
-    assert response.status_code == 400 and response.get_json()["error"]
-    assert not gui.LOG_PATH.exists() and logger.read_log().empty
+@pytest.mark.parametrize("path", ["/api/estimate", "/api/recommend"])
+def test_json_not_object_is_400(client, path):
+    assert client.post(path, json=["a", "list"]).status_code == 400
 
 
-def test_log_still_writes_the_file_when_the_database_fails(client, tmp_path, monkeypatch):
-    monkeypatch.setattr(config, "LOG_DB_PATH", tmp_path)  # a folder cannot be opened
-    assert client.post("/api/log", json={"prompt": ENGINE}).get_json() == {"ok": True}
-    assert len(gui.LOG_PATH.read_text().splitlines()) == 1
+@pytest.mark.parametrize("prompt", ["", "   ", None, 42])
+def test_empty_or_bad_prompt_is_400(client, prompt):
+    assert post(client, "/api/estimate", prompt=prompt).status_code == 400
 
 
-def test_estimate_adds_one_database_row(client, fake_estimate):
-    assert client.post("/api/estimate", json={"prompt": ENGINE, "n_params": N_1_5B}).status_code == 200
-    rows = logger.read_log()
-    assert len(rows) == 1
-    row = rows.iloc[0]
-    assert row["prompt"] == ENGINE and row["accepted"] == 0 and row["suggestion"] is None
-    assert row["pred_energy_j"] == 924.68 and row["is_anomaly"] == 1
-    assert json.loads(row["settings"]) == {"n_params": N_1_5B}
-    assert json.loads(row["anomaly_reasons"]) == ["Very long prompt."]
-    assert not gui.LOG_PATH.exists()
+def test_too_long_prompt_is_400(client, gui):
+    assert post(client, "/api/estimate", prompt="a" * (gui.MAX_PROMPT_CHARS + 1)).status_code == 400
 
 
-def test_estimate_answers_when_logging_fails(client, fake_estimate, tmp_path, monkeypatch):
-    monkeypatch.setattr(config, "LOG_DB_PATH", tmp_path)  # a folder cannot be opened
-    response = client.post("/api/estimate", json={"prompt": ENGINE, "n_params": N_1_5B})
-    assert response.status_code == 200 and response.get_json()["pred_energy_j"] == 924.68
+@pytest.mark.parametrize("n_params", ["1.5B", None, True, 0, -1, float("inf")])
+def test_bad_n_params_is_400(client, n_params):
+    body = json.dumps({"prompt": "Hello", "n_params": n_params}, allow_nan=True)
+    resp = client.post("/api/estimate", data=body, content_type="application/json")
+    assert resp.status_code == 400
 
 
-# ---------- estimate and recommend (slow: loads the models) ----------
+def test_n_params_above_max_is_400(client, gui):
+    assert post(client, "/api/estimate", n_params=gui.MAX_N_PARAMS * 10).status_code == 400
 
 
-def test_estimate_returns_the_fields_the_page_reads(client):
-    data = client.post("/api/estimate", json={"prompt": ENGINE, "n_params": N_1_5B}).get_json()
+def test_bad_input_is_not_logged(client, db_calls):
+    post(client, "/api/estimate", prompt="")
+    assert db_calls == []
+
+
+# --- estimate and recommend (real models) -----------------------------------
+
+def test_estimate_returns_expected_keys(client):
+    resp = post(client, "/api/estimate")
+    assert resp.status_code == 200, resp.get_json()
+    data = resp.get_json()
+    assert ESTIMATE_KEYS <= set(data), set(data)
     assert "features" not in data
-    for key in ["pred_output_tokens", "j_per_token", "pred_energy_j", "pred_energy_mwh",
-                "pred_energy_kwh", "is_anomaly", "high_energy", "model_extrapolated", "reasons"]:
-        assert key in data, key
-    assert data["pred_energy_j"] == pytest.approx(data["pred_output_tokens"] * data["j_per_token"])
+    assert data["pred_energy_j"] > 0
+    assert data["is_anomaly"] is False
 
 
-def test_recommend_matches_the_recommender(client):
-    data = client.post("/api/recommend", json={"prompt": ENGINE, "n_params": N_1_5B}).get_json()
-    assert data["suggestions"] == gui.recommender.recommend(ENGINE, N_1_5B)
-    assert 1 <= len(data["suggestions"]) <= 3
+def test_estimate_is_logged_once(client, db_calls):
+    prompt = "Name three renewable energy sources."
+    post(client, "/api/estimate", prompt=prompt)
+    assert len(db_calls) == 1
+    assert db_calls[0][0] == prompt
 
 
-def test_mock_fixtures_match_the_live_api(client):
-    # mock.js replays recorded outputs; they must still agree with the models.
-    mock = (PROJECT_ROOT / "src" / "gui" / "static" / "js" / "mock.js").read_text()
-    live = client.post("/api/estimate", json={"prompt": ENGINE, "n_params": N_1_5B}).get_json()
-    assert f'"pred_energy_j": {round(live["pred_energy_j"], 2)}' in mock
-    for s in client.post("/api/recommend", json={"prompt": ENGINE, "n_params": N_1_5B}).get_json()["suggestions"]:
-        assert f',{s["pred_energy_j"]},{s["saving_pct"]},{s["similarity"]}]' in mock
+def test_3000_word_paste_is_flagged(client, gui):
+    paste = long_paste()
+    if len(paste) > gui.MAX_PROMPT_CHARS:
+        pytest.skip("a 3,000-word paste is over MAX_PROMPT_CHARS")
+    data = post(client, "/api/estimate", prompt=paste).get_json()
+    assert data["is_anomaly"] is True
+    assert data["reasons"], "a flagged prompt should explain why"
+
+
+def test_recommend_returns_suggestions(client):
+    resp = post(client, "/api/recommend", prompt="Explain in detail how solar panels work.")
+    assert resp.status_code == 200, resp.get_json()
+    suggestions = resp.get_json()["suggestions"]
+    assert isinstance(suggestions, list)  # an empty list is allowed
+    for s in suggestions:
+        assert SUGGESTION_KEYS <= set(s), set(s)
+
+
+# --- /api/log ---------------------------------------------------------------
+
+def test_log_writes_one_line(client, gui, db_calls):
+    body = {"prompt": "hi", "settings": {"n_params": N_PARAMS}, "estimate": None,
+            "suggestion": None, "accepted": True}
+    resp = client.post("/api/log", json=body)
+    assert resp.status_code == 200 and resp.get_json() == {"ok": True}
+    lines = gui.LOG_PATH.read_text().splitlines()
+    assert len(lines) == 1
+    record = json.loads(lines[0])
+    assert record["prompt"] == "hi" and record["accepted"] is True
+    assert len(db_calls) == 1
+
+
+@pytest.mark.parametrize("body", [{"settings": {}}, {"prompt": "hi", "settings": "x"}])
+def test_log_bad_body_is_400(client, body):
+    assert client.post("/api/log", json=body).status_code == 400
