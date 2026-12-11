@@ -87,6 +87,17 @@ def test_suggestions_save_energy_keep_meaning_and_are_ranked():
     assert energies == sorted(energies), "lowest energy first"
 
 
+def test_only_the_measured_length_limit_is_offered():
+    # until WP7 measures the other limits (config.USE_UNMEASURED_LIMITS = False)
+    if recommender.USE_UNMEASURED_LIMITS:
+        return
+    out = recommend("Could you please explain in detail how a car engine works?", 1_543_714_304)
+    assert out
+    for s in out:
+        last = s["prompt"].splitlines()[-1]
+        assert last not in LENGTH_LIMITS[1:], f"unmeasured limit offered: {last!r}"
+
+
 def test_gate_stays_silent_when_the_answer_is_already_short():
     assert (
         recommend(

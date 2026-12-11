@@ -21,6 +21,9 @@ MIN_ORIGINAL_TOKENS = (
 MIN_SIMILARITY = 0.85  # cosine similarity: original prompt vs. rewrite
 MIN_SAVING_PCT = 20.0  # a rewrite must save at least this much predicted energy
 MAX_SUGGESTIONS = 3
+# False: offer only the length limit we measured (notebook 02). Set True once WP7 has measured
+# the other limits and confirmed their savings.
+USE_UNMEASURED_LIMITS = False
 
 # Web app: limits on what the API accepts, start-up and port
 MAX_PROMPT_CHARS = 100_000

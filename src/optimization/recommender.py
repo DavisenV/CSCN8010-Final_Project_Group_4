@@ -6,7 +6,8 @@ WP1 (part 2) - Recommender: the "Improve" button (Module 2).
     -> []  when no rewrite is worth suggesting
 
   1. GATE      predicted answer of the original < MIN_ORIGINAL_TOKENS -> suggest nothing
-  2. GENERATE  rule-based rewrites (src/nlp/simplifier.py)
+  2. GENERATE  rule-based rewrites (src/nlp/simplifier.py); only the measured length limit
+               unless config.USE_UNMEASURED_LIMITS is True
   3. FILTER    keep rewrites whose meaning stays close (embedding similarity >= MIN_SIMILARITY)
   4. RANK      predicted energy with Module 1; keep those saving >= MIN_SAVING_PCT, lowest first
 Thresholds are chosen in notebook 06.
@@ -17,7 +18,7 @@ from functools import lru_cache
 import pandas as pd
 
 from nlp.parser import build_request, load_tokenizer
-from nlp.simplifier import generate_rewrites
+from nlp.simplifier import LENGTH_LIMITS, MEASURED_LIMITS, generate_rewrites
 from utils.config import (
     ANOMALY_MODEL_PATH,
     ENERGY_MODEL_DIR,
@@ -25,6 +26,7 @@ from utils.config import (
     MIN_ORIGINAL_TOKENS,
     MIN_SAVING_PCT,
     MIN_SIMILARITY,
+    USE_UNMEASURED_LIMITS,
     PROJECT_ROOT,  # noqa: F401  (kept importable from here)
 )
 
@@ -89,7 +91,8 @@ def recommend(prompt: str, n_params: float) -> list[dict]:
 
     Each dict: {"prompt": str, "similarity": float, "pred_energy_j": float, "saving_pct": float}
     """
-    candidates = generate_rewrites(prompt)
+    limits = LENGTH_LIMITS if USE_UNMEASURED_LIMITS else MEASURED_LIMITS
+    candidates = generate_rewrites(prompt, limits)
     if not candidates:
         return []
 

@@ -16,5 +16,5 @@ ENERGY_MODEL_DIR = ROOT / "model" / "energy_predictor"
 ANOMALY_MODEL_FILE = ROOT / "model" / "anomaly_detector" / "anomaly_detector.joblib"
 
 NORMAL_PROMPT = "What are the main causes of climate change?"
-# CHECK: must be the exact concise suffix used in the dataset / recommender.
-CONCISE_SUFFIX = " Answer in at most two sentences."
+# The exact concise suffix measured in notebook 02 (= LENGTH_LIMITS[0] in src/nlp/simplifier.py).
+CONCISE_SUFFIX = "\n\nPlease answer as briefly as possible, in one or two sentences."

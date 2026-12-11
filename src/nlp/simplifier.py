@@ -21,6 +21,11 @@ LENGTH_LIMITS = [
 ]
 
 
+# Only the first limit was measured (notebook 02). The others are predictor extrapolations
+# (notebook 06, section 8) until WP7 measures them.
+MEASURED_LIMITS = LENGTH_LIMITS[:1]
+
+
 def add_length_limit(prompt, limit):
     """Append a length limit as a separate closing paragraph (the shape of the measured concise prompt)."""
     return f"{prompt.rstrip()}\n\n{limit}"

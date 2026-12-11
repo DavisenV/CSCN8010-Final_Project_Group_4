@@ -64,7 +64,8 @@ uv run --with pytest pytest
 ```
 
 The fast tests check the text features, the rewrite rules and the API's input checks. The
-others load the trained models, so the whole run takes about 15 seconds.
+others load the trained models, so the whole run takes 15 seconds to a minute and a half,
+depending on the computer.
 
 ## Repository layout
 
@@ -78,11 +79,14 @@ model/
 notebooks/
   experiments/          01 measurement pilot, 02 data collection, 03 feature engineering
   training_notebooks/   04 energy predictor, 05 anomaly detection, 06 prompt optimizer
+  simulation/           07 data-center workload simulation
 src/
   nlp/                  prompt parsing, text features, rewrite rules
   prediction/           EnergyEstimator: loads the models and predicts energy
   anomaly/              AnomalyDetector
   optimization/         recommender: estimate() and recommend(), used by the GUI
+  simulation/           workload simulation helpers (notebook 07)
+  utils/                config (paths, thresholds) and the SQLite request log
   gui/                  Flask server, page, styles and scripts
 tests/                  pytest tests
 reports/                evaluation results and charts
@@ -93,7 +97,7 @@ documentation/          setup guide, literature review, screenshots
 
 Measuring energy needs a computer with an NVIDIA GPU. Follow
 [documentation/setup_guide.md](documentation/setup_guide.md), then run the notebooks in
-order (01 to 06). The trained models are already in `model/`, so the application does not
+order (01 to 07). The trained models are already in `model/`, so the application does not
 need this step.
 
 Results are summarized in [reports/evaluation.md](reports/evaluation.md).

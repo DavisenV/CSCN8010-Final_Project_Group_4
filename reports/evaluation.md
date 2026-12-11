@@ -69,26 +69,52 @@ On the 57 original/concise pairs in the test set, the predictor says the concise
 
 Saved: `model/anomaly_detector/anomaly_detector.joblib`, `metadata.json`.
 
+## Module 2: the Improve button (notebook 06)
+
+**Method:** rule-based rewrites (`src/nlp/simplifier.py`): strip filler and "in detail" requests, and add a length limit. Then `src/optimization/recommender.py` runs four steps:
+1. **Gate:** stay silent if the original's predicted answer is under 100 tokens.
+2. **Filter:** keep rewrites whose prompt meaning stays close (cosine similarity ≥ 0.85).
+3. **Rank:** order them by predicted energy.
+4. **Threshold:** keep those that save at least 20%.
+
+**Measured pairs:** 117 prompts × 3 models = 351 original/concise pairs.
+
+| Result | Value |
+|---|---|
+| Median measured saving | 80% (81% of total energy) |
+| Pairs where the concise prompt used more energy (no gate) | 40 (11.4%) |
+| Original vs. concise answer similarity (median cosine) | 0.82; 5% below 0.5 |
+| With the gate at 100 predicted tokens: prompts that get a suggestion | 80% |
+| With the gate: backfire rate | 3.9% (test split only: 6.1%, n = 49) |
+| With the gate: share of the possible saving kept | 98% |
+
+- **Backfire happens when the original answer is already short:** the backfire rate is 75% for original answers of 30 tokens or fewer and 0% from 100 to 200 tokens. Many low-similarity pairs are refusals of the original prompt, where the concise version got a real answer.
+- **Similarity threshold 0.85:** set just below the lowest prompt similarity of a measured concise rewrite (0.865).
+- **Only the measured length limit is offered for now** (`USE_UNMEASURED_LIMITS = False` in `src/utils/config.py`). The two other limits are predictor extrapolations until WP7 measures them.
+- **Limitation:** answer similarity measures topic overlap, not correctness or completeness.
+
+Figures: `visualizations/module2_answer_similarity.png`, `visualizations/module2_backfire_gate.png`.
+
 <!-- WP6:start -->
 ## Data-center workload simulation (WP6)
 
 We simulated one day of traffic for a data center: 1,000,000 prompts drawn from the
-437 unique Dolly prompts in our dataset, served by a model mix of
+320 unique Dolly prompts in our dataset, served by a model mix of
 Qwen2.5-0.5B 50%, Qwen2.5-1.5B 30%, Qwen2.5-3B 20%. The energy of each prompt comes from the Module 1 predictor (`EnergyEstimator`),
 run once per unique prompt and model and then sampled up to the full day. Improve savings
-come from WP1 recommend(); a suggestion exists for 59% of prompt/model pairs. Grid intensity:
+come from WP1 recommend(); a suggestion exists for 79% of prompt/model pairs. Grid intensity:
 Ontario 74 g/kWh, Coal-heavy 820 g/kWh. Electricity price: 0.142 CAD/kWh. PUE: 1.0.
 
 | Improve adoption | Energy (kWh/day) | Saving | CO₂ Ontario (kg) | CO₂ Coal-heavy (kg) | Cost (CAD/day) |
 |---:|---:|---:|---:|---:|---:|
-| 0% | 97.8 | 0.0% | 7.2 | 80.2 | 13.89 |
-| 25% | 81.3 | 16.9% | 6.0 | 66.6 | 11.54 |
-| 50% | 64.8 | 33.7% | 4.8 | 53.1 | 9.20 |
-| 100% | 32.0 | 67.2% | 2.4 | 26.3 | 4.55 |
+| 0% | 124.6 | 0.0% | 9.2 | 102.1 | 17.69 |
+| 25% | 100.7 | 19.2% | 7.5 | 82.6 | 14.30 |
+| 50% | 76.8 | 38.3% | 5.7 | 63.0 | 10.91 |
+| 100% | 29.4 | 76.4% | 2.2 | 24.1 | 4.18 |
 
-Without Improve the day uses 97.8 kWh (352 J per
-prompt). If every user accepted the suggestion, this falls to 32.0 kWh, a
-67% saving, or about 24.0 MWh
+Without Improve the day uses 124.6 kWh (448 J per
+prompt). If every user accepted the suggestion, this falls to 29.4 kWh, a
+76% saving, or about 34.7 MWh
 per year. The same workload emits about 11x more CO₂ on the
 Coal-heavy grid than on the Ontario grid.
 
@@ -106,8 +132,8 @@ and the model mix and adoption rates are assumptions, not observed behaviour.
 
 | mix | kWh, no Improve | kWh, 100% Improve |
 |---|---:|---:|
-| Default mix | 97.8 | 32.0 |
-| All Qwen2.5-0.5B | 48.1 | 17.2 |
-| All Qwen2.5-1.5B | 114.0 | 38.6 |
-| All Qwen2.5-3B | 197.6 | 59.3 |
+| Default mix | 124.6 | 29.4 |
+| All Qwen2.5-0.5B | 60.6 | 16.4 |
+| All Qwen2.5-1.5B | 145.1 | 34.2 |
+| All Qwen2.5-3B | 253.2 | 54.7 |
 <!-- WP6:end -->

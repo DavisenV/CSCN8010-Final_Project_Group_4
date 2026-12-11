@@ -54,7 +54,8 @@ PUE = 1.0
 # recommender is not available.
 MEASURED_CONCISE_SAVING = 0.81
 
-CONCISE_SUFFIX = " Answer in at most two sentences."  # CHECK: same as tests/constants.py
+# The exact concise suffix of notebook 02 (fallback only: load_prompts uses the variant column)
+CONCISE_SUFFIX = "\n\nPlease answer as briefly as possible, in one or two sentences."
 PROMPT_COLUMN_CANDIDATES = ("prompt", "instruction", "prompt_text", "text")  # CHECK
 N_PARAMS_COLUMN = "n_params"  # CHECK: column name in features.csv
 
@@ -89,8 +90,10 @@ def load_prompts(csv_path: Path | str, drop_concise: bool = True) -> list[str]:
     what Improve produces, so they should not also appear as incoming traffic.
     """
     df = pd.read_csv(csv_path)
+    if drop_concise and "variant" in df.columns:
+        df = df[df["variant"] == "original"]   # the reliable way: notebook 02 labels every row
     prompts = df[_prompt_column(df)].dropna().astype(str).str.strip()
-    if drop_concise and CONCISE_SUFFIX.strip():
+    if drop_concise and "variant" not in df.columns and CONCISE_SUFFIX.strip():
         prompts = prompts[~prompts.str.endswith(CONCISE_SUFFIX.strip())]
     prompts = prompts[prompts.str.len() > 0]
     return sorted(set(prompts))
