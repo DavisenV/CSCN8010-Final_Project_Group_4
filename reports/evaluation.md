@@ -137,3 +137,61 @@ and the model mix and adoption rates are assumptions, not observed behaviour.
 | All Qwen2.5-1.5B | 145.1 | 34.2 |
 | All Qwen2.5-3B | 253.2 | 54.7 |
 <!-- WP6:end -->
+
+<!-- WP7:start -->
+## Live benchmark (WP7, notebook 08)
+
+We measured **70 new prompts** that are not in the training data (8 new Dolly
+prompts per category and 6 hand-written verbose prompts), plus 5 stress
+prompts, on 3 Qwen2.5 models on NVIDIA GeForce RTX 3070: 996 measurements in total, each prompt as written and
+in every rewrite the Improve button can produce. Method as in notebook 02 (NVML energy counter, greedy
+decoding, `MAX_NEW_TOKENS = 512`, each measurement at least 2 s).
+
+### Module 1 on unseen prompts
+
+|  | n | R² (log) | MdAPE % | within 2× % |
+|---|---:|---:|---:|---:|
+| new prompts, as written | 210 | 0.32 | 48 | 62 |
+| new prompts, rewrites | 714 | 0.41 | 39 | 74 |
+| new prompts, all | 924 | 0.54 | 41 | 72 |
+| stress prompts | 72 | -2.35 | 96 | 18 |
+
+On new prompts as written: R²(log) 0.32, MdAPE 48%, 62% within 2×
+(notebook 04 held-out test: 0.64, 38%, 73%). Over all variants: R²(log) 0.54.
+
+![Predicted vs measured](visualizations/08_live_predicted_vs_measured.png)
+
+### Measured saving of each rewrite
+
+| variant | pairs | median saving % | total saving % | backfire % | backfire after gate % | predicted median saving % | answer similarity |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| limit1 | 210 | 81.4 | 84.0 | 8.6 | 7.2 | 79.0 | 0.81 |
+| limit2 | 210 | 74.0 | 75.6 | 14.8 | 11.0 | 82.6 | 0.82 |
+| limit3 | 210 | 81.0 | 84.2 | 10.0 | 8.8 | 73.9 | 0.80 |
+| stripped | 21 | 0.3 | 9.7 | 47.6 | 47.6 | 1.1 | 0.86 |
+| stripped+limit1 | 21 | 89.1 | 88.4 | 0.0 | 0.0 | 82.1 | 0.79 |
+| stripped+limit2 | 21 | 84.5 | 83.8 | 0.0 | 0.0 | 84.5 | 0.79 |
+| stripped+limit3 | 21 | 88.0 | 87.8 | 0.0 | 0.0 | 77.1 | 0.77 |
+
+![Rewrite savings](visualizations/08_live_rewrite_savings.png)
+
+### The Improve button, replayed on measured data
+
+| setting | prompts_x_models | suggestion_pct | top_median_measured_saving_pct | top_median_pred_saving_pct | top_backfire_pct | top_is_cheapest_pct | no_suggestion_but_could_save_20pct |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| all limits | 210 | 86.2 | 78.9 | 83.2 | 8.8 | 16.0 | 20 |
+| measured limit only | 210 | 81.9 | 84.2 | 80.8 | 7.6 | 96.5 | 25 |
+
+### Stress prompts
+
+The detector agreed with the expected flag in
+80% of stress prompt × model rows, and
+flagged 1.4% of the normal new prompts as anomalies.
+
+### Decision
+
+`limit2`: PASS (OK median saving 74% >= 20%; OK backfire 11.0% <= 7.2% + 5; OK answer similarity 0.82 >= 0.81 - 0.05)<br>`limit3`: PASS (OK median saving 81% >= 20%; OK backfire 8.8% <= 7.2% + 5; OK answer similarity 0.80 >= 0.81 - 0.05)
+
+**Recommendation: `USE_UNMEASURED_LIMITS = True`.** Raw data: `data/raw/benchmark_live.csv`;
+predicted vs measured per row: `reports/energy_estimates.csv`.
+<!-- WP7:end -->
