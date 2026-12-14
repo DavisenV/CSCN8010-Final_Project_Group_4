@@ -124,8 +124,8 @@ Coal-heavy grid than on the Ontario grid.
 
 **Limitations.** Energy is GPU energy measured on one RTX 3070 (PUE 1.0 adds no cooling or
 idle power); a production data center with batching on server GPUs would use less per prompt.
-The predictor's typical error is about 38% per prompt, which largely averages out over a
-million prompts but any systematic bias does not. Prompts are drawn uniformly from Dolly,
+The predictor's typical error is about 48% per prompt on prompts it has not seen (WP7), which
+largely averages out over a million prompts but any systematic bias does not. Prompts are drawn uniformly from Dolly,
 and the model mix and adoption rates are assumptions, not observed behaviour.
 
 **Model mix sensitivity (kWh per day).**

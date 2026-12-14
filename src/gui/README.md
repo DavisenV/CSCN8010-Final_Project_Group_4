@@ -151,9 +151,9 @@ The current set is in [`documentation/images/gui/`](../../documentation/images/g
 | 06 | Custom 7B, outside the measured range | 3,133.5 J, high energy and extrapolated |
 | 07 | Empty submit | error message |
 | 08 | Loading models | skeletons |
-| 09 | Car engine rewrites | saves 90.6 %, 89.4 %, 89.0 % |
-| 10 | Story rewrites | saves 88.5 %, 86.5 %, 79.4 % |
-| 11 | Rewrite accepted | 924.7 J → 87.2 J |
+| 09 | Car engine rewrites | saves 89.0 %, 87.5 %, 84.7 % |
+| 10 | Story rewrites | saves 86.5 %, 79.4 % |
+| 11 | Rewrite accepted | 924.7 J → 101.9 J |
 
 ## Accessibility notes
 
