@@ -87,15 +87,22 @@ def test_suggestions_save_energy_keep_meaning_and_are_ranked():
     assert energies == sorted(energies), "lowest energy first"
 
 
-def test_only_the_measured_length_limit_is_offered():
-    # until WP7 measures the other limits (config.USE_UNMEASURED_LIMITS = False)
-    if recommender.USE_UNMEASURED_LIMITS:
-        return
+def test_every_suggestion_ends_with_an_offered_length_limit():
+    # notebook 08 (WP7): only the limits in config.OFFERED_LIMITS are offered, and the stripped
+    # prompt alone (no limit) is not, because it saved nothing when measured
+    offered = [LENGTH_LIMITS[i] for i in recommender.OFFERED_LIMITS]
     out = recommend("Could you please explain in detail how a car engine works?", 1_543_714_304)
     assert out
     for s in out:
         last = s["prompt"].splitlines()[-1]
-        assert last not in LENGTH_LIMITS[1:], f"unmeasured limit offered: {last!r}"
+        assert last in offered, f"suggestion without an offered length limit: {last!r}"
+
+
+def test_settings_can_be_overridden_for_experiments():
+    prompt = "Could you please explain in detail how a car engine works?"
+    out = recommend(prompt, 1_543_714_304, limits=LENGTH_LIMITS[:1], strip_only=False)
+    assert out
+    assert all(s["prompt"].endswith(LENGTH_LIMITS[0]) for s in out)
 
 
 def test_gate_stays_silent_when_the_answer_is_already_short():

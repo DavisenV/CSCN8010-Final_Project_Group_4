@@ -90,7 +90,7 @@ Saved: `model/anomaly_detector/anomaly_detector.joblib`, `metadata.json`.
 
 - **Backfire happens when the original answer is already short:** the backfire rate is 75% for original answers of 30 tokens or fewer and 0% from 100 to 200 tokens. Many low-similarity pairs are refusals of the original prompt, where the concise version got a real answer.
 - **Similarity threshold 0.85:** set just below the lowest prompt similarity of a measured concise rewrite (0.865).
-- **Only the measured length limit is offered for now** (`USE_UNMEASURED_LIMITS = False` in `src/utils/config.py`). The two other limits are predictor extrapolations until WP7 measures them.
+- **Which rewrites are offered was decided by the live benchmark** (WP7, below): the first and third length limit, and no strip-only rewrite (`OFFERED_LIMITS = (0, 2)`, `OFFER_STRIP_ONLY = False` in `src/utils/config.py`). Notebook 06's numbers above are for the measured concise suffix.
 - **Limitation:** answer similarity measures topic overlap, not correctness or completeness.
 
 Figures: `visualizations/module2_answer_similarity.png`, `visualizations/module2_backfire_gate.png`.
@@ -108,13 +108,13 @@ Ontario 74 g/kWh, Coal-heavy 820 g/kWh. Electricity price: 0.142 CAD/kWh. PUE: 1
 | Improve adoption | Energy (kWh/day) | Saving | CO₂ Ontario (kg) | CO₂ Coal-heavy (kg) | Cost (CAD/day) |
 |---:|---:|---:|---:|---:|---:|
 | 0% | 124.6 | 0.0% | 9.2 | 102.1 | 17.69 |
-| 25% | 100.7 | 19.2% | 7.5 | 82.6 | 14.30 |
-| 50% | 76.8 | 38.3% | 5.7 | 63.0 | 10.91 |
-| 100% | 29.4 | 76.4% | 2.2 | 24.1 | 4.18 |
+| 25% | 100.6 | 19.2% | 7.4 | 82.5 | 14.29 |
+| 50% | 76.7 | 38.4% | 5.7 | 62.9 | 10.89 |
+| 100% | 29.2 | 76.6% | 2.2 | 23.9 | 4.15 |
 
 Without Improve the day uses 124.6 kWh (448 J per
-prompt). If every user accepted the suggestion, this falls to 29.4 kWh, a
-76% saving, or about 34.7 MWh
+prompt). If every user accepted the suggestion, this falls to 29.2 kWh, a
+77% saving, or about 34.8 MWh
 per year. The same workload emits about 11x more CO₂ on the
 Coal-heavy grid than on the Ontario grid.
 
@@ -132,10 +132,10 @@ and the model mix and adoption rates are assumptions, not observed behaviour.
 
 | mix | kWh, no Improve | kWh, 100% Improve |
 |---|---:|---:|
-| Default mix | 124.6 | 29.4 |
-| All Qwen2.5-0.5B | 60.6 | 16.4 |
-| All Qwen2.5-1.5B | 145.1 | 34.2 |
-| All Qwen2.5-3B | 253.2 | 54.7 |
+| Default mix | 124.6 | 29.2 |
+| All Qwen2.5-0.5B | 60.6 | 16.3 |
+| All Qwen2.5-1.5B | 145.1 | 34.0 |
+| All Qwen2.5-3B | 253.2 | 54.2 |
 <!-- WP6:end -->
 
 <!-- WP7:start -->
@@ -156,8 +156,18 @@ decoding, `MAX_NEW_TOKENS = 512`, each measurement at least 2 s).
 | new prompts, all | 924 | 0.54 | 41 | 72 |
 | stress prompts | 72 | -2.35 | 96 | 18 |
 
-On new prompts as written: R²(log) 0.32, MdAPE 48%, 62% within 2×
-(notebook 04 held-out test: 0.64, 38%, 73%). Over all variants: R²(log) 0.54.
+**Like-for-like with notebook 04** (Dolly prompts as written only; notebook 04's headline test score of 0.64
+also contained concise prompts, which are easier to tell apart):
+
+|  | n | R² (log) | MdAPE % | within 2× % | spread (SD of log energy) |
+|---|---:|---:|---:|---:|---:|
+| notebook 04 test set | 144 | 0.52 | 39 | 71 | 1.14 |
+| WP7 new prompts | 192 | 0.27 | 48 | 64 | 1.18 |
+
+On new prompts the predictor is less accurate than the held-out test set suggested: R²(log)
+0.27 vs 0.52, typical error 48% vs 39%.
+Both sets have a similar spread of energy, so the drop is real. Energy per token is reliable; predicting the
+**answer length** of an unseen prompt remains the hard part.
 
 ![Predicted vs measured](visualizations/08_live_predicted_vs_measured.png)
 
@@ -173,25 +183,49 @@ On new prompts as written: R²(log) 0.32, MdAPE 48%, 62% within 2×
 | stripped+limit2 | 21 | 84.5 | 83.8 | 0.0 | 0.0 | 84.5 | 0.79 |
 | stripped+limit3 | 21 | 88.0 | 87.8 | 0.0 | 0.0 | 77.1 | 0.77 |
 
+- The measured limit (`limit1`) saves a median 81% on new prompts, confirming notebook 02 (80%).
+- `limit2` ("at most three sentences") saves the least (74%), but Module 1 predicts it saves the
+  most (83%).
+- The stripped prompt alone saves almost nothing (median 0.3%, backfires
+  48% of the time); stripped **plus** a length limit is the best rewrite of all.
+
 ![Rewrite savings](visualizations/08_live_rewrite_savings.png)
 
 ### The Improve button, replayed on measured data
 
-| setting | prompts_x_models | suggestion_pct | top_median_measured_saving_pct | top_median_pred_saving_pct | top_backfire_pct | top_is_cheapest_pct | no_suggestion_but_could_save_20pct |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| all limits | 210 | 86.2 | 78.9 | 83.2 | 8.8 | 16.0 | 20 |
-| measured limit only | 210 | 81.9 | 84.2 | 80.8 | 7.6 | 96.5 | 25 |
+| setting | prompt × model | gets a suggestion % | suggestions shown | top: measured saving % | top: predicted saving % | top backfires % | any suggestion backfires % | top is cheapest % | missed (could save ≥ 20%) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| before WP7: limit1 + strip-only | 210 | 81.9 | 1.1 | 84.2 | 80.8 | 7.6 | 8.7 | 96.5 | 25 |
+| limit1 | 210 | 81.9 | 1.1 | 84.2 | 80.8 | 7.6 | 7.6 | 96.5 | 25 |
+| limit1 + limit2 | 210 | 81.9 | 2.0 | 79.0 | 83.6 | 8.7 | 9.3 | 23.8 | 25 |
+| limit1 + limit3 | 210 | 86.2 | 2.1 | 84.0 | 80.5 | 7.7 | 8.8 | 48.6 | 20 |
+| all limits | 210 | 86.2 | 2.8 | 78.9 | 83.2 | 8.8 | 9.9 | 16.0 | 20 |
+
+Offering all limits makes the top suggestion worse (measured saving 79% vs
+84%, backfire 8.8% vs 7.6%), because
+Module 1 ranks `limit2` first. The setting now used by the app, **limit1 + limit3** without the strip-only rewrite, keeps the top
+suggestion as good as `limit1` alone (84% measured saving, 7.7% backfire),
+gives a suggestion for 86% of prompts (was 82%) and shows a second option more often.
+("Top is cheapest" is lower for this setting only because `limit1` and `limit3` save almost the same, so either one
+can be the cheaper by a few joules.)
 
 ### Stress prompts
 
 The detector agreed with the expected flag in
-80% of stress prompt × model rows, and
-flagged 1.4% of the normal new prompts as anomalies.
+80% of stress prompt × model rows
+(missed: full program), and flagged 1.4% of the normal new
+prompts as anomalies. The "full program" request looks like a normal prompt in every feature the detector uses, yet its
+answer hit the 512-token limit on every model. The essay and the list of 100 items are predicted at about 20 tokens but
+produce 512: Module 1 under-predicts these, and the detector's range check is what warns the user.
 
 ### Decision
 
-`limit2`: PASS (OK median saving 74% >= 20%; OK backfire 11.0% <= 7.2% + 5; OK answer similarity 0.82 >= 0.81 - 0.05)<br>`limit3`: PASS (OK median saving 81% >= 20%; OK backfire 8.8% <= 7.2% + 5; OK answer similarity 0.80 >= 0.81 - 0.05)
+Rule A (each limit on its own, set before the run):
+`limit2` PASS; `limit3` PASS.
+Rule B (end-to-end replay, added after the first run showed the ranking problem):
+`limit1` PASS; `limit1 + limit2` FAIL; `limit1 + limit3` PASS; `all limits` FAIL.
+Strip-only: FAIL.
 
-**Recommendation: `USE_UNMEASURED_LIMITS = True`.** Raw data: `data/raw/benchmark_live.csv`;
-predicted vs measured per row: `reports/energy_estimates.csv`.
+**Applied in `src/utils/config.py`: `OFFERED_LIMITS = (0, 2)` (limit1 + limit3), `OFFER_STRIP_ONLY = False`.**
+Raw data: `data/raw/benchmark_live.csv`; predicted vs measured per row: `reports/energy_estimates.csv`.
 <!-- WP7:end -->

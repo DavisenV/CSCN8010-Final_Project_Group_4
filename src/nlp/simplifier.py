@@ -12,18 +12,15 @@ import re
 
 from nlp.complexity_score import split_prompt
 
-# Length limits. The first one is EXACTLY the measured concise suffix (notebook 02):
-# it is the only one in the training data, so the predictor knows it best.
+# Length limits. The first one is EXACTLY the concise suffix measured in notebook 02 (the only
+# one in the predictor's training data). All three were measured in notebook 08 (WP7); which ones
+# the Improve button offers is set by config.OFFERED_LIMITS.
 LENGTH_LIMITS = [
     "Please answer as briefly as possible, in one or two sentences.",
     "Answer briefly, in at most three sentences.",
     "Answer in one sentence.",
 ]
 
-
-# Only the first limit was measured (notebook 02). The others are predictor extrapolations
-# (notebook 06, section 8) until WP7 measures them.
-MEASURED_LIMITS = LENGTH_LIMITS[:1]
 
 
 def add_length_limit(prompt, limit):

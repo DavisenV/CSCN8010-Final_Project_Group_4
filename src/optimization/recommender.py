@@ -6,11 +6,11 @@ WP1 (part 2) - Recommender: the "Improve" button (Module 2).
     -> []  when no rewrite is worth suggesting
 
   1. GATE      predicted answer of the original < MIN_ORIGINAL_TOKENS -> suggest nothing
-  2. GENERATE  rule-based rewrites (src/nlp/simplifier.py); only the measured length limit
-               unless config.USE_UNMEASURED_LIMITS is True
+  2. GENERATE  rule-based rewrites (src/nlp/simplifier.py) with the length limits in
+               config.OFFERED_LIMITS; the stripped prompt alone only if config.OFFER_STRIP_ONLY
   3. FILTER    keep rewrites whose meaning stays close (embedding similarity >= MIN_SIMILARITY)
   4. RANK      predicted energy with Module 1; keep those saving >= MIN_SAVING_PCT, lowest first
-Thresholds are chosen in notebook 06.
+Thresholds are chosen in notebook 06; the offered rewrites in notebook 08 (live benchmark).
 """
 
 from functools import lru_cache
@@ -18,7 +18,7 @@ from functools import lru_cache
 import pandas as pd
 
 from nlp.parser import build_request, load_tokenizer
-from nlp.simplifier import LENGTH_LIMITS, MEASURED_LIMITS, generate_rewrites
+from nlp.simplifier import LENGTH_LIMITS, generate_rewrites, strip_filler
 from utils.config import (
     ANOMALY_MODEL_PATH,
     ENERGY_MODEL_DIR,
@@ -26,7 +26,8 @@ from utils.config import (
     MIN_ORIGINAL_TOKENS,
     MIN_SAVING_PCT,
     MIN_SIMILARITY,
-    USE_UNMEASURED_LIMITS,
+    OFFER_STRIP_ONLY,
+    OFFERED_LIMITS,
     PROJECT_ROOT,  # noqa: F401  (kept importable from here)
 )
 
@@ -86,13 +87,21 @@ def estimate(prompt: str, n_params: float) -> dict:
     }
 
 
-def recommend(prompt: str, n_params: float) -> list[dict]:
+def recommend(prompt: str, n_params: float, limits=None, strip_only=None) -> list[dict]:
     """Lower-energy rewrites of `prompt`, best first. Empty list = no rewrite worth suggesting.
 
     Each dict: {"prompt": str, "similarity": float, "pred_energy_j": float, "saving_pct": float}
+    `limits` (list of texts) and `strip_only` (bool) override the config; the app never passes them,
+    notebook 08 does to compare settings.
     """
-    limits = LENGTH_LIMITS if USE_UNMEASURED_LIMITS else MEASURED_LIMITS
+    if limits is None:
+        limits = [LENGTH_LIMITS[i] for i in OFFERED_LIMITS]
+    if strip_only is None:
+        strip_only = OFFER_STRIP_ONLY
     candidates = generate_rewrites(prompt, limits)
+    if not strip_only:
+        stripped = strip_filler(prompt)
+        candidates = [c for c in candidates if c != stripped]
     if not candidates:
         return []
 

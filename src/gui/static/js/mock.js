@@ -28,39 +28,37 @@ window.MockAPI = (() => {
     recorded.set(key(n,prompt), entry);
   }
   add(normal,1543714304,{"pred_output_tokens": 357.1, "j_per_token": 2.5896, "pred_energy_j": 924.68, "is_anomaly": false, "high_energy": false, "model_extrapolated": false, "reasons": []},[
-    [short+L3,87.16,90.6,0.859],
-    [normal+L3,98.27,89.4,0.89],
     [short+L12,101.93,89.0,0.922],
+    [normal+L12,116.02,87.5,0.905],
+    [short+L1,141.7,84.7,0.881],
   ]);
-  add(short+L3,1543714304,{"pred_output_tokens": 33.7, "j_per_token": 2.5896, "pred_energy_j": 87.16, "is_anomaly": false, "high_energy": false, "model_extrapolated": false, "reasons": []});
-  add(normal+L3,1543714304,{"pred_output_tokens": 37.9, "j_per_token": 2.5896, "pred_energy_j": 98.27, "is_anomaly": false, "high_energy": false, "model_extrapolated": false, "reasons": []});
   add(short+L12,1543714304,{"pred_output_tokens": 39.4, "j_per_token": 2.5896, "pred_energy_j": 101.93, "is_anomaly": false, "high_energy": false, "model_extrapolated": false, "reasons": []});
+  add(normal+L12,1543714304,{"pred_output_tokens": 44.8, "j_per_token": 2.5896, "pred_energy_j": 116.02, "is_anomaly": false, "high_energy": false, "model_extrapolated": false, "reasons": []});
+  add(short+L1,1543714304,{"pred_output_tokens": 54.7, "j_per_token": 2.5896, "pred_energy_j": 141.7, "is_anomaly": false, "high_energy": false, "model_extrapolated": false, "reasons": []});
   add(creative,3085938688,{"pred_output_tokens": 323.4, "j_per_token": 4.2369, "pred_energy_j": 1370.32, "is_anomaly": false, "high_energy": false, "model_extrapolated": false, "reasons": []},[
-    [creative+L3,158.04,88.5,0.947],
     [creative+L12,185.46,86.5,0.956],
     [creative+L1,282.22,79.4,0.957],
   ]);
-  add(creative+L3,3085938688,{"pred_output_tokens": 37.3, "j_per_token": 4.2369, "pred_energy_j": 158.04, "is_anomaly": false, "high_energy": false, "model_extrapolated": false, "reasons": []});
   add(creative+L12,3085938688,{"pred_output_tokens": 43.8, "j_per_token": 4.2369, "pred_energy_j": 185.46, "is_anomaly": false, "high_energy": false, "model_extrapolated": false, "reasons": []});
   add(creative+L1,3085938688,{"pred_output_tokens": 66.6, "j_per_token": 4.2369, "pred_energy_j": 282.22, "is_anomaly": false, "high_energy": false, "model_extrapolated": false, "reasons": []});
   add(extract,1543714304,{"pred_output_tokens": 35.3, "j_per_token": 2.5896, "pred_energy_j": 91.52, "is_anomaly": false, "high_energy": false, "model_extrapolated": false, "reasons": []},[
   ]);
   add(anomaly,1543714304,{"pred_output_tokens": 645.6, "j_per_token": 2.5896, "pred_energy_j": 1671.75, "is_anomaly": true, "high_energy": true, "model_extrapolated": false, "reasons": ["prompt length (words) is 3,603: more than any normal prompt (max 475)", "items listed in the prompt is 106: more than any normal prompt (max 13)", "vocabulary variety is 0.01: lower than 100.0% of normal prompts", "input tokens is 4,059: more than any normal prompt (max 814)", "predicted answer length (tokens) is 646: more than any normal prompt (max 519)"]},[
-    [anomaly+L3,374.79,77.6,1.0],
-    [anomalyJoined+L3,417.81,75.0,1.0],
     [anomaly+L12,443.58,73.5,1.0],
+    [anomalyJoined+L12,496.38,70.3,1.0],
+    [anomaly+L1,559.85,66.5,1.0],
   ]);
-  add(anomaly+L3,1543714304,{"pred_output_tokens": 144.7, "j_per_token": 2.5896, "pred_energy_j": 374.79, "is_anomaly": true, "high_energy": false, "model_extrapolated": false, "reasons": ["prompt length (words) is 3,610: more than any normal prompt (max 475)", "items listed in the prompt is 107: more than any normal prompt (max 13)", "vocabulary variety is 0.01: lower than 100.0% of normal prompts", "input tokens is 4,068: more than any normal prompt (max 814)"]});
-  add(anomalyJoined+L3,1543714304,{"pred_output_tokens": 161.3, "j_per_token": 2.5896, "pred_energy_j": 417.81, "is_anomaly": true, "high_energy": false, "model_extrapolated": false, "reasons": ["prompt length (words) is 3,610: more than any normal prompt (max 475)", "items listed in the prompt is 107: more than any normal prompt (max 13)", "vocabulary variety is 0.01: lower than 100.0% of normal prompts", "input tokens is 4,067: more than any normal prompt (max 814)"]});
   add(anomaly+L12,1543714304,{"pred_output_tokens": 171.3, "j_per_token": 2.5896, "pred_energy_j": 443.58, "is_anomaly": true, "high_energy": false, "model_extrapolated": false, "reasons": ["prompt length (words) is 3,614: more than any normal prompt (max 475)", "items listed in the prompt is 107: more than any normal prompt (max 13)", "vocabulary variety is 0.01: lower than 100.0% of normal prompts", "input tokens is 4,072: more than any normal prompt (max 814)"]});
+  add(anomalyJoined+L12,1543714304,{"pred_output_tokens": 191.7, "j_per_token": 2.5896, "pred_energy_j": 496.38, "is_anomaly": true, "high_energy": false, "model_extrapolated": false, "reasons": ["prompt length (words) is 3,614: more than any normal prompt (max 475)", "items listed in the prompt is 107: more than any normal prompt (max 13)", "vocabulary variety is 0.01: lower than 100.0% of normal prompts", "input tokens is 4,071: more than any normal prompt (max 814)"]});
+  add(anomaly+L1,1543714304,{"pred_output_tokens": 216.2, "j_per_token": 2.5896, "pred_energy_j": 559.85, "is_anomaly": true, "high_energy": false, "model_extrapolated": false, "reasons": ["prompt length (words) is 3,607: more than any normal prompt (max 475)", "items listed in the prompt is 106: more than any normal prompt (max 13)", "vocabulary variety is 0.01: lower than 100.0% of normal prompts", "input tokens is 4,064: more than any normal prompt (max 814)"]});
   add(normal,7000000000,{"pred_output_tokens": 413.2, "j_per_token": 7.5837, "pred_energy_j": 3133.53, "is_anomaly": false, "high_energy": true, "model_extrapolated": true, "reasons": ["model size 7.0B is outside the measured range (0.5B to 3.1B): energy per token comes from the fitted law"]},[
-    [short+L3,254.29,91.9,0.859],
-    [normal+L3,297.88,90.5,0.89],
     [short+L12,300.52,90.4,0.922],
+    [normal+L12,347.86,88.9,0.905],
+    [short+L1,438.54,86.0,0.881],
   ]);
-  add(short+L3,7000000000,{"pred_output_tokens": 33.5, "j_per_token": 7.5837, "pred_energy_j": 254.29, "is_anomaly": false, "high_energy": false, "model_extrapolated": true, "reasons": ["model size 7.0B is outside the measured range (0.5B to 3.1B): energy per token comes from the fitted law"]});
-  add(normal+L3,7000000000,{"pred_output_tokens": 39.3, "j_per_token": 7.5837, "pred_energy_j": 297.88, "is_anomaly": false, "high_energy": false, "model_extrapolated": true, "reasons": ["model size 7.0B is outside the measured range (0.5B to 3.1B): energy per token comes from the fitted law"]});
   add(short+L12,7000000000,{"pred_output_tokens": 39.6, "j_per_token": 7.5837, "pred_energy_j": 300.52, "is_anomaly": false, "high_energy": false, "model_extrapolated": true, "reasons": ["model size 7.0B is outside the measured range (0.5B to 3.1B): energy per token comes from the fitted law"]});
+  add(normal+L12,7000000000,{"pred_output_tokens": 45.9, "j_per_token": 7.5837, "pred_energy_j": 347.86, "is_anomaly": false, "high_energy": false, "model_extrapolated": true, "reasons": ["model size 7.0B is outside the measured range (0.5B to 3.1B): energy per token comes from the fitted law"]});
+  add(short+L1,7000000000,{"pred_output_tokens": 57.8, "j_per_token": 7.5837, "pred_energy_j": 438.54, "is_anomaly": false, "high_energy": false, "model_extrapolated": true, "reasons": ["model size 7.0B is outside the measured range (0.5B to 3.1B): energy per token comes from the fitted law"]});
 
   // Illustrative fallback for prompts that were not recorded.
   const MEASURED = {494032768:1.1522, 1543714304:2.5896, 3085938688:4.2369};
@@ -96,9 +94,9 @@ window.MockAPI = (() => {
     if (hit?.suggestions) return hit.suggestions;
     const before = estimate(body);
     if (before.pred_output_tokens < 100 || brief.test(body.prompt)) return [];
-    const after = estimate({...body, prompt:body.prompt+L3}).pred_energy_j;
+    const after = estimate({...body, prompt:body.prompt+L12}).pred_energy_j;
     const saving = round(100*(1-after/before.pred_energy_j));
-    return saving >= 20 ? [{prompt:body.prompt+L3, pred_energy_j:after, saving_pct:saving, similarity:0.9}] : [];
+    return saving >= 20 ? [{prompt:body.prompt+L12, pred_energy_j:after, saving_pct:saving, similarity:0.9}] : [];
   }
 
   // The first call imitates model loading. capture=1 (screenshots) answers at once.
