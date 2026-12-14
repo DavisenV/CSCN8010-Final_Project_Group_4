@@ -240,7 +240,7 @@ src/
 ```
 
 Differences from the protocol's suggested layout: there is no `gui/layout.py` (the layout is in
-`templates/index.html`); `model/nlp_transformer/` and `model/prompt_optimizer/` stay empty because no
+`templates/index.html`); there is no `model/nlp_transformer/` or `model/prompt_optimizer/` because no
 transformer is fine-tuned (5.2); there is no `data/synthetic/` (all data is measured); `src/simulation/`,
 `src/utils/` and `notebooks/simulation/` were added.
 
