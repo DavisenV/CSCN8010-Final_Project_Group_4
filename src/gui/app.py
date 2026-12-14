@@ -44,6 +44,7 @@ from optimization import recommender  # noqa: E402  (needs SRC_DIR on sys.path)
 from utils.config import (  # noqa: E402
     DEFAULT_PORT,
     LOG_PATH,
+    MAX_LAYERS,
     MAX_N_PARAMS,
     MAX_PROMPT_CHARS,
     WARMUP_PROMPT,
@@ -72,7 +73,7 @@ class BadRequest(ValueError):
     """Input the client must fix. Returned as HTTP 400 with the message."""
 
 
-def _read_prompt_request() -> tuple[str, float]:
+def _read_prompt_request() -> tuple[str, float, int | None]:
     body = request.get_json(silent=True)
     if not isinstance(body, dict):
         raise BadRequest("Send a JSON object with 'prompt' and 'n_params'.")
@@ -89,7 +90,21 @@ def _read_prompt_request() -> tuple[str, float]:
     if not math.isfinite(n_params) or n_params <= 0 or n_params > MAX_N_PARAMS:
         raise BadRequest("'n_params' must be a positive number of parameters.")
 
-    return prompt.strip(), n_params
+    # Optional: the protocol asks for the number of layers. The trained models predict from
+    # n_params only, so it is recorded with the request but does not change the estimate.
+    n_layers = body.get("n_layers")
+    if n_layers is not None:
+        if (
+            isinstance(n_layers, bool)
+            or not isinstance(n_layers, (int, float))
+            or not math.isfinite(n_layers)
+            or n_layers != int(n_layers)
+            or not 1 <= n_layers <= MAX_LAYERS
+        ):
+            raise BadRequest(f"'n_layers' must be a whole number from 1 to {MAX_LAYERS:,}.")
+        n_layers = int(n_layers)
+
+    return prompt.strip(), n_params, n_layers
 
 
 def _plain(value):
@@ -143,19 +158,19 @@ def health():
 
 @app.post("/api/estimate")
 def api_estimate():
-    prompt, n_params = _read_prompt_request()
+    prompt, n_params, n_layers = _read_prompt_request()
     with _model_lock:
         result = recommender.estimate(prompt, n_params)
     _models_ready.set()
     result.pop("features", None)  # model inputs: large and not used by the GUI
     result = _plain(result)
-    _log_to_db(prompt, {"n_params": n_params}, result, None, False)
+    _log_to_db(prompt, {"n_params": n_params, "n_layers": n_layers}, result, None, False)
     return jsonify(result)
 
 
 @app.post("/api/recommend")
 def api_recommend():
-    prompt, n_params = _read_prompt_request()
+    prompt, n_params, _ = _read_prompt_request()
     with _model_lock:
         suggestions = recommender.recommend(prompt, n_params)
     _models_ready.set()

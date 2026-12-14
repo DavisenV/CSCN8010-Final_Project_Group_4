@@ -111,6 +111,30 @@ def test_n_params_above_max_is_400(client, gui):
     assert post(client, "/api/estimate", n_params=gui.MAX_N_PARAMS * 10).status_code == 400
 
 
+@pytest.mark.parametrize("n_layers", ["28", True, 0, -1, 2.5, 1001, float("nan")])
+def test_bad_n_layers_is_400(client, n_layers):
+    body = json.dumps({"prompt": "Hello", "n_params": 7e9, "n_layers": n_layers}, allow_nan=True)
+    for path in ("/api/estimate", "/api/recommend"):
+        resp = client.post(path, data=body, content_type="application/json")
+        assert resp.status_code == 400, path
+        assert "n_layers" in resp.get_json()["error"]
+
+
+@pytest.mark.parametrize("n_layers, saved", [(None, None), (28, 28), (28.0, 28)])
+def test_n_layers_is_optional_and_logged(client, db_calls, n_layers, saved):
+    body = {"prompt": "Name three renewable energy sources.", "n_params": 7e9, "n_layers": n_layers}
+    assert client.post("/api/estimate", json=body).status_code == 200
+    assert db_calls[0][1] == {"n_params": 7e9, "n_layers": saved}
+
+
+def test_n_layers_does_not_change_the_estimate(client):
+    # The trained models predict from n_params only; layers are recorded, not used.
+    prompt = "Name three renewable energy sources."
+    without = client.post("/api/estimate", json={"prompt": prompt, "n_params": 7e9}).get_json()
+    with_layers = client.post("/api/estimate", json={"prompt": prompt, "n_params": 7e9, "n_layers": 80}).get_json()
+    assert with_layers["pred_energy_j"] == without["pred_energy_j"]
+
+
 def test_bad_input_is_not_logged(client, db_calls):
     post(client, "/api/estimate", prompt="")
     assert db_calls == []

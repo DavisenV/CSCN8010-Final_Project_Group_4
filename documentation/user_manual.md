@@ -163,6 +163,9 @@ Choose **Custom** in the Model panel to estimate for a model that is not a prese
 - Enter the model's **FLOPs per token** (floating-point operations per generated token). For a typical
   model this is about **2 × the number of parameters**, so a 7-billion-parameter model is `14e9`.
 - The app shows the parameter count it uses (FLOPs per token ÷ 2).
+- **Layers** is optional: enter the model's number of transformer layers (for example 28 for
+  Qwen2.5-7B). It is saved with each request, but it does not change the estimate, because the
+  energy is predicted from the model size. Leave it empty if you don't know it.
 - Sizes outside 0.5B–3.1B are marked **Model extrapolated** (see above).
 
 ---

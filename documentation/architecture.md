@@ -60,7 +60,8 @@ flowchart TD
 ### An estimate (`/api/estimate`), step by step
 
 1. **Browser.** The user picks a model size (a Qwen2.5 preset, or FLOPs per token for a custom model)
-   and types a prompt. `app.js` sends `{prompt, n_params}` to the server.
+   and types a prompt. `app.js` sends `{prompt, n_params, n_layers}` to the server (`n_layers` is
+   optional for a custom model and is only recorded).
 2. **Request building** (`nlp/parser.py`, `build_request`). One row with the 36 features of the
    training table, in the same order:
    - **30 prompt features** from `nlp/complexity_score.py`: length (words, sentences, paragraphs,
@@ -119,7 +120,7 @@ background thread at start-up; then an estimate takes about **50 ms** and an Imp
 
 | # | Protocol component | Our implementation | Where |
 |---|---|---|---|
-| 1 | **User interface** (Streamlit/Flask; prompt, layers, training time, FLOPs; energy in kWh; suggested prompt) | Flask server + one HTML/CSS/JS page with a JSON API. Inputs: prompt, model preset or FLOPs per token, training time. Output in J, mWh or kWh, plus suggestions and warnings. A demo mode replays recorded results when no server is running. | `src/gui/` |
+| 1 | **User interface** (Streamlit/Flask; prompt, layers, training time, FLOPs; energy in kWh; suggested prompt) | Flask server + one HTML/CSS/JS page with a JSON API. Inputs: prompt, model preset or FLOPs per token and layers, training time. Output in J, mWh or kWh, plus suggestions and warnings. A demo mode replays recorded results when no server is running. | `src/gui/` |
 | 2 | **NLP module** (parse, complexity, simplify; embeddings, similarity, T5/GPT-2 simplifier) | Parser, 30 linguistic features, real tokenizer counts, sentence embeddings for prediction and similarity. The simplifier is **rule-based** (see 5.2). | `src/nlp/` |
 | 3 | **Energy prediction** (linear regression, Random Forest, small NN) | All three were compared in notebook 04. Final: a **two-stage** model, MLP for answer length × power law for energy per token. | `src/prediction/estimator.py`, `model/energy_predictor/` |
 | 4 | **Anomaly detection** (Isolation Forest / One-Class SVM, explainable) | Isolation Forest (One-Class SVM compared and rejected) + a training-range check, with reasons for every flag. | `src/anomaly/detector.py`, `model/anomaly_detector/` |
@@ -181,7 +182,7 @@ predictor is split along that line: the hard, prompt-dependent part (how long wi
 learned; the model-dependent part (joules per token) is a power law of the parameter count. This makes
 the result explainable on screen, and lets the app price model sizes we never measured. Of the
 protocol's inputs, **FLOPs per token** enters as the parameter count (FLOPs ≈ 2 × parameters);
-**layers** add nothing once the parameter count is known; **training time** is shown for the record but
+**layers** add nothing once the parameter count is known (the app records them with each request); **training time** is shown for the record but
 does not affect the energy of answering one prompt.
 
 ### 5.4 One place builds the features

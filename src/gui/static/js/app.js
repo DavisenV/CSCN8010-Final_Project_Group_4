@@ -201,6 +201,8 @@ async function post(route,body,signal,forceCold=false){
 }
 const modelIndex=()=>+document.querySelector('[name=model]:checked').value;
 const params=()=>models[modelIndex()]?.[0] ?? Number($('ops').value)/2;
+// Layers: the preset's own count, or the optional custom value (null when left empty).
+const layers=()=>models[modelIndex()]?.[1] ?? ($('customLayers').value.trim()===''?null:Number($('customLayers').value));
 function specs(){
   const preset=models[modelIndex()];
   $('specs').hidden=!preset;$('custom').hidden=!!preset;
@@ -223,7 +225,7 @@ function busy(on,message=''){
 }
 function clearError(){
   $('error').hidden=true;
-  for(const el of [field,$('ops'),$('hours')])el.removeAttribute('aria-invalid');
+  for(const el of [field,$('ops'),$('customLayers'),$('hours')])el.removeAttribute('aria-invalid');
 }
 function error(message,el){
   $('error').textContent=message;$('error').hidden=false;
@@ -236,6 +238,8 @@ function valid(){
   if([...field.value.trim()].length>100000){error('This prompt is longer than 100,000 characters. Shorten it and submit again.',field);return false}
   if(!(params()>=1 && Number.isFinite(params()))){error('Enter at least 2 FLOPs per token.',$('ops'));return false}
   if(params()>1e13){error('Enter at most 2e13 FLOPs per token (a 10-trillion-parameter model).',$('ops'));return false}
+  const n=layers();
+  if(n!==null && !(Number.isInteger(n) && n>=1 && n<=1000)){error('Layers must be a whole number from 1 to 1,000, or left empty.',$('customLayers'));return false}
   if(!$('hours').validity.valid){error('Training time must be zero or more hours.',$('hours'));return false}
   return true;
 }
@@ -365,7 +369,7 @@ function card(s,i){
 }
 async function accept(suggestion){
   const estimate=result;
-  const settings={n_params:params(),training_hours:Number($('hours').value)||0,run_on_gpu:false};
+  const settings={n_params:params(),n_layers:layers(),training_hours:Number($('hours').value)||0,run_on_gpu:false};
   const log={prompt:field.value.trim(),settings,estimate,suggestion,accepted:true};
   const sent=post('log',log).then(()=>true,()=>false);
   field.value=suggestion.prompt;count();closeIdeas();field.focus({preventScroll:true});
@@ -377,7 +381,7 @@ async function run(improve=false,forceCold=false,from=0){
   if(!valid())return;
   $('toast').hidden=true;
   cancel();closeIdeas();
-  const id=serial,body={prompt:field.value.trim(),n_params:params()};
+  const id=serial,body={prompt:field.value.trim(),n_params:params(),n_layers:layers()};
   active=new AbortController();
   const signal=active.signal;
   const cold=forceCold || (local||preview ? MockAPI.cold : first);
@@ -414,6 +418,7 @@ $('erase').onclick=erase;
 $('closeIdeas').onclick=()=>{cancel();closeIdeas();render(result,displayed);$('improve').focus()};
 field.oninput=reset;
 $('ops').oninput=()=>{reset();specs()};
+$('customLayers').oninput=()=>{clearError()};
 $('hours').oninput=()=>{clearError();if(!$('hours').validity.valid)error('Training time must be zero or more hours.')};
 all('[name=model]').forEach(r=>r.onchange=()=>{reset();specs()});
 document.addEventListener('keydown',e=>{
@@ -428,7 +433,7 @@ function example(key,demo){
   const name=key==='loading'?'normal':key;
   field.value=MockAPI.examples[name]||'';
   all('[name=model]')[name==='creative'?2:name==='custom'?3:1].checked=true;
-  if(name==='custom')$('ops').value='14000000000';
+  if(name==='custom'){$('ops').value='14000000000';$('customLayers').value='28'}  // Qwen2.5-7B: 28 layers
   reset();specs();preview=demo;updateMode();
   const chip=document.querySelector('.examples [data-example="'+name+'"]');
   chip?.setAttribute('aria-pressed','true');

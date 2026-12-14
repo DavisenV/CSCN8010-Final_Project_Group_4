@@ -34,6 +34,7 @@ OFFER_STRIP_ONLY = False
 # Web app: limits on what the API accepts, start-up and port
 MAX_PROMPT_CHARS = 100_000
 MAX_N_PARAMS = 1e13  # 10 trillion parameters: anything larger is a typo
+MAX_LAYERS = 1000  # custom model layers (optional); real models have far fewer
 WARMUP_PROMPT = "Could you please explain in detail how a car engine works?"
 DEFAULT_PORT = 8000
 

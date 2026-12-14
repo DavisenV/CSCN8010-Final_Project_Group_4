@@ -51,6 +51,9 @@
           <div class="row"><label for="ops">FLOPs per token</label><button data-tip="Enter raw FLOPs, e.g. 14e9 for a 7B model. Parameters are estimated as half this value." aria-label="About FLOPs"></button></div>
           <input id="ops" type="number" min="2" step="any" value="14000000000" aria-describedby="computed">
           <p class="note" id="computed" aria-live="polite"></p>
+          <div class="row layers"><label for="customLayers">Layers</label><button data-tip="Number of transformer layers in your model. It is saved with each request. Energy is predicted from model size, so layers don’t change the estimate." aria-label="About layers"></button></div>
+          <input id="customLayers" type="number" min="1" max="1000" step="1" inputmode="numeric" placeholder="Optional, e.g. 28" aria-describedby="layerNote">
+          <p class="note" id="layerNote">Optional. Doesn’t change the estimate.</p>
         </div>
         <div class="training">
           <div class="row"><label for="hours">Training time</label><button data-tip="Optional course record. Training happens before inference and is excluded from this estimate." aria-label="About training time"></button></div>
