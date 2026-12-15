@@ -25,7 +25,7 @@ Results of the trained models. Numbers come from the notebooks' outputs (seed 42
 
 | Model | R² (log energy) | MAE | Typical error (MdAPE) | Within 2× |
 |---|---|---|---|---|
-| **Final: two-stage MLP + embeddings** | **0.64** | **175 J** | **38%** | **74%** |
+| **Final: two-stage MLP + embeddings** | **0.64** | **175 J** | **38%** | **73%** |
 | Baseline: linear regression (protocol inputs) | 0.21 | 314 J | 67% | 40% |
 | Baseline: median per model | 0.11 | 333 J | 69% | 37% |
 
@@ -59,10 +59,10 @@ On the 57 original/concise pairs in the test set, the predictor says the concise
 
 | | Rows | Hit the 512-token cap | Energy vs. model median | Prediction error (MdAPE) |
 |---|---|---|---|---|
-| Normal | 387 | 5% | 0.65× | 38% |
-| Flagged by Isolation Forest | 24 | 21% | 0.92× | 53% |
+| Normal | 389 | 5% | 0.65× | 38% |
+| Flagged by Isolation Forest | 22 | 23% | 1.02× | 53% |
 
-- One-Class SVM with the same setting flagged 12.7% of new prompts (Isolation Forest: 5.8%), so it was not used.
+- One-Class SVM with the same setting flagged 12.4% of new prompts (Isolation Forest: 5.4%), so it was not used.
 - With the range check, 8.0% of new requests are flagged.
 - **Stress test:** 4/4 made-up anomalies flagged (huge pasted text, 100 items, 2,000-word essay, 60 topics); 0/3 normal prompts flagged.
 - **Weakness found in the energy predictor:** requests beyond the training range get far too short predictions (2,000-word essay → ~18 tokens). The range check warns about these.
