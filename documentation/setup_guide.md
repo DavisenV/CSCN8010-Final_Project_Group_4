@@ -12,6 +12,13 @@ nvidia-smi
 
 You should see your GPU's name and a **"CUDA Version"** in the top-right. If the command isn't found, install the latest driver from https://www.nvidia.com/Download/index.aspx and restart.
 
+## Clone the project
+
+```bash
+cd <your-projects-folder>
+git clone https://github.com/davisenv/CSCN8010-Final_Project_Group_4.git
+```
+
 ## 2. Install uv
 
 Follow https://docs.astral.sh/uv/getting-started/installation/. uv installs the right Python version for you, so you don't need to install Python separately.
@@ -20,7 +27,7 @@ Follow https://docs.astral.sh/uv/getting-started/installation/. uv installs the 
 
 The project already has a `pyproject.toml`, which lists the packages. From the project's root folder, run:
 
-```
+```bash
 uv sync
 ```
 
