@@ -1,0 +1,5 @@
+# Only notebook 07 reads these (via papermill). Defaults = the values in the notebook.
+simulate:
+  n_requests: 1000000
+  pue: 1.0
+  seed: 42

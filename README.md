@@ -93,7 +93,7 @@ pip install -r requirements.txt --extra-index-url https://download.pytorch.org/w
 uv run pytest
 ```
 
-71 tests check the text features, the rewrite rules, the API's input checks, the logger and
+82 tests check the text features, the rewrite rules, the API's input checks, the logger and
 the trained models. The run takes 10 seconds to a minute and a half, depending on the computer.
 
 ## Documentation
@@ -110,7 +110,7 @@ the trained models. The run takes 10 seconds to a minute and a half, depending o
 
 ```text
 data/
-  raw/                  measured GPU energy: Dolly prompts on Qwen2.5 models (02), live benchmark (08)
+  raw/                  measured GPU energy: Dolly prompts on Qwen2.5 models (02, tracked by DVC), live benchmark (08)
   processed/            prompt features used for training
 model/
   energy_predictor/     answer-length model, preprocessing and energy-per-token law
@@ -128,18 +128,52 @@ src/
   utils/                config (paths, thresholds) and the SQLite request log
   gui/                  Flask server, page, styles and scripts
 tests/                  pytest tests
-reports/                evaluation.md, result tables (energy_estimates.csv, ...) and charts
+scripts/                tag_parameters.py (one-time papermill set-up for notebook 07)
+dvc.yaml, params.yaml   DVC pipeline for notebooks 03–07 and the simulation settings
+dvc_remote/             DVC store for the raw measurements
+reports/                evaluation.md, result tables (energy_estimates.csv, ...) and charts; executed/ = notebooks run by DVC
 documentation/          user manual, architecture, setup guide, literature review, screenshots
 ```
 
-## Reproduce the measurements and models
+## Reproduce the models (DVC pipeline)
 
-Measuring energy needs a computer with an NVIDIA GPU. Follow
-[documentation/setup_guide.md](documentation/setup_guide.md), then run the notebooks in
-order, 01 to 08. Notebooks 02 and 08 measure on the GPU (a few hours and about 1.5 hours);
-each has a `TEST_MODE` for a quick check first, and both skip finished measurements when run
-again. The trained models are already in `model/`, so the application does not need this
-step.
+The trained models are already in `model/`, so the application does not need this step.
+Notebooks 03 to 07 form a [DVC](https://dvc.org) pipeline (`dvc.yaml`): features → energy
+predictor → anomaly detector → prompt optimizer → simulation.
+
+```bash
+uv run dvc pull
+```
+
+```bash
+uv run dvc repro
+```
+
+`dvc pull` restores the raw measurements (`data/raw/measurements_dolly_qwen.csv`) from the
+DVC store in `dvc_remote/`, which is part of the repository, so no account is needed.
+`dvc repro` re-runs only the stages whose inputs changed; `uv run dvc status` shows what is out
+of date and `uv run dvc dag` draws the graph. Simulation settings (requests per day, PUE, seed)
+are in `params.yaml`. Executed copies of the notebooks are saved to `reports/executed/`.
+Commit `dvc.lock` after a run. The stages are listed in
+[documentation/architecture.md](documentation/architecture.md#41-dvc-pipeline).
+
+Measuring energy needs a computer with an NVIDIA GPU, so notebooks 01, 02 and 08 are not DVC
+stages. Follow [documentation/setup_guide.md](documentation/setup_guide.md) and run them by
+hand. Notebooks 02 and 08 take a few hours and about 1.5 hours; each has a `TEST_MODE` for a
+quick check first, and both skip finished measurements when run again. After new measurements
+from notebook 02, run:
+
+```bash
+uv run dvc add data/raw/measurements_dolly_qwen.csv
+```
+
+```bash
+uv run dvc push
+```
+
+```bash
+uv run dvc repro
+```
 
 After adding a package with `uv add`, update `requirements.txt` with:
 

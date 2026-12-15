@@ -126,7 +126,7 @@ background thread at start-up; then an estimate takes about **50 ms** and an Imp
 | 4 | **Anomaly detection** (Isolation Forest / One-Class SVM, explainable) | Isolation Forest (One-Class SVM compared and rejected) + a training-range check, with reasons for every flag. | `src/anomaly/detector.py`, `model/anomaly_detector/` |
 | 5 | **Optimization and recommendation** (similarity search, LLM variants, rank by predicted energy) | Candidate rewrites → gate → embedding similarity → ranking by Module 1's predicted energy. | `src/optimization/recommender.py` |
 | 6 | **Logging and reporting** (SQLite/PostgreSQL; prompt, parameters, estimate, chosen recommendation) | SQLite with exactly those fields, plus the anomaly reasons. Reports in `reports/`. | `src/utils/logger.py`, `logs/`, `reports/` |
-| 7 | **Offline training** (models saved as `.pt`/`.pkl`) | Notebooks 01–08; PyTorch (`.pt`) and scikit-learn (`.joblib`) files, loaded by the app. | `notebooks/`, `model/` |
+| 7 | **Offline training** (models saved as `.pt`/`.pkl`) | Notebooks 01–08, with 03–07 run as a DVC pipeline (`dvc.yaml`, 4.1); PyTorch (`.pt`) and scikit-learn (`.joblib`) files, loaded by the app. | `notebooks/`, `model/` |
 
 ---
 
@@ -158,6 +158,53 @@ flowchart TD
 | `training_notebooks/06_prompt_optimizer` | Measured savings of the concise rewrite; chooses the gate (100 tokens), similarity (0.85) and saving (20%) thresholds | thresholds in `config.py` |
 | `simulation/07_workload_simulation` | One day of 1,000,000 prompts in a data center, with 0–100% use of Improve | `reports/simulation_results.csv`, WP6 section |
 | `experiments/08_live_benchmark` | Measures 75 new prompts in every rewrite; checks both modules and the detector on unseen data; decides which rewrites to offer | `data/raw/benchmark_live.csv`, `reports/energy_estimates.csv`, WP7 section |
+
+### 4.1 DVC pipeline
+
+Notebooks 03 to 07 are a DVC pipeline (`dvc.yaml`). Each stage runs one notebook with papermill
+from the notebook's own folder, and DVC re-runs only the stages whose inputs (data, notebook or
+`src/` code) changed.
+
+```bash
+uv run dvc pull
+```
+
+```bash
+uv run dvc repro
+```
+
+```mermaid
+flowchart TD
+    RAW["data/raw/measurements_dolly_qwen.csv<br/>dvc add (from notebooks 01–02, GPU)"] --> F["features · 03"]
+    F --> E["train_energy_predictor · 04"]
+    F --> A["train_anomaly · 05"]
+    E --> A
+    F --> O["prompt_optimizer · 06"]
+    E --> O
+    F --> S["simulate · 07<br/>params.yaml"]
+    E --> S
+```
+
+| Stage | Notebook | Outputs |
+|---|---|---|
+| `features` | 03 | `data/processed/features.csv`, `feature_dictionary.csv` |
+| `train_energy_predictor` | 04 | `model/energy_predictor/`, `reports/energy_predictor_results.csv`, 3 charts |
+| `train_anomaly` | 05 | `model/anomaly_detector/` |
+| `prompt_optimizer` | 06 | 2 charts; also checks the thresholds in `config.py` and the `recommend()` contract |
+| `simulate` | 07 | `reports/simulation_results.csv`, 2 charts, the prediction cache |
+
+- **Input:** the raw measurements are tracked with `dvc add`. The file itself is kept in the DVC
+  store `dvc_remote/`, a folder in the repository, so `dvc pull` works without an account.
+- **Not stages:** notebooks 01, 02 and 08 need an NVIDIA GPU, so they are run by hand.
+- **Outputs stay in Git** (`cache: false`): DVC records their hashes in `dvc.lock`, and the app
+  still runs from a plain `git clone`.
+- **Parameters:** `params.yaml` holds the simulation settings (requests per day, PUE, seed). DVC
+  passes them to notebook 07 with papermill (its config cell is tagged `parameters` by
+  `scripts/tag_parameters.py`). `uv run dvc params diff` shows what changed since the last commit.
+- **Prediction cache:** notebook 07 caches its predictions in
+  `data/processed/simulation_unique_predictions.csv`. As a stage output, DVC deletes it before each
+  run, so a retrained model is never simulated with old predictions.
+- `reports/evaluation.md` is rewritten by notebooks 07 and 08, so it is not a DVC output.
 
 ---
 
@@ -211,7 +258,7 @@ request that arrives earlier waits for them; the page shows "Loading models…".
 
 | File | Made by | Used by |
 |---|---|---|
-| `data/raw/measurements_dolly_qwen.csv` | notebook 02 | 03, 07 |
+| `data/raw/measurements_dolly_qwen.csv` | notebook 02 (tracked by DVC: `.csv.dvc` pointer, file in `dvc_remote/`) | 03–07 |
 | `data/processed/features.csv` | notebook 03 | 04, 05, 06, 08 |
 | `model/energy_predictor/length_mlp.pt` | notebook 04 | app (stage 1 weights) |
 | `model/energy_predictor/length_preprocessing.joblib` | notebook 04 | app (feature list, log transform, PCA, scaler) |
@@ -219,6 +266,7 @@ request that arrives earlier waits for them; the page shows "Loading models…".
 | `model/energy_predictor/length_rf.joblib` | notebook 04 | backup Random Forest, not used by the app |
 | `model/anomaly_detector/anomaly_detector.joblib` | notebook 05 | app (Isolation Forest, scaler, training values for the reasons) |
 | `data/raw/benchmark_live.csv` | notebook 08 | notebook 08 |
+| `dvc.yaml`, `params.yaml`, `dvc.lock` | the team / `dvc repro` | DVC: the stages, simulation settings, and the hashes of every input and output |
 | `reports/energy_estimates.csv` | notebook 08 | report (predicted vs measured, per measurement) |
 | `logs/requests.db`, `logs/gui_feedback.jsonl` | app | the team (not in Git: contains typed prompts) |
 
@@ -243,13 +291,13 @@ src/
 Differences from the protocol's suggested layout: there is no `gui/layout.py` (the layout is in
 `templates/index.html`); there is no `model/nlp_transformer/` or `model/prompt_optimizer/` because no
 transformer is fine-tuned (5.2); there is no `data/synthetic/` (all data is measured); `src/simulation/`,
-`src/utils/` and `notebooks/simulation/` were added.
+`src/utils/`, `notebooks/simulation/`, `scripts/` and the DVC files were added.
 
 ---
 
 ## 8. Tests
 
-`uv run pytest` runs 71 tests in about 10 seconds:
+`uv run pytest` runs 82 tests in about 10 seconds:
 
 | File | Checks |
 |---|---|

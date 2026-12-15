@@ -1,0 +1,129 @@
+# DVC pipeline: data/raw -> features -> models -> prompt optimizer -> simulation.
+# Notebooks 01, 02 (GPU measurements) and 08 (live GPU benchmark) are not stages:
+# they need an NVIDIA GPU. Their output data/raw/measurements_dolly_qwen.csv is the
+# tracked input (see measurements_dolly_qwen.csv.dvc).
+#
+# Each notebook runs with papermill. --cwd sets the working directory to the
+# notebook's folder, so Path.cwd().parents[1] is still the project root.
+# Executed copies (with outputs) go to reports/executed/ (git-ignored).
+#
+# cache: false = DVC records the hash in dvc.lock but the file stays in git
+# (so the app still works after a plain `git clone`, no DVC remote needed).
+
+vars:
+  - nb:                                                        # names from documentation/architecture.md
+      features: 03_feature_engineering.ipynb                   # notebooks/experiments/
+      energy: 04_energy_predictor.ipynb                        # notebooks/training_notebooks/
+      anomaly: 05_anomaly_detection.ipynb                      # notebooks/training_notebooks/
+      optimizer: 06_prompt_optimizer.ipynb                     # notebooks/training_notebooks/
+      simulate: 07_workload_simulation.ipynb                   # notebooks/simulation/
+  - pm: uv run papermill -k python3 --log-level WARNING
+
+stages:
+  features:
+    cmd: >-
+      ${pm} --cwd notebooks/experiments
+      notebooks/experiments/${nb.features} reports/executed/${nb.features}
+    deps:
+      - notebooks/experiments/${nb.features}
+      - data/raw/measurements_dolly_qwen.csv
+      - src/nlp
+    outs:
+      - data/processed/features.csv:
+          cache: false
+      - data/processed/feature_dictionary.csv:
+          cache: false
+
+  train_energy_predictor:
+    cmd: >-
+      ${pm} --cwd notebooks/training_notebooks
+      notebooks/training_notebooks/${nb.energy} reports/executed/${nb.energy}
+    deps:
+      - notebooks/training_notebooks/${nb.energy}
+      - data/processed/features.csv
+      - data/processed/feature_dictionary.csv
+      - data/raw/measurements_dolly_qwen.csv
+      - src/prediction
+      - src/nlp
+    outs:
+      - model/energy_predictor:       # all files here come from notebook 04
+          cache: false
+      - reports/visualizations/rf_feature_importance.png:
+          cache: false
+      - reports/visualizations/energy_per_token_law.png:
+          cache: false
+      - reports/visualizations/final_predicted_vs_measured.png:
+          cache: false
+      - reports/energy_predictor_results.csv:
+          cache: false
+
+  train_anomaly:
+    cmd: >-
+      ${pm} --cwd notebooks/training_notebooks
+      notebooks/training_notebooks/${nb.anomaly} reports/executed/${nb.anomaly}
+    deps:
+      - notebooks/training_notebooks/${nb.anomaly}
+      - data/processed/features.csv
+      - data/raw/measurements_dolly_qwen.csv
+      - model/energy_predictor
+      - src/anomaly
+      - src/prediction
+      - src/nlp
+    outs:
+      - model/anomaly_detector:       # all files here come from notebook 05
+          cache: false
+
+  prompt_optimizer:
+    # Also a check stage: it asserts MIN_SIMILARITY and the recommend() contract.
+    cmd: >-
+      ${pm} --cwd notebooks/training_notebooks
+      notebooks/training_notebooks/${nb.optimizer} reports/executed/${nb.optimizer}
+    deps:
+      - notebooks/training_notebooks/${nb.optimizer}
+      - data/processed/features.csv
+      - data/raw/measurements_dolly_qwen.csv
+      - model/energy_predictor
+      - src/optimization
+      - src/nlp
+      - src/prediction
+      - src/utils                     # thresholds in utils/config.py
+    outs:
+      - reports/visualizations/module2_answer_similarity.png:
+          cache: false
+      - reports/visualizations/module2_backfire_gate.png:
+          cache: false
+
+  simulate:
+    # Parameters are injected after the notebook's config cell, which needs the
+    # papermill "parameters" tag: run scripts/tag_parameters.py once.
+    # Also rewrites the WP6 section of reports/evaluation.md. That file is shared
+    # with notebook 08, so it is not a DVC output.
+    cmd: >-
+      ${pm} --cwd notebooks/simulation
+      notebooks/simulation/${nb.simulate} reports/executed/${nb.simulate}
+      -p N_REQUESTS ${simulate.n_requests}
+      -p PUE ${simulate.pue}
+      -p SEED ${simulate.seed}
+    deps:
+      - notebooks/simulation/${nb.simulate}
+      - data/raw/measurements_dolly_qwen.csv
+      - data/processed/features.csv
+      - model/energy_predictor
+      - src/simulation
+      - src/optimization
+      - src/nlp
+      - src/prediction
+      - src/utils
+    params:
+      - simulate
+    outs:
+      # The prediction cache: DVC deletes it before each run, so a retrained
+      # model is never simulated with stale predictions.
+      - data/processed/simulation_unique_predictions.csv:
+          cache: false
+      - reports/visualizations/07_simulation_energy.png:
+          cache: false
+      - reports/visualizations/07_simulation_co2.png:
+          cache: false
+      - reports/simulation_results.csv:
+          cache: false

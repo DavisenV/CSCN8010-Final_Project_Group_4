@@ -1,2 +1,6 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Auto detect text files, store them with LF and check them out with LF on every OS,
+# so the hashes in dvc.lock match on Windows, macOS and Linux.
+* text=auto eol=lf
+
+# DVC store: keep files byte-for-byte, or their hashes stop matching and dvc pull fails
+dvc_remote/** -text
