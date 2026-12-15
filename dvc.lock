@@ -1,0 +1,250 @@
+schema: '2.0'
+stages:
+  simulate:
+    cmd: uv run papermill -k python3 --log-level WARNING --cwd 
+      notebooks/simulation notebooks/simulation/07_workload_simulation.ipynb 
+      reports/executed/07_workload_simulation.ipynb -p N_REQUESTS 1000000 -p PUE
+      1.0 -p SEED 42
+    deps:
+    - path: data/processed/features.csv
+      hash: md5
+      md5: a6905e2ba0ece7b4e381a13a87f34724
+      size: 367857
+    - path: data/raw/measurements_dolly_qwen.csv
+      hash: md5
+      md5: 95fde167e98a878b6c9e70e9b0290cd4
+      size: 1984208
+    - path: model/energy_predictor
+      hash: md5
+      md5: e1928ec0e99b5e15f501bb6795e69740.dir
+      size: 11083127
+      nfiles: 5
+    - path: notebooks/simulation/07_workload_simulation.ipynb
+      hash: md5
+      md5: 1ae9b01ff2d27c66ee26d589d048c8cc
+      size: 199434
+    - path: src/nlp
+      hash: md5
+      md5: 21b98c3177e0da300c36fca313b3124c.dir
+      size: 19979
+      nfiles: 3
+    - path: src/optimization
+      hash: md5
+      md5: bf7170b9e784930de6297f5a07affe34.dir
+      size: 5180
+      nfiles: 1
+    - path: src/prediction
+      hash: md5
+      md5: 47203ff6be8c31f1a28ae5f90f6491b0.dir
+      size: 5885
+      nfiles: 1
+    - path: src/simulation
+      hash: md5
+      md5: 6bdea424439c98f935f8d0427742790a.dir
+      size: 21007
+      nfiles: 2
+    - path: src/utils
+      hash: md5
+      md5: 4e2040f9f68177be4235517da1ff491b.dir
+      size: 4501
+      nfiles: 2
+    params:
+      params.yaml:
+        simulate:
+          n_requests: 1000000
+          pue: 1.0
+          seed: 42
+    outs:
+    - path: data/processed/simulation_unique_predictions.csv
+      hash: md5
+      md5: fb99e5533de2eadab9b38e0b63d83768
+      size: 457719
+    - path: reports/simulation_results.csv
+      hash: md5
+      md5: 36add5d22af671ad5b5276b11c002d34
+      size: 1590
+    - path: reports/visualizations/07_simulation_co2.png
+      hash: md5
+      md5: 547541e1c99f04229503d9f9e381f714
+      size: 49573
+    - path: reports/visualizations/07_simulation_energy.png
+      hash: md5
+      md5: cd93fbb413e5eedea61addea66e8217c
+      size: 42057
+  features:
+    cmd: uv run papermill -k python3 --log-level WARNING --cwd 
+      notebooks/experiments notebooks/experiments/03_feature_engineering.ipynb 
+      reports/executed/03_feature_engineering.ipynb
+    deps:
+    - path: data/raw/measurements_dolly_qwen.csv
+      hash: md5
+      md5: 95fde167e98a878b6c9e70e9b0290cd4
+      size: 1984208
+    - path: notebooks/experiments/03_feature_engineering.ipynb
+      hash: md5
+      md5: 65213dde7b868b8e3e0778c9db2b5d22
+      size: 257997
+    - path: src/nlp
+      hash: md5
+      md5: 21b98c3177e0da300c36fca313b3124c.dir
+      size: 19979
+      nfiles: 3
+    outs:
+    - path: data/processed/feature_dictionary.csv
+      hash: md5
+      md5: a3edbbe9aca3a9766401dc78c473c7f4
+      size: 3816
+    - path: data/processed/features.csv
+      hash: md5
+      md5: a6905e2ba0ece7b4e381a13a87f34724
+      size: 367857
+  train_energy_predictor:
+    cmd: uv run papermill -k python3 --log-level WARNING --cwd 
+      notebooks/training_notebooks 
+      notebooks/training_notebooks/04_energy_predictor.ipynb 
+      reports/executed/04_energy_predictor.ipynb
+    deps:
+    - path: data/processed/feature_dictionary.csv
+      hash: md5
+      md5: a3edbbe9aca3a9766401dc78c473c7f4
+      size: 3816
+    - path: data/processed/features.csv
+      hash: md5
+      md5: a6905e2ba0ece7b4e381a13a87f34724
+      size: 367857
+    - path: data/raw/measurements_dolly_qwen.csv
+      hash: md5
+      md5: 95fde167e98a878b6c9e70e9b0290cd4
+      size: 1984208
+    - path: notebooks/training_notebooks/04_energy_predictor.ipynb
+      hash: md5
+      md5: afbadc951eafefb02463db6bca4ff83f
+      size: 380271
+    - path: src/nlp
+      hash: md5
+      md5: 21b98c3177e0da300c36fca313b3124c.dir
+      size: 19979
+      nfiles: 3
+    - path: src/prediction
+      hash: md5
+      md5: 47203ff6be8c31f1a28ae5f90f6491b0.dir
+      size: 5885
+      nfiles: 1
+    outs:
+    - path: model/energy_predictor
+      hash: md5
+      md5: e1928ec0e99b5e15f501bb6795e69740.dir
+      size: 11083127
+      nfiles: 5
+    - path: reports/energy_predictor_results.csv
+      hash: md5
+      md5: f50ead1f2c068d9f2c81d45803d351eb
+      size: 2672
+    - path: reports/visualizations/energy_per_token_law.png
+      hash: md5
+      md5: 571b04365d724573c09ed16f84c1f5f0
+      size: 51620
+    - path: reports/visualizations/final_predicted_vs_measured.png
+      hash: md5
+      md5: 8d4fca9263444d04dad476ce7223e86b
+      size: 127900
+    - path: reports/visualizations/rf_feature_importance.png
+      hash: md5
+      md5: a6a2b28e7631cbdee19d2504bca21b5f
+      size: 54531
+  train_anomaly:
+    cmd: uv run papermill -k python3 --log-level WARNING --cwd 
+      notebooks/training_notebooks 
+      notebooks/training_notebooks/05_anomaly_detection.ipynb 
+      reports/executed/05_anomaly_detection.ipynb
+    deps:
+    - path: data/processed/features.csv
+      hash: md5
+      md5: a6905e2ba0ece7b4e381a13a87f34724
+      size: 367857
+    - path: data/raw/measurements_dolly_qwen.csv
+      hash: md5
+      md5: 95fde167e98a878b6c9e70e9b0290cd4
+      size: 1984208
+    - path: model/energy_predictor
+      hash: md5
+      md5: e1928ec0e99b5e15f501bb6795e69740.dir
+      size: 11083127
+      nfiles: 5
+    - path: notebooks/training_notebooks/05_anomaly_detection.ipynb
+      hash: md5
+      md5: b40d7a98a3311745d1b978a3c2274f84
+      size: 116031
+    - path: src/anomaly
+      hash: md5
+      md5: 745734c069a2286f5a235fa13a29d114.dir
+      size: 5235
+      nfiles: 1
+    - path: src/nlp
+      hash: md5
+      md5: 21b98c3177e0da300c36fca313b3124c.dir
+      size: 19979
+      nfiles: 3
+    - path: src/prediction
+      hash: md5
+      md5: 47203ff6be8c31f1a28ae5f90f6491b0.dir
+      size: 5885
+      nfiles: 1
+    outs:
+    - path: model/anomaly_detector
+      hash: md5
+      md5: b136854407155e1d3e220c244802f615.dir
+      size: 3804738
+      nfiles: 2
+  prompt_optimizer:
+    cmd: uv run papermill -k python3 --log-level WARNING --cwd 
+      notebooks/training_notebooks 
+      notebooks/training_notebooks/06_prompt_optimizer.ipynb 
+      reports/executed/06_prompt_optimizer.ipynb
+    deps:
+    - path: data/processed/features.csv
+      hash: md5
+      md5: a6905e2ba0ece7b4e381a13a87f34724
+      size: 367857
+    - path: data/raw/measurements_dolly_qwen.csv
+      hash: md5
+      md5: 95fde167e98a878b6c9e70e9b0290cd4
+      size: 1984208
+    - path: model/energy_predictor
+      hash: md5
+      md5: e1928ec0e99b5e15f501bb6795e69740.dir
+      size: 11083127
+      nfiles: 5
+    - path: notebooks/training_notebooks/06_prompt_optimizer.ipynb
+      hash: md5
+      md5: 4721a96684c76328b3eac2eb76cb0069
+      size: 446310
+    - path: src/nlp
+      hash: md5
+      md5: 21b98c3177e0da300c36fca313b3124c.dir
+      size: 19979
+      nfiles: 3
+    - path: src/optimization
+      hash: md5
+      md5: bf7170b9e784930de6297f5a07affe34.dir
+      size: 5180
+      nfiles: 1
+    - path: src/prediction
+      hash: md5
+      md5: 47203ff6be8c31f1a28ae5f90f6491b0.dir
+      size: 5885
+      nfiles: 1
+    - path: src/utils
+      hash: md5
+      md5: 4e2040f9f68177be4235517da1ff491b.dir
+      size: 4501
+      nfiles: 2
+    outs:
+    - path: reports/visualizations/module2_answer_similarity.png
+      hash: md5
+      md5: ceea2a112b5bb641de446a2a6b9a9a37
+      size: 124255
+    - path: reports/visualizations/module2_backfire_gate.png
+      hash: md5
+      md5: 298d3f3133b0420eebed17514e77475b
+      size: 78154
