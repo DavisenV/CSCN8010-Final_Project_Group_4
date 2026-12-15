@@ -1,6 +1,7 @@
 # Sustainable AI: energy-efficient prompting
 
-CSCN8010 Final Project, Group 4.
+CSCN8010 Final Project, Group 4. **Technical report:** [read online](https://davisenv.github.io/CSCN8010-Final_Project_Group_4/)
+· [PDF](docs/technical_report.pdf)
 
 A tool that predicts how much GPU energy a language model will use to answer a prompt,
 before the model runs. It also flags unusual requests and suggests rewrites that ask for
@@ -32,6 +33,13 @@ All energy was measured on an NVIDIA RTX 3070: 1,311 measurements to build the m
 | Improve button, top suggestion (measured) | saves a median 84%; uses more energy in 7.7% of cases |
 | Anomaly detector | 4 of 5 stress prompts flagged; 1.4% false alarms on normal prompts |
 | One day, 1,000,000 prompts (simulation) | 124.6 kWh → 29.2 kWh if every user accepts the suggestion (−77%) |
+
+## Clone the repository
+
+```bash
+cd <your-project-folder>
+git clone https://github.com/davisenv/CSCN8010-Final_Project_Group_4.git
+```
 
 ## Start the application
 
@@ -100,6 +108,7 @@ the trained models. The run takes 10 seconds to a minute and a half, depending o
 
 | Document | Contents |
 |---|---|
+| [docs/technical_report.pdf](docs/technical_report.pdf) | The technical report (also published with GitHub Pages from `docs/`) |
 | [documentation/user_manual.md](documentation/user_manual.md) | How to use the app, with screenshots |
 | [documentation/architecture.md](documentation/architecture.md) | How the parts fit together, the offline pipeline and the design decisions |
 | [documentation/setup_guide.md](documentation/setup_guide.md) | Setting up a Windows PC with an NVIDIA GPU to run the notebooks |
@@ -133,6 +142,7 @@ dvc.yaml, params.yaml   DVC pipeline for notebooks 03–07 and the simulation se
 dvc_remote/             DVC store for the raw measurements
 reports/                evaluation.md, result tables (energy_estimates.csv, ...) and charts; executed/ = notebooks run by DVC
 documentation/          user manual, architecture, setup guide, literature review, screenshots
+docs/                   technical report: web page (GitHub Pages) and PDF
 ```
 
 ## Reproduce the models (DVC pipeline)

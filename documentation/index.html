@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energy-efficient prompting: technical report</title>
+<meta name="description" content="CSCN8010 Group 4 technical report: predicting the GPU energy of an LLM prompt before it runs, flagging energy-hungry requests, and suggesting a greener prompt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1c2622;
+  --muted: #56645e;
+  --rule: #d5e0da;
+  --accent: #1f7a55;
+  --accent-soft: #e8f4ee;
+  --warn-soft: #fdf3e1;
+  --bg: #ffffff;
+  --code-bg: #f3f6f4;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--serif); font-size: 17px; line-height: 1.6;
+}
+main { max-width: 820px; margin: 0 auto; padding: 48px 16px 80px; }
+h1, h2, h3, h4, .sans, table, figcaption, nav, .meta, .kpis { font-family: var(--sans); }
+h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.01em; }
+h2 { font-size: 1.4rem; margin: 2.4em 0 0.6em; padding-top: 0.6em; border-top: 1px solid var(--rule); }
+h3 { font-size: 1.1rem; margin: 1.8em 0 0.5em; }
+p { margin: 0 0 1em; }
+a { color: var(--accent); }
+code { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: 0.86em; background: var(--code-bg); padding: 1px 4px; border-radius: 3px; }
+.subtitle { font-size: 1.15rem; color: var(--muted); margin: 0 0 20px; font-family: var(--sans); }
+.meta { font-size: 0.92rem; color: var(--muted); line-height: 1.7; }
+.meta strong { color: var(--ink); }
+.downloads { margin: 18px 0 0; font-family: var(--sans); font-size: 0.95rem; }
+.downloads a { display: inline-block; margin: 0 12px 8px 0; padding: 6px 12px; border: 1px solid var(--accent); border-radius: 6px; text-decoration: none; }
+.abstract { background: var(--accent-soft); border-radius: 8px; padding: 18px 22px; margin: 28px 0; }
+.abstract h2 { border: 0; margin: 0 0 8px; padding: 0; font-size: 1.05rem; }
+.abstract p:last-child { margin-bottom: 0; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 24px 0; }
+.kpi { border: 1px solid var(--rule); border-radius: 8px; padding: 12px; }
+.kpi b { display: block; font-size: 1.45rem; color: var(--accent); line-height: 1.2; }
+.kpi span { font-size: 0.8rem; color: var(--muted); line-height: 1.35; display: block; margin-top: 4px; }
+nav.toc { font-size: 0.93rem; border: 1px solid var(--rule); border-radius: 8px; padding: 14px 20px; margin: 24px 0; }
+nav.toc ol { margin: 6px 0 0; padding-left: 22px; columns: 2; column-gap: 32px; }
+nav.toc li { margin: 2px 0; break-inside: avoid; }
+nav.toc a { text-decoration: none; }
+figure { margin: 1.6em 0; }
+figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 4px; }
+figure.shot img { border: 1px solid var(--rule); }
+figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+.table-wrap { overflow-x: auto; margin: 1.2em 0 1.6em; }
+table { border-collapse: collapse; width: 100%; font-size: 0.84rem; line-height: 1.4; }
+caption { caption-side: top; text-align: left; font-size: 0.85rem; color: var(--muted); padding-bottom: 6px; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+th { font-weight: 600; border-bottom: 2px solid #b8c9c0; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.best td { background: var(--accent-soft); font-weight: 600; }
+.note { background: var(--warn-soft); border-radius: 6px; padding: 12px 16px; font-size: 0.95rem; margin: 1.2em 0; }
+ul, ol { padding-left: 1.4em; margin: 0 0 1em; }
+li { margin: 0.25em 0; }
+.refs li { font-size: 0.92rem; margin: 0.45em 0; }
+footer { margin-top: 48px; font-family: var(--sans); font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  main { padding-top: 28px; }
+  h1 { font-size: 1.6rem; }
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  nav.toc ol { columns: 1; }
+}
+@media print {
+  @page { size: A4; margin: 18mm 17mm 20mm; }
+  body { font-size: 10.5pt; line-height: 1.5; }
+  main { max-width: none; padding: 0; }
+  .downloads, .web-only { display: none; }
+  h1 { font-size: 22pt; }
+  h2 { font-size: 14pt; break-after: avoid; }
+  h3 { font-size: 11.5pt; break-after: avoid; }
+  figure, .table-wrap, .kpis, .abstract, .note { break-inside: avoid; }
+  .table-wrap { overflow: visible; }
+  table { font-size: 8.6pt; }
+  a { color: var(--ink); text-decoration: none; }
+  .title-page { min-height: 0; }
+  h2.page-break { break-before: page; border-top: 0; padding-top: 0; margin-top: 0; }
+  figure img { max-height: 105mm; width: auto; }
+  figure.wide img { max-height: 120mm; }
+  figure.diagram img { max-height: 150mm; }
+}
+</style>
+</head>
+<body>
+<main>
+
+<header class="title-page">
+  <h1>Energy-Efficient Prompting: Predicting and Reducing the GPU Energy of LLM Prompts</h1>
+  <p class="subtitle">Technical report · Sustainable AI: Transparency and Energy-Efficient Prompt/Context Engineering with ML</p>
+  <div class="meta">
+    <strong>CSCN8010 Foundations of Machine Learning Frameworks · Group 4</strong><br>
+    Nnamdi · Carlos · Rangeetha · Davisen<br>
+    Conestoga College · December 2026<br>
+    Code: <a href="https://github.com/DavisenV/CSCN8010-Final_Project_Group_4">github.com/DavisenV/CSCN8010-Final_Project_Group_4</a>
+  </div>
+  <div class="downloads">
+    <a href="technical_report.pdf">Download the PDF</a>
+    <a href="https://github.com/DavisenV/CSCN8010-Final_Project_Group_4">View the code on GitHub</a>
+  </div>
+</header>
+
+<section class="abstract">
+  <h2>Abstract</h2>
+  <p>Every answer from a large language model (LLM) costs GPU energy, but users see that cost only after the fact, if at all. We built a tool that predicts the GPU energy of a prompt <em>before</em> it runs, flags unusually energy-hungry requests, and suggests an equivalent prompt that uses less energy. We measured 1,311 prompt runs from the Dolly 15k dataset on three Qwen2.5 chat models (0.5B, 1.5B and 3B parameters) with the energy counter of an NVIDIA RTX 3070. Within each model, energy was almost exactly proportional to the length of the answer (correlation 0.998–1.000), so we predict energy in two stages: a neural network with sentence embeddings predicts the answer length, and a fitted power law gives the energy per token. On a held-out test set the predictor reached R² = 0.64 on log energy with a typical error of 38%; on 70 entirely new prompts measured later, the typical error was 48%. An Isolation Forest with a training-range check flags unusual requests and explains each flag. The "Improve" button adds a length limit to the prompt and only suggests it when the answer is predicted to be long; on new prompts, its top suggestion saved a median of 84% of the measured energy. Scaled to one million prompts a day, full adoption would cut GPU energy by 76.6%, from 124.6 to 29.2 kWh.</p>
+</section>
+
+<div class="kpis">
+  <div class="kpi"><b>1,311</b><span>GPU energy measurements for training (plus 996 in the live benchmark)</span></div>
+  <div class="kpi"><b>0.64</b><span>test R² (log energy); typical error 38%</span></div>
+  <div class="kpi"><b>84%</b><span>measured saving of the top Improve suggestion on new prompts</span></div>
+  <div class="kpi"><b>−76.6%</b><span>daily energy at 1M prompts with full adoption</span></div>
+</div>
+
+<nav class="toc web-only" aria-label="Contents">
+  <strong>Contents</strong>
+  <ol>
+    <li><a href="#introduction">Introduction</a></li>
+    <li><a href="#related-work">Related work</a></li>
+    <li><a href="#measurement">Data and energy measurement</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#predictor">Module 1: energy predictor</a></li>
+    <li><a href="#anomaly">Anomaly detection</a></li>
+    <li><a href="#improve">Module 2: the Improve button</a></li>
+    <li><a href="#system">System architecture and application</a></li>
+    <li><a href="#simulation">Data-center simulation</a></li>
+    <li><a href="#benchmark">Live benchmark on new prompts</a></li>
+    <li><a href="#discussion">Discussion and limitations</a></li>
+    <li><a href="#conclusion">Conclusion and future work</a></li>
+    <li><a href="#references">References</a></li>
+    <li><a href="#appendix">Appendix: reproducing the results</a></li>
+  </ol>
+</nav>
+
+<h2 id="introduction">1. Introduction</h2>
+
+<p>AI's demand for electricity is growing quickly, and regulators have started to require reporting. Under the EU AI Act, providers of general-purpose AI models must document the model's known or estimated energy consumption (Article 53 and Annex XI). These obligations have applied since 2 August 2025, and the European Commission's AI Office began enforcing them on 2 August 2026 (European Commission, n.d.). Most published energy figures describe <em>training</em>, a one-time cost. <em>Inference</em>, answering prompts, is repeated billions of times, and over a model's lifetime it can add up to as much as training or more.</p>
+
+<p>A user writing a prompt has no way to see its energy cost before pressing Enter, and no guidance on how to lower it. This project addresses both gaps with two modules:</p>
+<ul>
+  <li><strong>Module 1, energy transparency:</strong> predict the GPU energy of a prompt before the model runs, from the prompt text and the model size, and flag requests that are unusual or likely to be very expensive.</li>
+  <li><strong>Module 2, the Improve button:</strong> suggest a rewritten prompt that gets an equivalent answer for less energy, ranked by the energy Module 1 predicts.</li>
+</ul>
+
+<p>Because no public dataset links prompts to measured inference energy on a known setup, we measured our own. The final system is a Flask web application backed by models trained in a reproducible notebook pipeline. Section 2 reviews related work; Sections 3–7 cover the data, features and three models; Section 8 describes the application; Sections 9 and 10 evaluate the system at data-center scale and on new prompts; Section 11 discusses limitations.</p>
+
+<p><strong>Scope.</strong> All measurements come from one consumer GPU (RTX 3070), one model family (Qwen2.5), Hugging Face Transformers, and one prompt at a time. Absolute numbers will differ in a data center that batches requests on server GPUs; the method carries over, but the exact numbers do not.</p>
+
+<h2 id="related-work">2. Related work</h2>
+
+<p>Early work quantified the energy and CO₂ of <em>training</em> NLP models (Strubell et al., 2019) and showed that hardware, data-center efficiency (PUE) and the electricity source all change emissions (Patterson et al., 2021). Kaplan et al. (2020) give the standard estimate of about 2 × N floating-point operations per generated token for a transformer with N parameters, which links model size to compute.</p>
+
+<p>Research on <em>inference</em> energy is more recent. Samsi et al. (2023) measured LLaMA inference on V100 and A100 GPUs. Luccioni et al. (2024) found that generative tasks use far more energy than classification tasks. The ML.ENERGY benchmark (Chung et al., 2025) reports energy per response using the GPU's built-in energy counter, the method we use. Chung et al. (2026) found that task type changes energy per response by up to 25×, mostly through the number of output tokens, and that under-used GPUs waste baseline power ("static power wastage"). TokenPowerBench (Niu et al., 2026) splits energy into the prefill and decode phases and shows that energy depends on batch size and the inference engine.</p>
+
+<p>The closest work is Caravaca et al. (2025), who measured over 32,500 configurations and trained a Random Forest that predicts inference energy with R² = 0.97. Their model, however, uses the <em>actual</em> number of output tokens, which is only known after the answer has been generated. Our tool predicts energy <em>before</em> the prompt runs, so it must estimate the answer length from the prompt itself, a harder problem. None of these works recommends a cheaper prompt.</p>
+
+<h2 id="measurement">3. Data and energy measurement</h2>
+
+<h3>3.1 Measurement method (notebook 01)</h3>
+<p>NVIDIA GPUs keep a running counter of the energy they have used. We read it with NVML (<code>nvmlDeviceGetTotalEnergyConsumption</code>) once before and once after each measurement. A pilot with GPT-2 on the RTX 3070 established three rules for the main collection:</p>
+<ul>
+  <li><strong>Measurements must last at least 2 seconds.</strong> The counter changed 30 times in 3 s, so it updates every 100 ms. A 0.25 s run sees only about 2.5 updates, which made short runs noisy.</li>
+  <li><strong>Read the counter only before and after.</strong> Checked against independent power sampling every 20 ms, the before/after reading agreed within about 10% at idle and for GPT-2 generation (ratio 1.0×); for short, heavy matrix work, power sampling under-counted (ratio 0.8×) because the power reading is smoothed.</li>
+  <li><strong>State what is measured.</strong> CodeCarbon's GPU figure was 17% lower than NVML's on the same run, because it samples once per second. We use NVML for per-prompt GPU energy; CodeCarbon showed that for a small model the GPU is only part of the computer's total energy.</li>
+</ul>
+
+<h3>3.2 Dataset (notebook 02)</h3>
+<p>We sampled 320 prompts from Databricks Dolly 15k (15,011 human-written instructions), 40 from each of its 8 task categories, so every task type is equally represented. For 117 of them we also made a <em>concise</em> version by appending "Please answer as briefly as possible, in one or two sentences." Each of the 437 prompt versions was run on Qwen2.5-0.5B, 1.5B and 3B Instruct in bfloat16, giving <strong>1,311 measurements</strong>. Settings: greedy decoding (every repeat gave the identical answer), at most 512 new tokens, each measurement repeated back-to-back until it lasted at least 2 s, and idle power measured after a 60 s cool-down before each model. 68 answers (5%) were cut off at 512 tokens and are flagged.</p>
+
+<div class="table-wrap">
+<table>
+<caption>Table 1. Measurements per model (notebook 02). Energy per output token is the median per prompt.</caption>
+<thead><tr><th>Model</th><th class="n">Parameters</th><th class="n">Layers</th><th class="n">Median energy per prompt</th><th class="n">Median answer (tokens)</th><th class="n">J per output token</th><th class="n">Avg power</th></tr></thead>
+<tbody>
+<tr><td>Qwen2.5-0.5B</td><td class="n">494 M</td><td class="n">24</td><td class="n">138 J</td><td class="n">120</td><td class="n">1.13</td><td class="n">51 W</td></tr>
+<tr><td>Qwen2.5-1.5B</td><td class="n">1,544 M</td><td class="n">28</td><td class="n">256 J</td><td class="n">93</td><td class="n">2.69</td><td class="n">104 W</td></tr>
+<tr><td>Qwen2.5-3B</td><td class="n">3,086 M</td><td class="n">36</td><td class="n">613 J</td><td class="n">147</td><td class="n">4.14</td><td class="n">126 W</td></tr>
+</tbody>
+</table>
+</div>
+
+<figure class="wide">
+  <img src="images/nb02_energy_vs_tokens.png" alt="Scatter plots of energy per prompt against output tokens for the three Qwen2.5 models; each model forms an almost straight line, steeper for larger models.">
+  <figcaption>Figure 1. Energy per prompt against the number of answer tokens, by model (notebook 02). Each model forms an almost straight line.</figcaption>
+</figure>
+
+<h3>3.3 Findings that shaped the design</h3>
+<ol>
+  <li><strong>The answer's length decides the energy.</strong> Within each model, corr(energy, output tokens) = 0.998–1.000, and an output token costs 66×, 97× and 81× as much as an input token for the 0.5B, 1.5B and 3B models. Predicting energy before a prompt runs is therefore mainly the problem of predicting how long the answer will be.</li>
+  <li><strong>Energy per token rises with model size, but less than proportionally:</strong> 6.2× more parameters gave 3.7× more energy per token. Small models leave the GPU partly idle (51 W against 126 W), so the GPU's baseline power is a bigger share of their energy, the static power wastage described by Chung et al. (2026).</li>
+  <li><strong>Asking for a short answer saves most of the energy.</strong> Over the 351 original/concise pairs, the concise version saved a median of 77–86% per model (76.6%, 79.2% and 85.8%), most for open-ended tasks (general Q&amp;A 87.9%) and least where answers are already short (closed Q&amp;A 65.0%).</li>
+  <li><strong>But it can backfire.</strong> In 40 of the 351 pairs the concise prompt used <em>more</em> energy. These were prompts whose original answer was already short, often a refusal ("I'm sorry, but I can't assist with that." is 13 tokens) that the concise version then answered properly. Module 2 therefore only suggests a rewrite when the answer is predicted to be long.</li>
+</ol>
+<p>Collecting the dataset took about 2 hours of generation and about 0.2 kWh of GPU energy (≈ 15 g CO₂ on Ontario's grid).</p>
+
+<h2 id="features">4. Features (notebook 03)</h2>
+<p>The tool predicts energy before the answer exists, so the answer, its length, the run time and the measured energy can only be targets, never features; using them would be data leakage. Each request is described by <strong>36 features</strong>:</p>
+<ul>
+  <li><strong>30 prompt features</strong> from <code>src/nlp/complexity_score.py</code>: size (words, characters, pasted context, paragraphs), task cues (list, explain, creative, compare, factoid, extract, classify), explicit length requests (sentence limit, word limit, number of items requested), structure (items listed in the prompt) and readability.</li>
+  <li><strong>6 model features:</strong> parameters, layers, hidden size, FLOPs per token (2 × parameters), input tokens counted with the model's tokenizer and chat template, and the compute needed to read the prompt.</li>
+</ul>
+<p>The same Python module computes the features in training and in the application, so the two cannot drift apart; a test rebuilds 20 rows of the training table from the raw prompt text with 0 mismatches.</p>
+<p><strong>Split by prompt, not by row.</strong> The same prompt was run on three models and sometimes in two versions. If one model's run were in training and another's in test, the test score would be too optimistic. Each prompt, with all its runs, goes into exactly one group, stratified by Dolly category: <strong>900 training, 210 validation and 201 test rows</strong>, with 0 prompts shared between splits. All model choices were made on the validation set; the test set was used once.</p>
+
+<h2 id="predictor">5. Module 1: energy predictor (notebook 04)</h2>
+
+<h3>5.1 Models compared</h3>
+<p>We report R² on log energy (the main criterion, because energy spans two orders of magnitude), mean absolute error, the median absolute percentage error (MdAPE, the typical error for one prompt) and the share of predictions within a factor of 2 of the measured energy.</p>
+
+<div class="table-wrap">
+<table>
+<caption>Table 2. Validation set (210 rows). Models were chosen on R² (log).</caption>
+<thead><tr><th>Model</th><th class="n">R² (log)</th><th class="n">MdAPE</th><th class="n">Within 2×</th></tr></thead>
+<tbody>
+<tr><td>Baseline: median energy per model</td><td class="n">0.15</td><td class="n">69%</td><td class="n">33%</td></tr>
+<tr><td>Baseline: linear regression on the protocol's inputs (layers, FLOPs/token, input tokens)</td><td class="n">0.22</td><td class="n">69%</td><td class="n">39%</td></tr>
+<tr><td>Linear regression (Ridge), 36 features</td><td class="n">0.59</td><td class="n">45%</td><td class="n">72%</td></tr>
+<tr><td>Random Forest, 36 features</td><td class="n">0.58</td><td class="n">46%</td><td class="n">65%</td></tr>
+<tr><td>MLP (PyTorch), 36 features</td><td class="n">0.61</td><td class="n">44%</td><td class="n">72%</td></tr>
+<tr><td>Two-stage: MLP answer length × energy-per-token law</td><td class="n">0.59</td><td class="n">44%</td><td class="n">70%</td></tr>
+<tr class="best"><td>Two-stage with sentence embeddings (final)</td><td class="n">0.66</td><td class="n">38%</td><td class="n">74%</td></tr>
+<tr><td>Two-stage with the <em>true</em> answer length (ceiling, not usable)</td><td class="n">0.998</td><td class="n">3%</td><td class="n">100%</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Both baselines are weak: knowing only the model, or the protocol's inputs, explains 15–22% of the variation in log energy. What the prompt asks for matters more. Linear regression, a Random Forest and an MLP all reach R² ≈ 0.6 with the hand-made features, and their settings barely matter, so the limit is the information in the features rather than the model type.</p>
+
+<h3>5.2 The two-stage design</h3>
+<p>Because energy ≈ (energy per token of the model) × (answer tokens), we split the prediction in two:</p>
+<ol>
+  <li><strong>Stage 1, answer length:</strong> an MLP predicts log(1 + output tokens) from the 36 features plus 16 PCA components of an <code>all-MiniLM-L6-v2</code> sentence embedding of the prompt (48 inputs → 128 → 64 → 1, ReLU, dropout 0.3, weight decay, early stopping on validation). The embedding adds meaning that keyword features miss; PCA, fitted on the training prompts only, keeps 34% of the embedding's variance in 16 numbers.</li>
+  <li><strong>Stage 2, energy per token:</strong> a power law in the number of parameters N, fitted on a log-log scale. Refitted on all 1,311 measurements: <strong>J per token = 7.62·10⁻⁷ × N<sup>0.711</sup></strong>.</li>
+</ol>
+<p>With the true answer length, the law alone explains 99.8% of the variation in log energy (Table 2, last row), so all remaining error comes from predicting the length. The law is also what lets the application handle models we never measured: fitted on the 0.5B and 3B models only, it predicted the unseen 1.5B model's energy per token within 5.5% (2.54 J against 2.69 J measured).</p>
+
+<figure>
+  <img src="images/energy_per_token_law.png" alt="Log-log plot of energy per output token against parameter count for the three models, with the fitted power law line.">
+  <figcaption>Figure 2. Stage 2: energy per output token against model size, with the fitted power law (notebook 04).</figcaption>
+</figure>
+
+<h3>5.3 Test set and generalization</h3>
+<div class="table-wrap">
+<table>
+<caption>Table 3. Test set (201 rows), scored once with the final model.</caption>
+<thead><tr><th>Model</th><th class="n">R² (log)</th><th class="n">MAE</th><th class="n">MdAPE</th><th class="n">Within 2×</th></tr></thead>
+<tbody>
+<tr class="best"><td>Final: two-stage MLP + embeddings</td><td class="n">0.64</td><td class="n">175 J</td><td class="n">38%</td><td class="n">74%</td></tr>
+<tr><td>Baseline: linear regression (protocol inputs)</td><td class="n">0.21</td><td class="n">314 J</td><td class="n">67%</td><td class="n">40%</td></tr>
+<tr><td>Baseline: median per model</td><td class="n">0.11</td><td class="n">333 J</td><td class="n">69%</td><td class="n">37%</td></tr>
+</tbody>
+</table>
+</div>
+
+<figure class="wide">
+  <img src="images/final_predicted_vs_measured.png" alt="Predicted against measured energy for the test set on log axes, with a grey band marking predictions within a factor of 2.">
+  <figcaption>Figure 3. Test set: predicted against measured energy (notebook 04). The grey band marks predictions within 2× of the measured value. The worst misses are short answers (often refusals) predicted to be long.</figcaption>
+</figure>
+
+<ul>
+  <li><strong>Answer length is the hard part.</strong> The length prediction alone reaches R² = 0.55 on the test set. The small Qwen models are talkative: even one-fact questions get a median of 160 tokens, and the predictor learns this talkativeness.</li>
+  <li><strong>Unseen model.</strong> Trained on the 0.5B and 3B models and evaluated on the 1.5B model, the energy-per-token part transfers well (−5.5%), but the answer length does not: R² on log energy drops to 0.34–0.36 for the linear and two-stage models and to 0.22 for a Random Forest. Each LLM has its own talkativeness.</li>
+  <li><strong>Ranking concise prompts</strong> (the input Module 2 needs). On the 57 original/concise test pairs, the predictor says the concise version uses less energy in 100% of pairs (measured: 89%), with a predicted median saving of 83% against 80% measured. It ranks correctly on average but cannot see the 11% of pairs that backfire.</li>
+</ul>
+
+<h2 id="anomaly">6. Anomaly detection (notebook 05)</h2>
+<p>There are no labels for "anomalous request", so detection is unsupervised. An <strong>Isolation Forest</strong> (contamination 2%, 300 trees) scores an 11-feature request profile: prompt features plus the predicted answer length. A second rule, the <strong>range check</strong>, flags any value above the training maximum, where the energy predictor would be extrapolating. A request is also marked <em>high energy</em> when its predicted answer is longer than 95% of normal requests, and <em>model extrapolated</em> when the model size is outside the measured 0.5B–3.1B range. Every flag comes with reasons in plain language, for example "items listed in the prompt is 49: more than any normal prompt (max 13)".</p>
+
+<ul>
+  <li><strong>Isolation Forest over One-Class SVM.</strong> At the same 2% setting, the One-Class SVM flagged 3.4% of training rows but 12.7% of new rows; the Isolation Forest flagged 2.0% and 5.8%. The SVM's boundary hugs the training data too tightly, which would mean too many false alarms in an application.</li>
+  <li><strong>Flags are meaningful</strong> (checked on the 411 unseen validation and test rows, against things the detector did not see): flagged requests ran to the 512-token cap in 21% of cases against 5% for normal ones, used more energy relative to their model's median (0.92× against 0.65×), and their energy estimate was less reliable (typical error 53% against 38%). With the range check, 8.0% of new requests are flagged.</li>
+  <li><strong>Stress test:</strong> all four made-up anomalies (a 3,604-word pasted text, a request for 100 items, a 2,000-word essay, 60 topics to explain) were flagged; three normal prompts were not. A 7B model was not flagged as an anomaly, but its reasons note that its energy per token comes from the fitted law.</li>
+</ul>
+
+<figure>
+  <img src="images/nb05_iso_scores.png" alt="Histogram of Isolation Forest scores for training and evaluation rows, with the threshold at zero; a small tail lies below zero.">
+  <figcaption>Figure 4. Isolation Forest scores (notebook 05). Scores below 0 are flagged.</figcaption>
+</figure>
+
+<p>The stress test also exposed a weakness of Module 1: requests beyond the training range get far too short predictions (the 2,000-word essay was predicted at about 18 tokens). The range check is what warns the user in these cases.</p>
+
+<h2 id="improve">7. Module 2: the Improve button (notebook 06)</h2>
+
+<p>Since the answer length decides the energy, a greener prompt is one that gets a shorter answer. The protocol suggested generating rewrites with a T5 or GPT-2 model; we chose <strong>rule-based rewrites</strong> instead, because they are predictable, instant on a CPU, never change the question, and their effect could be measured on the GPU. The rewriter strips filler ("Could you please…", "in detail") and adds a length limit. Three limits exist:</p>
+<ul>
+  <li><strong>limit1:</strong> "Please answer as briefly as possible, in one or two sentences." (the measured concise suffix)</li>
+  <li><strong>limit2:</strong> "Answer briefly, in at most three sentences."</li>
+  <li><strong>limit3:</strong> "Answer in one sentence."</li>
+</ul>
+<p>The recommender (<code>src/optimization/recommender.py</code>) runs four steps, each threshold set from measured data:</p>
+
+<figure class="diagram">
+  <img src="images/improve.svg" alt="Four steps: 1 Gate, is the original's predicted answer at least 100 tokens, if not no suggestion; 2 Generate rule-based rewrites that strip filler and add limit1 or limit3; 3 Filter, prompt similarity to the original at least 0.85, otherwise the rewrite is dropped; 4 Rank by predicted energy, keeping savings of at least 20%, top 3, shown cheapest first.">
+  <figcaption>Figure 5. The Improve pipeline. Every decision uses Module 1's predicted answer length and energy.</figcaption>
+</figure>
+
+<ol>
+  <li><strong>Gate: stay silent if the original's predicted answer is under 100 tokens.</strong> Without a gate, 11.4% of suggestions would have used more energy. Backfires concentrate where the original answer is already short: 75% of pairs backfire when the original answer has 30 tokens or fewer, 0% from 100 to 200 tokens. With the gate at 100 predicted tokens, the button suggests for 80% of prompts, the backfire rate falls to 3.9% (6.1% on the test split only, n = 49), and 98% of the possible saving is kept.</li>
+  <li><strong>Generate</strong> the rule-based rewrites described above.</li>
+  <li><strong>Filter: keep rewrites whose prompt embedding has cosine similarity ≥ 0.85 with the original</strong>, just below the lowest similarity of a measured concise rewrite (0.865).</li>
+  <li><strong>Rank</strong> the remaining rewrites by predicted energy, and show only those that save at least 20%, at most three.</li>
+</ol>
+
+<figure>
+  <img src="images/module2_backfire_gate.png" alt="Line chart of backfire rate and saving given up against the gate threshold in predicted tokens; backfire falls from about 11% to 4% at 100 tokens while almost no saving is lost; beyond 150 tokens the saving given up rises steeply.">
+  <figcaption>Figure 6. Choosing the gate: fewer backfires against less saving (notebook 06). The chosen gate is 100 predicted tokens.</figcaption>
+</figure>
+
+<p><strong>Is the shorter answer still an answer?</strong> We embedded both answers of each pair and compared them. The median cosine similarity is 0.82, and only 4.6% of pairs fall below 0.5. Ten of the 16 pairs below 0.5 were refusals of the original prompt, where the concise version got a real answer, so low similarity often meant meaning gained rather than lost. Similarity is highest for closed Q&amp;A and extraction (0.88, 0.87) and lowest for creative writing (0.71), where a one-sentence answer necessarily drops most of the content: Module 2 trades detail for energy, and the user decides.</p>
+
+<p>Notebook 06 could measure only limit1, the suffix used in data collection. The predictor rated limit2 highest (predicted saving 84.7%), but limit2 and limit3 never appear in the training data, so these were extrapolations. Which limits the application offers was therefore decided by the live benchmark (Section 10).</p>
+
+<h2 id="system">8. System architecture and application</h2>
+
+<p>The system has an offline part, a pipeline of notebooks that measures energy and trains the models, and an online part, a Flask application that loads the trained models and answers requests on a CPU. Figure 7 shows both and how they connect.</p>
+
+<figure class="diagram">
+  <img src="images/system.svg" alt="Architecture diagram. Offline DVC pipeline: Dolly prompts go to GPU measurement (notebooks 01 and 02), producing 1,311 raw measurements tracked with DVC, then features (notebook 03), the energy predictor (04), the anomaly detector (05), the prompt optimizer (06), the simulation (07) and the live benchmark (08). Online Flask app: the browser sends the prompt and model size to the Flask API, which builds the request features, runs the energy estimator, the anomaly detector and the recommender, and returns JSON while logging to SQLite. Dashed arrows show the trained models and settings flowing from the offline part to the app.">
+  <figcaption>Figure 7. End-to-end architecture. Dashed arrows: trained models and settings produced offline and loaded by the application.</figcaption>
+</figure>
+
+<h3>8.1 Offline pipeline</h3>
+<p>Notebooks 03–07 form a DVC pipeline (<code>dvc.yaml</code>). Each stage runs one notebook with papermill and declares its inputs (data, notebook, <code>src/</code> code) and outputs, and <code>dvc repro</code> re-runs only the stages whose inputs changed. The raw measurements are tracked with <code>dvc add</code>; trained models and results stay in Git (<code>cache: false</code>), with their hashes recorded in <code>dvc.lock</code>, so the application works from a plain clone. The simulation's settings (requests per day, PUE, seed) are in <code>params.yaml</code>. Notebooks 01, 02 and 08 need an NVIDIA GPU, so they are run by hand.</p>
+
+<h3>8.2 Online application</h3>
+<p>The user enters a prompt and picks a model (0.5B, 1.5B, 3B, or a custom size given as FLOPs per token). The browser sends the request to the Flask API:</p>
+<ol>
+  <li><code>/api/estimate</code>: the request builder counts input tokens with the Qwen2.5 tokenizer and computes the 36 features with the same code used in training. The energy estimator predicts the answer length and multiplies it by the energy per token from the power law. The anomaly detector checks the request. The page shows the energy in J, mWh or kWh, the predicted answer length, the typical error (±48%, from the live benchmark), and any warnings with their reasons.</li>
+  <li><code>/api/recommend</code>, the Improve button: the recommender returns up to three rewrites with their predicted saving and prompt similarity. "Use this prompt" re-estimates the accepted rewrite.</li>
+  <li>Every estimate is logged to SQLite (<code>logs/requests.db</code>) with the prompt, settings, estimate, warnings and any accepted suggestion, protocol component 6.</li>
+</ol>
+<p>The application never runs the LLM. Loading the models takes 7–10 s at start-up; after that, an estimate or a set of suggestions takes about 50 ms on a 4-core CPU. 82 automated tests (pytest) cover the feature extraction, rewrite rules, predictor, detector, recommender, API input checks and logger.</p>
+
+<figure class="shot">
+  <img src="images/app_improve.png" alt="Screenshot of the application: the prompt 'Could you please explain in detail how a car engine works?' on the 1.5B model, with three suggested rewrites saving 89.0%, 87.5% and 84.7%.">
+  <figcaption>Figure 8. The Improve button. "Could you please explain in detail how a car engine works?" on the 1.5B model is predicted at 924.7 J; the best rewrite strips the filler and adds limit1, for a predicted 101.9 J (−89.0%).</figcaption>
+</figure>
+
+<figure class="shot">
+  <img src="images/app_anomaly.png" alt="Screenshot of the application with a 3,603-word pasted text: predicted 1,671.8 J and an 'Unusual request' warning listing the reasons.">
+  <figcaption>Figure 9. An unusual request. A 3,603-word pasted text is predicted at 1,671.8 J and flagged as unusual and high energy, with each reason in plain language.</figcaption>
+</figure>
+
+<h3>8.3 Mapping to the protocol</h3>
+<div class="table-wrap">
+<table>
+<caption>Table 4. The protocol's components and our implementation.</caption>
+<thead><tr><th>Protocol component</th><th>Our implementation</th></tr></thead>
+<tbody>
+<tr><td>User interface</td><td>Flask server and one HTML/CSS/JS page with a JSON API; inputs: prompt, model preset or FLOPs per token, optional layers, training time.</td></tr>
+<tr><td>NLP module</td><td>Parser, 30 linguistic features, tokenizer counts, sentence embeddings for prediction and similarity; rule-based simplifier.</td></tr>
+<tr><td>Energy prediction</td><td>Linear regression, Random Forest and MLP compared; final two-stage MLP + power law.</td></tr>
+<tr><td>Anomaly detection</td><td>Isolation Forest (One-Class SVM compared and rejected) + range check, with reasons.</td></tr>
+<tr><td>Optimization and recommendation</td><td>Rewrites → gate → embedding similarity → ranking by predicted energy.</td></tr>
+<tr><td>Logging and reporting</td><td>SQLite request log; results in <code>reports/</code>.</td></tr>
+<tr><td>Offline training</td><td>Notebooks 01–08, with 03–07 as a DVC pipeline; PyTorch (<code>.pt</code>) and scikit-learn (<code>.joblib</code>) models.</td></tr>
+</tbody>
+</table>
+</div>
+<p>The protocol's GUI asks for layers, training time and FLOPs. Our measurements show that per-prompt energy is driven by model size and answer length: once the parameter count is known, layers add nothing, and training time is a one-time cost that does not change the energy of a single prompt. The application therefore accepts these inputs and records them, but predicts from the parameter count (FLOPs per token ÷ 2) and the prompt.</p>
+
+<h2 id="simulation">9. Data-center simulation (notebook 07)</h2>
+<p>To estimate the effect at scale, we simulated one day of traffic: 1,000,000 prompts drawn from the 320 unique Dolly prompts, served by a mix of 50% Qwen2.5-0.5B, 30% 1.5B and 20% 3B. Module 1 predicted each unique prompt once per model, and the day was sampled from that table. The saving of each accepted suggestion comes from the recommender itself, which offers a suggestion for 79% of prompt/model pairs. We report GPU energy only (PUE 1.0), CO₂ for Ontario's grid (74 g/kWh) and a coal-heavy grid (820 g/kWh), and cost at 0.142 CAD/kWh.</p>
+
+<div class="table-wrap">
+<table>
+<caption>Table 5. One day of 1,000,000 prompts, by share of users who accept the suggestion.</caption>
+<thead><tr><th class="n">Improve adoption</th><th class="n">Energy (kWh/day)</th><th class="n">Saving</th><th class="n">CO₂, Ontario (kg)</th><th class="n">CO₂, coal-heavy (kg)</th><th class="n">Cost (CAD/day)</th></tr></thead>
+<tbody>
+<tr><td class="n">0%</td><td class="n">124.6</td><td class="n">0.0%</td><td class="n">9.2</td><td class="n">102.1</td><td class="n">17.69</td></tr>
+<tr><td class="n">25%</td><td class="n">100.6</td><td class="n">19.2%</td><td class="n">7.4</td><td class="n">82.5</td><td class="n">14.29</td></tr>
+<tr><td class="n">50%</td><td class="n">76.7</td><td class="n">38.4%</td><td class="n">5.7</td><td class="n">62.9</td><td class="n">10.89</td></tr>
+<tr class="best"><td class="n">100%</td><td class="n">29.2</td><td class="n">76.6%</td><td class="n">2.2</td><td class="n">23.9</td><td class="n">4.15</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Without Improve the day uses 124.6 kWh (448 J per prompt). With full adoption it falls to 29.2 kWh, about 34.8 MWh less per year. The same workload emits about 11 times more CO₂ on the coal-heavy grid than on Ontario's. The saving holds across model mixes: from 60.6 to 16.3 kWh if all traffic is on the 0.5B model, and from 253.2 to 54.2 kWh if it is all on the 3B model.</p>
+
+<figure>
+  <img src="images/07_simulation_energy.png" alt="Stacked bar chart of daily energy per model at 0, 25, 50 and 100 percent adoption: 124.6, 100.6, 76.7 and 29.2 kWh.">
+  <figcaption>Figure 10. Daily energy by adoption rate and model (notebook 07).</figcaption>
+</figure>
+
+<p>These figures rest on assumptions: GPU energy on one RTX 3070 without cooling or idle servers, prompts drawn uniformly from Dolly, an assumed model mix and assumed adoption rates. A production data center that batches requests on server GPUs would use less energy per prompt. The predictor's typical per-prompt error (48% on new prompts) largely averages out over a million prompts, but a systematic bias would not.</p>
+
+<h2 id="benchmark">10. Live benchmark on new prompts (notebook 08)</h2>
+<p>Every earlier score used prompts from the original collection. To test the whole system on data it had never seen, we measured <strong>70 new prompts</strong> (8 new Dolly prompts per category and 6 hand-written verbose prompts) plus <strong>5 stress prompts</strong>, on all three models, as written and in every rewrite the Improve button can produce: <strong>996 measurements</strong>, with the same method as notebook 02.</p>
+
+<h3>10.1 Module 1 on unseen prompts</h3>
+<div class="table-wrap">
+<table>
+<caption>Table 6. Predictor accuracy on the live benchmark. The last two rows compare like with like: Dolly prompts as written only.</caption>
+<thead><tr><th>Set</th><th class="n">n</th><th class="n">R² (log)</th><th class="n">MdAPE</th><th class="n">Within 2×</th></tr></thead>
+<tbody>
+<tr><td>New prompts, as written</td><td class="n">210</td><td class="n">0.32</td><td class="n">48%</td><td class="n">62%</td></tr>
+<tr><td>New prompts, rewrites</td><td class="n">714</td><td class="n">0.41</td><td class="n">39%</td><td class="n">74%</td></tr>
+<tr><td>New prompts, all</td><td class="n">924</td><td class="n">0.54</td><td class="n">41%</td><td class="n">72%</td></tr>
+<tr><td>Stress prompts</td><td class="n">72</td><td class="n">−2.35</td><td class="n">96%</td><td class="n">18%</td></tr>
+<tr><td>Notebook 04 test set, Dolly as written</td><td class="n">144</td><td class="n">0.52</td><td class="n">39%</td><td class="n">71%</td></tr>
+<tr><td>Live benchmark, Dolly as written</td><td class="n">192</td><td class="n">0.27</td><td class="n">48%</td><td class="n">64%</td></tr>
+</tbody>
+</table>
+</div>
+<p>On new prompts the predictor is less accurate than the held-out test set suggested: R² 0.27 against 0.52 and a typical error of 48% against 39%, on sets with a similar spread of energy (standard deviation of log energy 1.18 and 1.14). The headline test score of 0.64 also contained concise prompts, which are easier to tell apart. Energy per token stays reliable; predicting the answer length of an unseen prompt remains the hard part. The application now states its typical error as ±48%.</p>
+
+<figure class="wide">
+  <img src="images/08_live_predicted_vs_measured.png" alt="Predicted against measured energy for the live benchmark on log axes, by model, with stress prompts marked.">
+  <figcaption>Figure 11. Live benchmark: predicted against measured energy (notebook 08).</figcaption>
+</figure>
+
+<h3>10.2 Measured saving of each rewrite</h3>
+<div class="table-wrap">
+<table>
+<caption>Table 7. Measured against predicted saving of each rewrite, relative to the prompt as written.</caption>
+<thead><tr><th>Rewrite</th><th class="n">Pairs</th><th class="n">Median measured saving</th><th class="n">Backfire</th><th class="n">Predicted median saving</th><th class="n">Answer similarity</th></tr></thead>
+<tbody>
+<tr><td>limit1 (one or two sentences)</td><td class="n">210</td><td class="n">81.4%</td><td class="n">8.6%</td><td class="n">79.0%</td><td class="n">0.81</td></tr>
+<tr><td>limit2 (at most three sentences)</td><td class="n">210</td><td class="n">74.0%</td><td class="n">14.8%</td><td class="n">82.6%</td><td class="n">0.82</td></tr>
+<tr><td>limit3 (one sentence)</td><td class="n">210</td><td class="n">81.0%</td><td class="n">10.0%</td><td class="n">73.9%</td><td class="n">0.80</td></tr>
+<tr><td>Filler stripped only</td><td class="n">21</td><td class="n">0.3%</td><td class="n">47.6%</td><td class="n">1.1%</td><td class="n">0.86</td></tr>
+<tr><td>Stripped + limit1</td><td class="n">21</td><td class="n">89.1%</td><td class="n">0.0%</td><td class="n">82.1%</td><td class="n">0.79</td></tr>
+<tr><td>Stripped + limit2</td><td class="n">21</td><td class="n">84.5%</td><td class="n">0.0%</td><td class="n">84.5%</td><td class="n">0.79</td></tr>
+<tr><td>Stripped + limit3</td><td class="n">21</td><td class="n">88.0%</td><td class="n">0.0%</td><td class="n">77.1%</td><td class="n">0.77</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+  <li>limit1 saves a median 81% on new prompts, confirming notebook 02 (80%).</li>
+  <li>limit2 saves the least (74%), yet Module 1 predicts it saves the most (83%): the extrapolation flagged in Section 7 was wrong for this limit.</li>
+  <li>Stripping filler alone saves almost nothing and backfires 48% of the time; stripping <em>plus</em> a length limit is the best rewrite of all.</li>
+</ul>
+
+<h3>10.3 Choosing what the Improve button offers</h3>
+<p>We replayed the recommender on the measured data under five settings. Offering all three limits makes the top suggestion worse (measured saving 78.9% against 84.2% for limit1 alone, backfire 8.8% against 7.6%), because Module 1 ranks limit2 first. Offering <strong>limit1 and limit3</strong>, without the strip-only rewrite, keeps the top suggestion as good as limit1 alone (84.0% measured saving, 7.7% backfire) while suggesting for 86.2% of prompts instead of 81.9%. Our first, per-limit decision rule had passed limit2; we added an end-to-end rule after this replay showed the ranking problem, and report both. The application now offers limit1 and limit3 (<code>OFFERED_LIMITS = (0, 2)</code> in <code>src/utils/config.py</code>).</p>
+
+<h3>10.4 Stress prompts</h3>
+<p>The detector matched the expected flag in 80% of stress prompt × model rows and flagged 1.4% of the normal new prompts. It missed one: "write a complete to-do app with tests" looks like a normal prompt in every feature the detector uses, yet its answer hit the 512-token cap on every model. The essay and the list of 100 items were predicted at about 20 tokens but produced 512; for these, the range check is what warns the user.</p>
+
+<h2 id="discussion">11. Discussion and limitations</h2>
+<ul>
+  <li><strong>Answer length is the weak link.</strong> Energy per token follows a simple, transferable law, but predicting how long an unseen prompt's answer will be is hard: 48% typical error on new prompts. Each LLM has its own talkativeness, and our features see the prompt, not the model's habits.</li>
+  <li><strong>Narrow measurement setup.</strong> One consumer GPU, one model family in three sizes, Hugging Face Transformers, greedy decoding, one prompt at a time, answers capped at 512 tokens. Batching, server GPUs and optimized inference engines lower energy per token (Chung et al., 2026; Niu et al., 2026), so absolute numbers do not transfer; the method does.</li>
+  <li><strong>GPU energy only.</strong> NVML measures the GPU. In our pilot, CPU and memory were a large share of the computer's total for a small model, and the simulation uses PUE 1.0, so real totals are higher.</li>
+  <li><strong>Similarity is not correctness.</strong> Embedding similarity measures topic overlap, not whether the shorter answer is complete or correct. For creative tasks a one-sentence answer necessarily loses content, and the user decides whether that is acceptable.</li>
+  <li><strong>Missed long requests.</strong> Requests that look normal but demand long output ("write a complete program") are under-predicted and not flagged.</li>
+  <li><strong>Transparency and regulation.</strong> The estimate is the kind of per-request figure the EU AI Act's energy documentation calls for, but with a stated uncertainty: ±48% per prompt, and a known setup. Reporting the setup and the error is part of the transparency.</li>
+</ul>
+
+<h2 id="conclusion">12. Conclusion and future work</h2>
+<p>We built and evaluated a working tool that predicts the GPU energy of an LLM prompt before it runs, explains unusual requests, and suggests a cheaper prompt. The central finding is simple: the length of the answer decides the energy, so asking for a shorter answer is the most effective lever, saving about 80% of the measured energy when the answer would otherwise be long. The two-stage predictor separates what transfers across models (energy per token) from what does not (answer length), which is what lets the application handle models we never measured. Measured on new prompts, the Improve button's top suggestion saved a median of 84%, and at one million prompts a day full adoption would cut GPU energy by 76.6%.</p>
+<p>Next steps: refit the energy-per-token law on other GPUs and measure other model families; add training prompts with large requested counts and word targets, and read "N words" as a word target; and switch on the application's "Run and measure on this GPU" option so estimates can be checked live against measurements.</p>
+
+<h2 id="references">References</h2>
+<ol class="refs">
+  <li>Caravaca, F., Cuevas, Á., &amp; Cuevas, R. (2025). <em>From prompts to power: Measuring the energy footprint of LLM inference.</em> arXiv:2511.05597.</li>
+  <li>Chung, J.-W., et al. (2025). <em>The ML.ENERGY Benchmark: Toward automated inference energy measurement and optimization.</em> NeurIPS 2025 Datasets &amp; Benchmarks. arXiv:2505.06371.</li>
+  <li>Chung, J.-W., Wu, R., Ma, J. J., &amp; Chowdhury, M. (2026). <em>Where do the joules go? Diagnosing inference energy consumption.</em> arXiv:2601.22076.</li>
+  <li>Conover, M., et al. (2023). <em>Free Dolly: Introducing the world's first truly open instruction-tuned LLM</em> (databricks-dolly-15k dataset). Databricks.</li>
+  <li>European Commission. (n.d.). <em>General-purpose AI obligations under the AI Act.</em> https://digital-strategy.ec.europa.eu/en/factpages/general-purpose-ai-obligations-under-ai-act</li>
+  <li>Kaplan, J., et al. (2020). <em>Scaling laws for neural language models.</em> arXiv:2001.08361.</li>
+  <li>Liu, F. T., Ting, K. M., &amp; Zhou, Z.-H. (2008). Isolation forest. <em>Proceedings of the IEEE International Conference on Data Mining</em>, 413–422.</li>
+  <li>Luccioni, A. S., Jernite, Y., &amp; Strubell, E. (2024). Power hungry processing: Watts driving the cost of AI deployment? <em>ACM FAccT 2024.</em> arXiv:2311.16863.</li>
+  <li>Niu, C., Zhang, W., Li, J., Zhao, Y., Wang, T., Wang, X., &amp; Chen, Y. (2026). TokenPowerBench: Benchmarking the power consumption of LLM inference. <em>AAAI 2026.</em> arXiv:2512.03024.</li>
+  <li>Patterson, D., et al. (2021). <em>Carbon emissions and large neural network training.</em> arXiv:2104.10350.</li>
+  <li>Reimers, N., &amp; Gurevych, I. (2019). Sentence-BERT: Sentence embeddings using Siamese BERT-networks. <em>EMNLP 2019.</em> arXiv:1908.10084.</li>
+  <li>Samsi, S., et al. (2023). From words to watts: Benchmarking the energy costs of large language model inference. <em>IEEE HPEC 2023.</em> arXiv:2310.03003.</li>
+  <li>Strubell, E., Ganesh, A., &amp; McCallum, A. (2019). Energy and policy considerations for deep learning in NLP. <em>ACL 2019.</em> arXiv:1906.02243.</li>
+  <li>Qwen Team. (2024). <em>Qwen2.5 technical report.</em> arXiv:2412.15115.</li>
+</ol>
+
+<h2 id="appendix">Appendix: reproducing the results</h2>
+<p>The code, data, trained models and notebooks are in the GitHub repository. With <a href="https://docs.astral.sh/uv/">uv</a> installed:</p>
+<ul>
+  <li><strong>Run the application:</strong> <code>uv sync</code>, then <code>uv run python src/gui/app.py</code> and open http://127.0.0.1:8000.</li>
+  <li><strong>Run the tests:</strong> <code>uv run pytest</code> (82 tests).</li>
+  <li><strong>Reproduce the models:</strong> <code>uv run dvc pull</code> restores the raw measurements, and <code>uv run dvc repro</code> runs notebooks 03–07.</li>
+  <li><strong>New energy measurements</strong> need an NVIDIA GPU: follow <code>documentation/setup_guide.md</code> and run notebooks 01, 02 and 08.</li>
+</ul>
+<p>Every number in this report is printed by a notebook: Section 3 by notebooks 01–02, Section 4 by 03, Section 5 by 04, Section 6 by 05, Section 7 by 06, Section 9 by 07 and Section 10 by 08. Detailed results are in <code>reports/evaluation.md</code>; the architecture and design decisions are in <code>documentation/architecture.md</code>.</p>
+
+<footer>CSCN8010 Group 4 · Sustainable AI: Energy-Efficient Prompting · December 2026</footer>
+</main>
+</body>
+</html>
